@@ -55,7 +55,12 @@
   function handleSelect(key: string, e: Event) {
     const v = (e.target as HTMLSelectElement).value;
     const def = defaults[key];
-    const newValue: unknown = typeof def === 'number' ? parseFloat(v) : v;
+    const schema = paramSchema?.[key];
+    const option = schema?.type === 'enum'
+      ? effectiveOptions(schema, params, defaults).find((candidate) => String(candidate.value) === v)
+      : undefined;
+    if (schema?.type === 'enum' && !option) return;
+    const newValue: unknown = option ? option.value : typeof def === 'number' ? parseFloat(v) : v;
     let next: Record<string, unknown> = { ...params, [key]: newValue };
 
     // Cascading enums: if any other field's options depend on `key`, and

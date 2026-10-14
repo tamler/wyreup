@@ -2,6 +2,7 @@
  * Tests for the `run` command — executeTool() and helpers.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type * as Core from '@wyreup/core';
 
 // ──── fs/promises mock ────────────────────────────────────────────────────────
 
@@ -109,7 +110,8 @@ const mockToolsById = new Map([
   ['split-pdf', TOOL_SPLIT],
 ]);
 
-vi.mock('@wyreup/core', () => ({
+vi.mock('@wyreup/core', async (importOriginal) => ({
+  ...await importOriginal<typeof Core>(),
   createDefaultRegistry: () => ({
     tools: [TOOL_HASH, TOOL_COMPRESS, TOOL_SPLIT],
     toolsById: mockToolsById,

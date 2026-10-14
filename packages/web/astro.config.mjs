@@ -109,8 +109,11 @@ export default defineConfig({
       },
       injectManifest: {
         // Precache core app shell only; large ML WASM/ONNX assets are fetched on demand.
-        globPatterns: ['**/*.{html,css,js,woff2,svg,png,ico,webmanifest}'],
-        globIgnores: ['**/*.wasm', '**/*.onnx'],
+        globPatterns: [
+          '**/*.{html,css,js,woff2,svg,png,ico,webmanifest}',
+          '**/squoosh_png_bg*.wasm',
+        ],
+        globIgnores: ['**/*.onnx'],
         // Raise the limit above the 25 MB ort-wasm file so the build doesn't error
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
       },
@@ -121,6 +124,21 @@ export default defineConfig({
   },
   vite: {
     plugins: [onnxAssets()],
+    worker: {
+      format: 'es',
+      rolldownOptions: {
+        external: [
+          '@resvg/resvg-js',
+          '@napi-rs/canvas',
+          'tesseract.js',
+          '@mediapipe/tasks-vision',
+          'canvas',
+          'sharp',
+          /^node:/,
+          /node_modules\/.*\.node$/,
+        ],
+      },
+    },
     environments: {
       prerender: {
         resolve: {
@@ -169,7 +187,9 @@ export default defineConfig({
       },
     },
     optimizeDeps: {
+      include: ['@wyreup/core > papaparse', '@wyreup/core > ag-psd'],
       exclude: [
+        '@jsquash/png',
         '@resvg/resvg-js',
         '@napi-rs/canvas',
         'tesseract.js',

@@ -12,6 +12,8 @@ import { isIdempotent } from './idempotency.js';
 import { tmpdir } from 'node:os';
 import { runInWorker } from './supervisor.js';
 import { sanitize } from './sanitize.js';
+import { admitToolParams, projectToolParamsSchema } from './param-schema.js';
+import type { ToolModule } from '@wyreup/core';
 
 // ──── Pro auth from environment ───────────────────────────────────────────────
 //
@@ -79,6 +81,11 @@ const EXT_TO_MIME: Record<string, string> = {
   bmp: 'image/bmp',
   svg: 'image/svg+xml',
   ico: 'image/x-icon',
+  tif: 'image/tiff',
+  tiff: 'image/tiff',
+  nef: 'image/tiff',
+  psd: 'image/vnd.adobe.photoshop',
+  stl: 'model/stl',
   pdf: 'application/pdf',
   txt: 'text/plain',
   html: 'text/html',
@@ -86,6 +93,11 @@ const EXT_TO_MIME: Record<string, string> = {
   md: 'text/markdown',
   json: 'application/json',
   csv: 'text/csv',
+  tsv: 'text/tab-separated-values',
+  xml: 'application/xml',
+  css: 'text/css',
+  js: 'text/javascript',
+  sql: 'application/sql',
   wav: 'audio/wav',
   mp3: 'audio/mpeg',
   mp4: 'video/mp4',
@@ -99,12 +111,21 @@ const MIME_TO_EXT: Record<string, string> = {
   'image/bmp': '.bmp',
   'image/svg+xml': '.svg',
   'image/x-icon': '.ico',
+  'image/tiff': '.tiff',
+  'image/vnd.adobe.photoshop': '.psd',
+  'model/stl': '.stl',
   'application/pdf': '.pdf',
   'text/plain': '.txt',
   'text/html': '.html',
   'text/markdown': '.md',
   'application/json': '.json',
   'text/csv': '.csv',
+  'text/tab-separated-values': '.tsv',
+  'application/xml': '.xml',
+  'text/css': '.css',
+  'text/javascript': '.js',
+  'application/javascript': '.js',
+  'application/sql': '.sql',
   'audio/wav': '.wav',
   'audio/mpeg': '.mp3',
   'video/mp4': '.mp4',
@@ -121,46 +142,7 @@ function extFromMime(mime: string): string {
 
 // ──── Schema builder ──────────────────────────────────────────────────────────
 
-function inferParamType(value: unknown): Record<string, unknown> {
-  if (value === null || value === undefined) return { type: 'null' };
-  if (Array.isArray(value)) {
-    if (value.length === 0) return { type: 'array', items: {} };
-    return { type: 'array', items: inferParamType(value[0]) };
-  }
-  switch (typeof value) {
-    case 'boolean':
-      return { type: 'boolean' };
-    case 'number':
-      return { type: 'number' };
-    case 'string':
-      return { type: 'string' };
-    case 'object': {
-      const properties: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-        properties[k] = inferParamType(v);
-      }
-      return { type: 'object', properties };
-    }
-    default:
-      return {};
-  }
-}
-
-function buildParamsSchema(defaults: unknown): Record<string, unknown> {
-  if (!defaults || typeof defaults !== 'object' || Array.isArray(defaults)) {
-    return { type: 'object', additionalProperties: true };
-  }
-  const properties: Record<string, unknown> = {};
-  for (const [key, val] of Object.entries(defaults as Record<string, unknown>)) {
-    properties[key] = inferParamType(val);
-  }
-  return { type: 'object', properties, additionalProperties: true };
-}
-
-function buildMcpInputSchema(tool: {
-  defaults: unknown;
-  output: { multiple?: boolean };
-}): Record<string, unknown> {
+function buildMcpInputSchema(tool: ToolModule): Record<string, unknown> {
   const isMultiOutput = tool.output.multiple === true;
   const properties: Record<string, unknown> = {
     input_paths: {
@@ -169,8 +151,7 @@ function buildMcpInputSchema(tool: {
       description: 'Absolute paths to input files on disk.',
     },
     params: {
-      ...buildParamsSchema(tool.defaults),
-      description: 'Tool-specific parameters. Uses defaults if omitted.',
+      ...projectToolParamsSchema(tool),
     },
     timeout_ms: {
       type: 'number',
@@ -444,7 +425,7 @@ export async function createWyreupMcpServer(): Promise<Server> {
           readOnlyHint: false,
           destructiveHint: false,
           idempotentHint: false, // defensive worst case across the chain
-          openWorldHint: true, // chain may include Pro steps
+          openWorldHint: true, // chain may include network or Pro steps
         },
       },
       ...tools.map((tool) => ({
@@ -455,7 +436,7 @@ export async function createWyreupMcpServer(): Promise<Server> {
           readOnlyHint: false,
           destructiveHint: false,
           idempotentHint: isIdempotent(tool.id),
-          openWorldHint: tool.cost === 'credit',
+          openWorldHint: tool.cost === 'credit' || tool.id === 'domain-age-checker',
         },
       })),
     ],
@@ -651,7 +632,13 @@ export async function createWyreupMcpServer(): Promise<Server> {
     const inputPaths = (rawArgs['input_paths'] as string[] | undefined) ?? [];
     const outputPath = rawArgs['output_path'] as string | undefined;
     const outputDir = rawArgs['output_dir'] as string | undefined;
-    const params = (rawArgs['params'] as Record<string, unknown> | undefined) ?? tool.defaults;
+    let params: Record<string, unknown>;
+    try {
+      params = admitToolParams(tool, rawArgs['params'] === undefined ? {} : rawArgs['params']);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Invalid tool parameters.';
+      return errorResult(`Tool "${tool.id}" parameters refused: ${message}`);
+    }
 
     const timeoutCheck = resolveTimeout(rawArgs['timeout_ms']);
     if (!timeoutCheck.ok) return errorResult(timeoutCheck.error);
@@ -737,7 +724,7 @@ export async function createWyreupMcpServer(): Promise<Server> {
       const workerResult = await runInWorker({
         toolId: tool.id,
         inputPaths,
-        params: params as Record<string, unknown>,
+        params,
         outputPath,
         outputDir,
         timeoutMs,

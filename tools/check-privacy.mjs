@@ -6,6 +6,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 import onnxAssets from '../packages/core/src/lib/onnx-assets.json' with { type: 'json' };
+import pdfjsAssets from '../packages/core/src/lib/pdfjs-assets.json' with { type: 'json' };
 
 /**
  * @param {object} options
@@ -13,6 +14,8 @@ import onnxAssets from '../packages/core/src/lib/onnx-assets.json' with { type: 
  * @param {string[]} options.allowlist
  * @param {boolean} [options.verifyOnnxNotices] - verify the two pinned built
  *   upstream notices before excluding their passive citations from scanning.
+ * @param {boolean} [options.verifyPdfJsNotices] - verify all three pinned
+ *   versioned PDF.js notices before excluding their passive citations.
  * @param {RegExp[]} [options.pathExemptions] - file paths matching any of
  *   these regexes are skipped from the scan. Used for pages that
  *   legitimately reference third-party vendors in user-facing copy (e.g.
@@ -24,9 +27,33 @@ export async function checkPrivacy({
   allowlist,
   pathExemptions = [],
   verifyOnnxNotices = false,
+  verifyPdfJsNotices = false,
 }) {
   const violations = [];
   const verifiedNotices = new Set();
+  if (verifyPdfJsNotices) {
+    const required = ['LICENSE.txt', 'NOTICE.txt', 'PATCH-NOTICE.txt'];
+    if (pdfjsAssets.version !== '6.4.299' || pdfjsAssets.notices.length !== required.length) {
+      throw new Error('Pinned PDF.js notice manifest does not match the reviewed version and set.');
+    }
+    const paths = [];
+    for (const file of required) {
+      const notices = pdfjsAssets.notices.filter((notice) => notice.file === file);
+      if (notices.length !== 1)
+        throw new Error(`Missing or duplicate pinned PDF.js notice: ${file}`);
+      const notice = notices[0];
+      const path = `licenses/pdfjs-dist@${pdfjsAssets.version}/${file}`;
+      const bytes = await readFile(join(distDir, path));
+      if (
+        bytes.length !== notice.bytes ||
+        createHash('sha256').update(bytes).digest('hex') !== notice.sha256
+      ) {
+        throw new Error(`Built PDF.js notice does not match its pin: ${path}`);
+      }
+      paths.push(path);
+    }
+    for (const path of paths) verifiedNotices.add(path);
+  }
   if (verifyOnnxNotices) {
     for (const version of ['1.24.3', '1.31.0-dev.20260914-8d85527a0']) {
       const notice = onnxAssets.runtimes
@@ -159,6 +186,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       allowlist,
       pathExemptions,
       verifyOnnxNotices: dir === 'packages/web/dist',
+      verifyPdfJsNotices: dir === 'packages/web/dist',
     });
     if (!result.ok) {
       console.error(`Privacy scan FAILED in ${dir}:`);

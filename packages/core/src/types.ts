@@ -19,7 +19,11 @@ export type ToolCategory =
   | 'media'
   | 'archive'
   | 'text'
-  | 'geo';
+  | 'geo'
+  | 'building'
+  | 'hardware'
+  | 'planning'
+  | 'design';
 
 /**
  * Runtime surfaces a tool can run on. Use this to gate tools that need

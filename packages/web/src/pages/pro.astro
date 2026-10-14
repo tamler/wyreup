@@ -41,14 +41,6 @@ const why = [
   title="Wyreup PRO — hosted-AI tools, pay only for what you run"
   description={`For when the result has to be right: hosted-AI tools for hard scans, noisy audio, natural translation, and long documents. Sign up free in one step. Packs from $${starterPack.usd}, or $${MONTHLY.usdPerMonth}/mo.`}
 >
-  <script is:inline>
-    // Aggregate, cookieless page counter — no identifiers, best-effort.
-    try {
-      navigator.sendBeacon('/api/metrics/hit', JSON.stringify({ kind: 'pro-page-view' }));
-    } catch {
-      /* metrics are best-effort */
-    }
-  </script>
   <article class="pro">
     <!-- Hero: copy left, signup right — mirrors the homepage hero -->
     <section class="pro-hero">

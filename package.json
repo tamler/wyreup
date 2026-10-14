@@ -60,7 +60,8 @@
       "tsup>esbuild": "^0.28.2"
     },
     "patchedDependencies": {
-      "astro@7.3.7": "patches/astro@7.3.7.patch"
+      "astro@7.3.7": "patches/astro@7.3.7.patch",
+      "pdfjs-dist@6.4.299": "patches/pdfjs-dist@6.4.299.patch"
     },
     "onlyBuiltDependencies": [
       "esbuild",

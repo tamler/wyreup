@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { mimeMatches } from '@wyreup/core';
+  import { onDestroy } from 'svelte';
+  import { mimeMatches, createDefaultRegistry } from '@wyreup/core';
   import { encodeChainSteps, type ChainStepSpec } from './runners/chainUrl';
-  import { stashChainFile } from './runners/chainStorage';
+  import { stashChainHandover } from './runners/chainStorage';
+  import { clearTrail, setTrailHandover } from './runners/hopTrail';
+  import { acceptsBrowserFile } from '../lib/file-tool-candidates';
 
   type SerializedJobAction =
     | { kind: 'tool'; toolId: string; params?: Record<string, unknown> }
@@ -22,6 +25,11 @@
   let isHandingOff = false;
   let error = '';
   let handoffFailed = false;
+  let original: File | null = null;
+  let disposed = false;
+  const downloadUrls = new Set<string>();
+  const downloadTimers = new Set<ReturnType<typeof setTimeout>>();
+  onDestroy(() => { disposed = true; for (const url of downloadUrls) URL.revokeObjectURL(url); for (const timer of downloadTimers) clearTimeout(timer); });
 
   const MIME_LABELS: Record<string, string> = {
     'image/*': 'image files',
@@ -107,16 +115,35 @@
       return;
     }
 
+    original = file;
+    const action = job.action;
+    const registry = createDefaultRegistry();
+    const firstId = action.kind === 'tool' ? action.toolId : action.steps[0]?.toolId;
+    const first = firstId ? registry.toolsById.get(firstId) : undefined;
+    if (!first || !acceptsBrowserFile(first, file) || (action.kind === 'chain' && action.steps.some((step) => !registry.toolsById.has(step.toolId)))) {
+      error = 'This job cannot import the original. Download it or choose another tool.'; handoffFailed = true; return;
+    }
+    const capturedJob = job, destination = targetUrl;
     isHandingOff = true;
-    const stashed = await stashChainFile(file);
-    if (stashed) {
-      window.location.assign(targetUrl);
+    const result = await stashChainHandover(file, action.kind === 'tool' ? { autoAccept: true, targetToolId: first.id } : { autoAccept: false });
+    if (disposed || job !== capturedJob) { isHandingOff = false; return; }
+    if (result.stored && (action.kind === 'chain' || setTrailHandover([], result.token, first.id))) {
+      if (action.kind === 'chain') clearTrail();
+      window.location.assign(destination);
       return;
     }
 
-    error = 'Could not hand the file off — open the tool directly:';
+    error = 'Could not complete the handover. Original retained; download it or retry.';
     handoffFailed = true;
     isHandingOff = false;
+  }
+
+  function downloadOriginal(): void {
+    if (!original) return;
+    const url = URL.createObjectURL(original); downloadUrls.add(url);
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = original.name; anchor.click();
+    const timer = setTimeout(() => { URL.revokeObjectURL(url); downloadUrls.delete(url); downloadTimers.delete(timer); }, 1000);
+    downloadTimers.add(timer);
   }
 </script>
 
@@ -173,7 +200,7 @@
   {#if error}
     <p id="job-launcher-error" class="error-row" role="alert">
       <span>{error}</span>
-      {#if handoffFailed}<a href={targetUrl}>Open directly</a>{/if}
+      {#if handoffFailed}<button type="button" on:click={downloadOriginal}>Download original</button>{/if}
     </p>
   {/if}
 </div>

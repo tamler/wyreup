@@ -277,6 +277,19 @@ import { imageGeneratePro } from './tools/image-generate-pro/index.js';
 import { jsonExtractPro } from './tools/json-extract-pro/index.js';
 import { translateIndicPro } from './tools/translate-indic-pro/index.js';
 import { csvSql } from './tools/csv-sql/index.js';
+import { financeTools } from './utilities/finance.js';
+import { planningTools } from './utilities/planning.js';
+import { nameTools } from './utilities/names.js';
+import { textDeveloperTools } from './utilities/text-developer.js';
+import { codeBeautifier } from './utilities/code-beautifier.js';
+import { aspectRatioCalculator } from './utilities/aspect-ratio.js';
+import { psdToPng, csvViewer } from './utilities/files.js';
+import { bankStatementToCsv } from './utilities/bank-module.js';
+import { stlToGcode } from './utilities/stl-module.js';
+import { mp3ToMidi } from './utilities/mp3-to-midi.js';
+import { domainAgeChecker } from './utilities/domain-age.js';
+import { buildingTools } from './utilities/building.js';
+import { hardwareTools } from './utilities/hardware.js';
 import type { ToolModule } from './types.js';
 
 /**
@@ -564,14 +577,33 @@ export const defaultTools: ToolModule<any>[] = [
   jsonExtractPro,
   translateIndicPro,
   csvSql,
+  ...financeTools,
+  ...planningTools,
+  ...nameTools,
+  ...textDeveloperTools,
+  codeBeautifier,
+  aspectRatioCalculator,
+  psdToPng,
+  csvViewer,
+  bankStatementToCsv,
+  stlToGcode,
+  mp3ToMidi,
+  domainAgeChecker,
+  ...buildingTools,
+  ...hardwareTools,
 ];
 
 export function createDefaultRegistry(): ToolRegistry {
+  const ids = new Set<string>();
+  for (const tool of defaultTools) {
+    if (ids.has(tool.id)) throw new Error(`Duplicate default tool ID: ${tool.id}`);
+    ids.add(tool.id);
+  }
   // Fill in curated next-step suggestions (phase-1 tool review) for tools
   // that don't declare their own. Copies, not mutations, so the tool
   // module singletons stay pristine for direct importers.
   const tools = (defaultTools as ToolModule[]).map((t) => {
-    if (t.chainSuggestions?.length) return t;
+    if (t.chainSuggestions !== undefined) return t;
     const curated = CURATED_CHAIN_SUGGESTIONS[t.id];
     return curated?.length ? { ...t, chainSuggestions: [...curated] } : t;
   });

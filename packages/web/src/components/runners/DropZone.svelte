@@ -1,5 +1,6 @@
 <script lang="ts">
   import { createEventDispatcher, onMount, onDestroy } from 'svelte';
+  import { mimeMatches } from '@wyreup/core';
 
   export let accept: string[] = ['*/*'];
   export let multiple: boolean = false;
@@ -42,8 +43,8 @@
   function matchesMime(file: File): boolean {
     if (accept.includes('*/*') || accept.includes('*')) return true;
     return accept.some((pattern) => {
-      if (pattern.endsWith('/*')) return file.type.startsWith(pattern.slice(0, -1));
-      return file.type === pattern;
+      if (pattern.startsWith('.')) return file.name.toLowerCase().endsWith(pattern.toLowerCase());
+      return mimeMatches(file.type, pattern);
     });
   }
 

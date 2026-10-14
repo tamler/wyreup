@@ -9,6 +9,7 @@ import { buildDryRun } from './chain-dryrun.js';
 import { atomicPublish } from '../lib/safety/atomic-publish.js';
 import { resolveTimeout } from '../lib/safety/timeout.js';
 import { printError } from '../lib/safety/print-error.js';
+import { resolveProOrigin } from '../lib/credentials.js';
 
 // ──── chain URL parser ────────────────────────────────────────────────────────
 
@@ -227,6 +228,7 @@ export async function executeChain(inputPaths: string[], opts: ChainOptions): Pr
     signal: ac.signal,
     cache: new Map(),
     executionId: randomUUID(),
+    proOrigin: resolveProOrigin(),
   };
 
   // Run with intermediate saves if requested
@@ -266,7 +268,8 @@ export async function executeChain(inputPaths: string[], opts: ChainOptions): Pr
     try {
       outputs = await runChain(chain, inputFiles, ctx, registry);
     } catch (err) {
-      await printError('Chain error', err);
+      const allFree = chain.every((step) => registry.toolsById.get(step.toolId)?.cost === 'free');
+      await printError('Chain error', err, allFree ? null : undefined);
       process.exit(1);
     } finally {
       if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
