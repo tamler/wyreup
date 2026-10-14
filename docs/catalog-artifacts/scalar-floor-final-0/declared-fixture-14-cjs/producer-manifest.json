@@ -1,0 +1,35 @@
+{
+  "caseKey": "declared-fixture-14-cjs",
+  "engineId": "youtube-rpm-calculator",
+  "oracleKey": "declared-fixture-14",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "views": 250000,
+    "RPM": 4
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-14-cjs/output-1.json",
+      "bytes": 1072,
+      "sha256": "a78c79a3efd498b2057caa49654aab820532a27c29ccf9a9f49a4d2339cfcfa6",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:04.698Z",
+  "finishedAt": "2026-10-12T09:33:04.701Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

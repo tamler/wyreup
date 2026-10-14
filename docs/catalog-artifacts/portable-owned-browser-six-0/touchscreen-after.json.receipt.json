@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/portable-owned-browser-six-0/touchscreen-after.json",
+    "bytes": 409,
+    "sha256": "f9cbb73ace0fe0d3b7b34e4e15053c3f92a964e42436467ba9989852c7039fe1"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:61098/tools/touchscreen-dead-zone-tester/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

@@ -1,0 +1,46 @@
+{
+  "caseKey": "word-unicode-cjs",
+  "engineId": "word-counter",
+  "oracleKey": "word-unicode",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "postLimit": 5
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "a👩‍💻"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/word-unicode-cjs/output-1.json",
+      "bytes": 342,
+      "sha256": "c9c307e6e70a1a8d284cf6a0e7c4cc4c048a5fd2e3a855f1b62151244b39cbed",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "9b915e3496d00980196af2517f70ea87fd90f5c0bbc05e2fe91131686feba9a1",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:00.622Z",
+  "finishedAt": "2026-10-12T12:28:00.626Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Counting words"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

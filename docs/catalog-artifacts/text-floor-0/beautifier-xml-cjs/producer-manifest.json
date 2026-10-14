@@ -1,0 +1,55 @@
+{
+  "caseKey": "beautifier-xml-cjs",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-xml",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "language": "xml"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "<root><a>x</a></root>"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/beautifier-xml-cjs/output-1.bin",
+      "bytes": 26,
+      "sha256": "1725cb7425cbad472afa1eb4fda8efcfca9fddb5b2ca8b3496ab1610d26bfe29",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:37:34.654Z",
+  "finishedAt": "2026-10-12T10:37:34.704Z",
+  "progress": [
+    {
+      "stage": "loading-deps",
+      "percent": 0,
+      "message": "Loading formatter"
+    },
+    {
+      "stage": "processing",
+      "percent": 30,
+      "message": "Formatting XML"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    },
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-80-esm",
+  "engineId": "speaker-box-volume-calculator",
+  "oracleKey": "declared-fixture-80",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "outerWidthCm": 30,
+    "outerHeightCm": 30,
+    "outerDepthCm": 30,
+    "panelThicknessCm": 2.5,
+    "driverDisplacementL": 1,
+    "portDisplacementL": 0.5,
+    "braceDisplacementL": 0.125
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-80-esm/output-1.json",
+      "bytes": 461,
+      "sha256": "5da1dbc85ccecd6c9042dc81a990510178962a550230d80f32e8accacc70855b",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:28:02.684Z",
+  "finishedAt": "2026-10-12T12:28:02.686Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

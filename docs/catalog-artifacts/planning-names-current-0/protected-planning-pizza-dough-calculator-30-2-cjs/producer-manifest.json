@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-pizza-dough-calculator-30-2-cjs",
+  "engineId": "pizza-dough-calculator",
+  "oracleKey": "protected-planning-pizza-dough-calculator-30-2",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-pizza-dough-calculator-30-2-cjs/output-1.json",
+      "bytes": 222,
+      "sha256": "d997c87eeb1ab635b6772a37a70fe91ea2ee5c6816f9252e2a3459983a401d13",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:23:54.753Z",
+  "finishedAt": "2026-10-12T13:23:54.755Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

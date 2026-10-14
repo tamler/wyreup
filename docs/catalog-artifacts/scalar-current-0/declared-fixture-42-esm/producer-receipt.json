@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "concrete-bag-calculator",
+  "caseKey": "declared-fixture-42-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-42",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-0/declared-fixture-42-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:19:20.898Z",
+  "finishedAt": "2026-10-12T09:19:21.021Z",
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-42-esm/producer.log",
+    "bytes": 1126,
+    "sha256": "083854f978dc954c6542a1fc60b5403a67e41ac102b9f8bc327d52e6cd2f34dd"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6038,
+      "sha256": "faa2011767a1b249ca644ed8a1a8170f2dc422c8f0e41684a2371f95f2fcf4b7"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-42-esm/producer-manifest.json",
+    "bytes": 1211,
+    "sha256": "0de2b4ca634757007819e44716a54e1d014663269ca9977dde95b0a6957ccc90"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-42-esm/output-1.json",
+      "bytes": 583,
+      "sha256": "0c252f521ee1403c0a8249145dc5a980d1eac9efc580e7418ed3110a82ea830b",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-42",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/building.test.ts",
+        "bytes": 11254,
+        "sha256": "f3b0a6268aaf811504b16c2f48c13f97644d21d8b3db8033c6928c4b9a7c2684"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

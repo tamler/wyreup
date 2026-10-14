@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-60-cjs",
+  "engineId": "wallpaper-roll-calculator",
+  "oracleKey": "declared-fixture-60",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "wallPerimeterM": 10,
+    "heightM": 2.5,
+    "rollWidthM": 0.5,
+    "rollLengthM": 10,
+    "patternRepeatM": 0.5,
+    "trimEachEndM": 0.1,
+    "extraRolls": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-60-cjs/output-1.json",
+      "bytes": 370,
+      "sha256": "676f96093eceeb0f3f1fc2759e7010f04c37b407506ab408e5e87fcfdd28da73",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:50.362Z",
+  "finishedAt": "2026-10-12T12:27:50.364Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

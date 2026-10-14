@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/portable-owned-browser-six-0/countdown-done.json",
+    "bytes": 103,
+    "sha256": "bf84a3fbc9429572e90e3d0f95d3903f4a455a2c675853a7252ac68588a29f3f"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:61098/tools/countdown-timer/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

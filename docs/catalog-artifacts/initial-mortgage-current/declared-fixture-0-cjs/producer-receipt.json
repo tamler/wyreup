@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "mortgage-calculator",
+  "caseKey": "declared-fixture-0-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-0",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/initial-mortgage-current/declared-fixture-0-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:18:15.914Z",
+  "finishedAt": "2026-10-12T09:18:16.106Z",
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "log": {
+    "path": "docs/catalog-artifacts/initial-mortgage-current/declared-fixture-0-cjs/producer.log",
+    "bytes": 1126,
+    "sha256": "afeba923ce8771173b7d1a0b6ccd8b1790f5d1a66936df26fb231899b3fa4f09"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6038,
+      "sha256": "faa2011767a1b249ca644ed8a1a8170f2dc422c8f0e41684a2371f95f2fcf4b7"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/initial-mortgage-current/declared-fixture-0-cjs/producer-manifest.json",
+    "bytes": 1198,
+    "sha256": "b82c1cbf92730ccab19a38d89d90b6702988fea17fa2f52ff4ed331452f14fbf"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/initial-mortgage-current/declared-fixture-0-cjs/output-1.json",
+      "bytes": 10291,
+      "sha256": "6720ae4406fac3870f1963318682ee414ba5998e147809d4ed4b0ecdf3a4b8b5",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/finance.test.ts",
+        "bytes": 32683,
+        "sha256": "94b353861bd8bef4d8da8360f2f1386413919cae0930ac29eac7210078ebabe2"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

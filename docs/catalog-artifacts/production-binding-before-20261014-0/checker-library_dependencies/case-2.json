@@ -1,0 +1,47 @@
+{
+  "engineId": "gamepad-tester",
+  "caseKey": "portable-owned-browser-six-0-gamepad-tester",
+  "oracleKey": "browser-fixed-gamepad-tester",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/producer-gamepad-tester.json",
+    "bytes": 5396,
+    "sha256": "92146706002fa534789aba9f7659b721c1355eb07a0aaab5993a1fb87f3941e4"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/gamepad.json",
+      "bytes": 276,
+      "sha256": "18ce33ac729e5bf1aaa8cf7e0772d7cfcf34f1ad224c342a1d748b9938d9adee"
+    }
+  ],
+  "sourceBindingDigest": "f178e4893baf2978e0833246392033091dd288b376b8475fd11db2f6646713be",
+  "role": "checker",
+  "owner": "library_dependencies",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/production-binding-before-20261014-0",
+    "--checker-owner",
+    "library_dependencies"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-13T16:25:10.961Z",
+  "finishedAt": "2026-10-13T16:25:11.112Z",
+  "log": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/checker-library_dependencies/checker-native.log",
+    "bytes": 5946,
+    "sha256": "34de0aa6100cb8e1103dc6da2c9b7baf75801b3a76b8dfefe31f02b35fccfebc"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 69839,
+      "sha256": "49e30815aed0acbf083da1d6078128bff36ca256f43cfc21ced67b6c8b0aea68"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

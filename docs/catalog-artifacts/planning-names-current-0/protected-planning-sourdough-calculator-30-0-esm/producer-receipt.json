@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "sourdough-calculator",
+  "caseKey": "protected-planning-sourdough-calculator-30-0-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-sourdough-calculator-30-0",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-sourdough-calculator-30-0-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:55.272Z",
+  "finishedAt": "2026-10-12T13:23:55.519Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sourdough-calculator-30-0-esm/producer.log",
+    "bytes": 1129,
+    "sha256": "5b76739fcec849d8527d19687daf1c5cb6cb67fc14da9d20c827bb91891bbc94"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sourdough-calculator-30-0-esm/producer-manifest.json",
+    "bytes": 1130,
+    "sha256": "f1b9bb517d13bf666b4aeaee58faed8da43bfd96f8784f462745306d6ec78c55"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sourdough-calculator-30-0-esm/output-1.json",
+      "bytes": 345,
+      "sha256": "093bb0df374f3b3700fe83ec4636287a685a8c90d3d24792f28af15237bfe915",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-sourdough-calculator-30-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

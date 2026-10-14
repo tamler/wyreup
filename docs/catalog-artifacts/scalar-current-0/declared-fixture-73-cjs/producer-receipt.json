@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "battery-runtime-calculator",
+  "caseKey": "declared-fixture-73-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-73",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-0/declared-fixture-73-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:19:28.959Z",
+  "finishedAt": "2026-10-12T09:19:29.102Z",
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-73-cjs/producer.log",
+    "bytes": 1100,
+    "sha256": "c0eb160426de1a6d39c80b5efb906840678a573833adfeaa903e33300be100f2"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6038,
+      "sha256": "faa2011767a1b249ca644ed8a1a8170f2dc422c8f0e41684a2371f95f2fcf4b7"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-73-cjs/producer-manifest.json",
+    "bytes": 1173,
+    "sha256": "e32f68ab9bc798dd27dd3fb66b758962543c52ce08a0eda5f7fcbbf8029c92eb"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-73-cjs/output-1.json",
+      "bytes": 306,
+      "sha256": "3f354123f67919828bf5dfbbd9ba4e47a9a55d2cb2d883b727049b71a847ebf9",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-73",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/hardware.test.ts",
+        "bytes": 10708,
+        "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

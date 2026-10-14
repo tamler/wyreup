@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "number-base-converter",
+  "caseKey": "utf8-decimal-decode-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "utf8-decimal-decode",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/text-current-0/utf8-decimal-decode-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:28:33.754Z",
+  "finishedAt": "2026-10-12T10:28:33.872Z",
+  "sourceBindingDigest": "d1730fb15f69e76d5fd4a19fe635447c70791854d81b0d60be52a042151a170c",
+  "log": {
+    "path": "docs/catalog-artifacts/text-current-0/utf8-decimal-decode-esm/producer.log",
+    "bytes": 1218,
+    "sha256": "bd12400e0a412161e1a560bee3dce87e6bf8f4b82baf94ace6be64a7dc2bcd48"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-current-0/utf8-decimal-decode-esm/producer-manifest.json",
+    "bytes": 1354,
+    "sha256": "c4db87f66192c8be5be5929eb29399adfe7081af5c54ef46def1da3fa513ba34"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/utf8-decimal-decode-esm/output-1.bin",
+      "bytes": 2,
+      "sha256": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+      "mime": "text/plain"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "utf8-decimal-decode",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/tools/number-base-converter/extensions.test.ts",
+        "bytes": 5273,
+        "sha256": "f1f182536a1aec91b91498b799c1e38efd8b10e7dd60e776fbb63c2e1db7b2c5"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

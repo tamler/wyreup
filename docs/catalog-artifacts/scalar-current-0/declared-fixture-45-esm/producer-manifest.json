@@ -1,0 +1,38 @@
+{
+  "caseKey": "declared-fixture-45-esm",
+  "engineId": "roof-pitch-rafter-calculator",
+  "oracleKey": "declared-fixture-45",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "runM": 4,
+    "riseM": 3,
+    "ridgeLengthM": 10,
+    "planes": 2,
+    "overhangM": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-45-esm/output-1.json",
+      "bytes": 578,
+      "sha256": "7af8f6909d73d890cd8803477d1a8a604cee86b46a5d2d1b4c33d3bbc1f9e61a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:21.792Z",
+  "finishedAt": "2026-10-12T09:19:21.795Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "roof-pitch-rafter-calculator",
+  "caseKey": "declared-fixture-45-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-45",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/bound-all-current-0/declared-fixture-45-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:43.000Z",
+  "finishedAt": "2026-10-12T12:27:43.231Z",
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-45-esm/producer.log",
+    "bytes": 1088,
+    "sha256": "9e54439f0a6c9877ef6ad61955877bae1c80760e55a0345982760d5b95e9e64f"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-45-esm/producer-manifest.json",
+    "bytes": 1152,
+    "sha256": "c9657a7d54981a9435c7bf903ee47f327441ba631ab11afc437254dec224ab64"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-45-esm/output-1.json",
+      "bytes": 578,
+      "sha256": "7af8f6909d73d890cd8803477d1a8a604cee86b46a5d2d1b4c33d3bbc1f9e61a",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-45",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/building.test.ts",
+        "bytes": 11254,
+        "sha256": "f3b0a6268aaf811504b16c2f48c13f97644d21d8b3db8033c6928c4b9a7c2684"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

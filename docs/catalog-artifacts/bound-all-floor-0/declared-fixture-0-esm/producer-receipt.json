@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "mortgage-calculator",
+  "caseKey": "declared-fixture-0-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-0",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-0-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:21.881Z",
+  "finishedAt": "2026-10-12T12:27:22.160Z",
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-0-esm/producer.log",
+    "bytes": 1124,
+    "sha256": "138c5b56c6d5fa6f36490085e6ff2d19c4d43d34e766a1aebbb796404102440f"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-0-esm/producer-manifest.json",
+    "bytes": 1203,
+    "sha256": "b62da24b912e1b8b0b9b4c93ff584ea7e32346aa4d0105a444f0e25606995980"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-0-esm/output-1.json",
+      "bytes": 10291,
+      "sha256": "6720ae4406fac3870f1963318682ee414ba5998e147809d4ed4b0ecdf3a4b8b5",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/finance.test.ts",
+        "bytes": 32683,
+        "sha256": "94b353861bd8bef4d8da8360f2f1386413919cae0930ac29eac7210078ebabe2"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

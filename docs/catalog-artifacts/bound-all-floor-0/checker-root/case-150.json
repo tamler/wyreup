@@ -1,0 +1,48 @@
+{
+  "engineId": "ohms-law-calculator",
+  "caseKey": "declared-fixture-70-esm",
+  "oracleKey": "declared-fixture-70",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-70-esm/producer-receipt.json",
+    "bytes": 2169,
+    "sha256": "d0fc7b1bba401e6953f19462a14c863ef0f7cfb04ea328908d72956616c414f0"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-70-esm/output-1.json",
+      "bytes": 362,
+      "sha256": "6e8d1f95c8b80d49c2bb427565684b2e390e0466a98f948ba1cea7e02e1e84a9",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-floor-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:07.674Z",
+  "finishedAt": "2026-10-12T12:29:09.016Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/checker-root/checker-native.log",
+    "bytes": 170668,
+    "sha256": "910f97489564a75eeb5446d6bff16c42df4ee18a3e4bdbc1425bcd75279c79f9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

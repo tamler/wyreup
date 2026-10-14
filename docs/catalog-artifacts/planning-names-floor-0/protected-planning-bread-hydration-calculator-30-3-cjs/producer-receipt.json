@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "bread-hydration-calculator",
+  "caseKey": "protected-planning-bread-hydration-calculator-30-3-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-bread-hydration-calculator-30-3",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bread-hydration-calculator-30-3-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:02.042Z",
+  "finishedAt": "2026-10-12T13:24:02.329Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bread-hydration-calculator-30-3-cjs/producer.log",
+    "bytes": 1156,
+    "sha256": "416457f6c4f1e0c0da93ff1da115481a8839a9c249c7b2bd83045647da75bff2"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bread-hydration-calculator-30-3-cjs/producer-manifest.json",
+    "bytes": 1153,
+    "sha256": "d1ad71e3a29db2c9b150079d6f5e128f3b25788f0db2d880bc82a1b6d2b2d78f"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bread-hydration-calculator-30-3-cjs/output-1.json",
+      "bytes": 123,
+      "sha256": "c8c300d1e19ccf8a06b973f8d78419bdcab394ca6511ebe398cb377dcab21507",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-bread-hydration-calculator-30-3",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

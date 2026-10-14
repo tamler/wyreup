@@ -1,0 +1,48 @@
+{
+  "engineId": "remove-duplicate-lines-online",
+  "caseKey": "duplicate-lines-canonical-esm",
+  "oracleKey": "duplicate-lines-canonical",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/duplicate-lines-canonical-esm/producer-receipt.json",
+    "bytes": 2218,
+    "sha256": "c76fe75c96133901f6f1f33ab4decb2ed03fbd7a8b3cdffb953c4c6cec537d00"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/duplicate-lines-canonical-esm/output-1.bin",
+      "bytes": 5,
+      "sha256": "788047686cb2f8e0cbf35692cf0a4a13324b5fd48599ad4115a364d9eb6cb0f4",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "b441dc8e5876219ecff25b07143934a11e486f0f51cd6e1646d82f7ede28b84a",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-floor-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:07.674Z",
+  "finishedAt": "2026-10-12T12:29:09.016Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/checker-root/checker-native.log",
+    "bytes": 170668,
+    "sha256": "910f97489564a75eeb5446d6bff16c42df4ee18a3e4bdbc1425bcd75279c79f9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

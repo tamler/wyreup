@@ -1,0 +1,35 @@
+{
+  "caseKey": "declared-fixture-3-cjs",
+  "engineId": "discount-calculator",
+  "oracleKey": "declared-fixture-3",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "originalPrice": 100,
+    "discountRatesJson": "[{\"percent\":20},{\"percent\":10}]"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-3-cjs/output-1.json",
+      "bytes": 694,
+      "sha256": "7be8a62038ed71ed3f1d17c212b484fe65f0ff705c6065cfb3c487b34e2cb7f8",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:23.911Z",
+  "finishedAt": "2026-10-12T12:27:23.914Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

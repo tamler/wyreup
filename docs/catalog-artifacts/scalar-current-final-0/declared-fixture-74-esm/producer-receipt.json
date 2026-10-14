@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "projector-throw-distance-calculator",
+  "caseKey": "declared-fixture-74-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-74",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-74-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:33:17.772Z",
+  "finishedAt": "2026-10-12T09:33:17.894Z",
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-74-esm/producer.log",
+    "bytes": 1116,
+    "sha256": "e297cbf7bdeed31a19080aeb39814e8797067461a1bed99d0e4facd60030e7d4"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6390,
+      "sha256": "dce30c57bae2853350af76e0dc7f4af6edd40e664351a638d5948949efbfc762"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-74-esm/producer-manifest.json",
+    "bytes": 1177,
+    "sha256": "19e5ada08bafda1dd8f196d2645c69b4e43e183eca40df4d4a25c3f04d7ad8f9"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-74-esm/output-1.json",
+      "bytes": 393,
+      "sha256": "62986d68ec057811c1bc6a8284b0892012f15338e7f259ca2c45dcffeaef96e7",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-74",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/hardware.test.ts",
+        "bytes": 10708,
+        "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

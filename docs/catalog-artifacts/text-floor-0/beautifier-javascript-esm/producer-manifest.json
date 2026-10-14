@@ -1,0 +1,40 @@
+{
+  "caseKey": "beautifier-javascript-esm",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-javascript",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "language": "javascript"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "const x={a:1}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/beautifier-javascript-esm/output-1.bin",
+      "bytes": 20,
+      "sha256": "573440a2c5b7ce4753a79769e322c3713be0477ce888156f3bb1ed08e2c3dbc6",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T10:37:33.030Z",
+  "finishedAt": "2026-10-12T10:37:33.053Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

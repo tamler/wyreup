@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/ci-portable-current-0/seating.csv",
+    "bytes": 104,
+    "sha256": "8982fc8bf82782132cf78023eb973affa591080fc523151dcdc06de507b1e8f1"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:58503/tools/wedding-seating-chart-builder/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "board-foot-calculator",
+  "caseKey": "declared-fixture-61-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-61",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-61-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:33:14.589Z",
+  "finishedAt": "2026-10-12T09:33:14.721Z",
+  "sourceBindingDigest": "506d8ba026f1be4857eb6afbbedc67fbbdd25b7f3c64360c1cb87ba59960624c",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-61-cjs/producer.log",
+    "bytes": 1103,
+    "sha256": "6dc690b81eff04b832ba300031b824489836e533f983dbb473fa5e0d8bee434c"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6390,
+      "sha256": "dce30c57bae2853350af76e0dc7f4af6edd40e664351a638d5948949efbfc762"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-61-cjs/producer-manifest.json",
+    "bytes": 1209,
+    "sha256": "867a425dbf9ceba20451da7b7b0e7c45368d7c89a4619c7e6e7a741aeb2e64b9"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-61-cjs/output-1.json",
+      "bytes": 738,
+      "sha256": "965d39dcc95c576612267a6333966005b038493c4e50e2835f215ef079d5d4cf",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-61",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/building.test.ts",
+        "bytes": 11254,
+        "sha256": "f3b0a6268aaf811504b16c2f48c13f97644d21d8b3db8033c6928c4b9a7c2684"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

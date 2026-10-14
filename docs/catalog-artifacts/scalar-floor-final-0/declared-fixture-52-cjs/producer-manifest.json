@@ -1,0 +1,37 @@
+{
+  "caseKey": "declared-fixture-52-cjs",
+  "engineId": "sod-calculator",
+  "oracleKey": "declared-fixture-52",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "areaM2": 20,
+    "wastePercent": 10,
+    "rollAreaM2": 2,
+    "rollsPerPallet": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-52-cjs/output-1.json",
+      "bytes": 348,
+      "sha256": "bdef4c7c425a9d7eef2c17816cbcf82d026dc271f614274d0d804f9b4331b834",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:16.539Z",
+  "finishedAt": "2026-10-12T09:33:16.542Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

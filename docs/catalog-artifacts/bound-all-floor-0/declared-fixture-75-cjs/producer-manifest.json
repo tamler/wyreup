@@ -1,0 +1,50 @@
+{
+  "caseKey": "declared-fixture-75-cjs",
+  "engineId": "generator-wattage-calculator",
+  "oracleKey": "declared-fixture-75",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "loads": [
+      {
+        "name": "Motor",
+        "runningW": 100,
+        "startingW": 500,
+        "quantity": 1
+      },
+      {
+        "name": "Lamp",
+        "runningW": 100,
+        "startingW": 100,
+        "quantity": 1
+      }
+    ],
+    "startupMode": "one-at-a-time",
+    "headroomPercent": 25,
+    "powerFactor": 1
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-75-cjs/output-1.json",
+      "bytes": 613,
+      "sha256": "8b0ee4aec44b670d871dd82dec02a56a7a7394602e23b78ce9690ff7fad2038a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4df689a79cdaf085e9f1e7205e72a28a2f59cf17fced6592a5b25d2a7c718abf",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:00.399Z",
+  "finishedAt": "2026-10-12T12:28:00.402Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

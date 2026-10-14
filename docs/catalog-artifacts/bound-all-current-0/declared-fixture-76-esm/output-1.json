@@ -1,0 +1,1 @@
+{"nominalW":800,"dailyKwh":3.2,"totalKwh":96,"days":30,"units":{"nominalW":"watts","dailyKwh":"kilowatt-hours/day","totalKwh":"kilowatt-hours","days":"days"},"assumptions":["Constant sun/total derate entered example; no live weather, tilt, shading, temperature, inverter or PVWatts model.","https://www.nrel.gov/docs/fy14osti/62641.pdf"]}

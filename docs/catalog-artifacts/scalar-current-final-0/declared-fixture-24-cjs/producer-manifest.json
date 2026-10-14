@@ -1,0 +1,38 @@
+{
+  "caseKey": "declared-fixture-24-cjs",
+  "engineId": "stockx-seller-fee-calculator",
+  "oracleKey": "declared-fixture-24",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "unitPrice": 100,
+    "transactionRate": 10,
+    "paymentRate": 3,
+    "productCost": 40,
+    "shippingCost": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-24-cjs/output-1.json",
+      "bytes": 1886,
+      "sha256": "c35748536170da1d01be539ec8790deb37d305db97ef844151b8c29d06adba53",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:05.111Z",
+  "finishedAt": "2026-10-12T09:33:05.114Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

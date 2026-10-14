@@ -1,0 +1,52 @@
+{
+  "engineId": "wedding-seating-chart-builder",
+  "caseKey": "portable-owned-browser-six-0-wedding-seating-chart-builder",
+  "oracleKey": "browser-fixed-wedding-seating-chart-builder",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/producer-wedding-seating-chart-builder.json",
+    "bytes": 5461,
+    "sha256": "e47ba71a65c695ed5572c1d09361460d43c05f963e641d278397d15c2ea85888"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/seating.json",
+      "bytes": 356,
+      "sha256": "0c0265d1703b9e09c1e613cf2755b94a096b49ee8e4fe53563d587e52b14c9f0"
+    },
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/seating.csv",
+      "bytes": 104,
+      "sha256": "8982fc8bf82782132cf78023eb973affa591080fc523151dcdc06de507b1e8f1"
+    }
+  ],
+  "sourceBindingDigest": "34a29489162a026d0e9f2a99b2591b043b902eb590c20a7df78459f7ea45a9a3",
+  "role": "checker",
+  "owner": "library_dependencies",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/production-binding-before-20261014-0",
+    "--checker-owner",
+    "library_dependencies"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-13T16:25:10.961Z",
+  "finishedAt": "2026-10-13T16:25:11.112Z",
+  "log": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/checker-library_dependencies/checker-native.log",
+    "bytes": 5946,
+    "sha256": "34de0aa6100cb8e1103dc6da2c9b7baf75801b3a76b8dfefe31f02b35fccfebc"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 69839,
+      "sha256": "49e30815aed0acbf083da1d6078128bff36ca256f43cfc21ced67b6c8b0aea68"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

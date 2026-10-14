@@ -1,0 +1,38 @@
+{
+  "caseKey": "protected-planning-shipping-dimensional-weight-calculator-32-2-cjs",
+  "engineId": "shipping-dimensional-weight-calculator",
+  "oracleKey": "protected-planning-shipping-dimensional-weight-calculator-32-2",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "inputUnits": "cm-kg",
+    "length": 30.48,
+    "width": 30.48,
+    "height": 30.48,
+    "mass": 4.5359237
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-2-cjs/output-1.json",
+      "bytes": 501,
+      "sha256": "f1520239c4ac4bc139764a656ae68e4a9f6f72437187a6f2029a3843a9143363",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:24:07.311Z",
+  "finishedAt": "2026-10-12T13:24:07.314Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

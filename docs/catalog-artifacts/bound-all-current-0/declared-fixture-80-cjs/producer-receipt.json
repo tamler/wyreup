@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "speaker-box-volume-calculator",
+  "caseKey": "declared-fixture-80-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-80",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/bound-all-current-0/declared-fixture-80-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:59.457Z",
+  "finishedAt": "2026-10-12T12:27:59.693Z",
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-80-cjs/producer.log",
+    "bytes": 1181,
+    "sha256": "e39b98b14c915b5012e34e3b707869cf5b2659470e24bcbd2fe4e5a515713969"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-80-cjs/producer-manifest.json",
+    "bytes": 1257,
+    "sha256": "9faa8e68b7ccdde1d6cd5bdad18721946e73a5d8a066354999e0f2363cdffdc6"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-80-cjs/output-1.json",
+      "bytes": 461,
+      "sha256": "5da1dbc85ccecd6c9042dc81a990510178962a550230d80f32e8accacc70855b",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-80",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/hardware.test.ts",
+        "bytes": 10708,
+        "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-8-cjs",
+  "engineId": "paypal-fee-calculator",
+  "oracleKey": "declared-fixture-8",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "gross": 100,
+    "percent": 10,
+    "fixed": 1
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-8-cjs/output-1.json",
+      "bytes": 1550,
+      "sha256": "08bbb1af7873d18d1c3d5d5140bc0524ed579d9c40e3f4f61df0d161f4d5677a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:01.002Z",
+  "finishedAt": "2026-10-12T09:33:01.006Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-49-cjs",
+  "engineId": "deck-material-calculator",
+  "oracleKey": "declared-fixture-49",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "lengthM": 6,
+    "widthM": 3,
+    "boardWidthM": 0.15,
+    "boardGapM": 0,
+    "stockBoardLengthM": 3,
+    "maxJoistSpacingM": 0.5,
+    "fastenersPerIntersection": 2,
+    "wastePercent": 10
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-49-cjs/output-1.json",
+      "bytes": 533,
+      "sha256": "2829fc9481ec08d2e2c8333e43f465d78e5c1e2a0b339015ebea1be26ada7da7",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:19:22.957Z",
+  "finishedAt": "2026-10-12T09:19:22.959Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

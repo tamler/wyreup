@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-29-cjs",
+  "engineId": "kickstarter-fee-calculator",
+  "oracleKey": "declared-fixture-29",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "campaignGoal": 10000,
+    "pledgedAmount": 10000,
+    "successConfirmed": true,
+    "failedPledgeRate": 10,
+    "platformRate": 5,
+    "processingRate": 3,
+    "processingFixed": 0.2,
+    "successfulPledgeCount": 900
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-29-cjs/output-1.json",
+      "bytes": 1942,
+      "sha256": "500bc14484a72645b18a640d3949bfb71ceb43ed7c966767943115e5005784a2",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:06.412Z",
+  "finishedAt": "2026-10-12T09:33:06.416Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

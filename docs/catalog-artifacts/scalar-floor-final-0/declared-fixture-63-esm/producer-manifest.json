@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-63-esm",
+  "engineId": "stud-wall-calculator",
+  "oracleKey": "declared-fixture-63",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "lengthM": 4,
+    "heightM": 2.4,
+    "maxStudSpacingM": 0.4,
+    "studThicknessM": 0.038,
+    "plateLayers": 3,
+    "blockingRows": 1,
+    "extraStuds": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-63-esm/output-1.json",
+      "bytes": 421,
+      "sha256": "13b0feef2f569197aa85efaad5a6c4c76844e1e78f16b56c959a7b206b620ea7",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:33:19.770Z",
+  "finishedAt": "2026-10-12T09:33:19.773Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

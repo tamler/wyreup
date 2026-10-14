@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "kind": "countdown",
+  "state": "done",
+  "durationMs": 1000,
+  "elapsedMs": 1000
+}

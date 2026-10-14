@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "sourdough-calculator",
+  "caseKey": "protected-planning-sourdough-calculator-30-3-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-sourdough-calculator-30-3",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-sourdough-calculator-30-3-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:58.966Z",
+  "finishedAt": "2026-10-12T13:23:59.239Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-sourdough-calculator-30-3-esm/producer.log",
+    "bytes": 1125,
+    "sha256": "4572bd25c3152bdddb5b4c50f3814a52724ef396b2162536b0a7dcb0516ee98a"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-sourdough-calculator-30-3-esm/producer-manifest.json",
+    "bytes": 1128,
+    "sha256": "dc8396b25ca807fef0ff241ceebb8f1d6b3fd23f672330c124c1e6b3ff62f237"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-sourdough-calculator-30-3-esm/output-1.json",
+      "bytes": 345,
+      "sha256": "093bb0df374f3b3700fe83ec4636287a685a8c90d3d24792f28af15237bfe915",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-sourdough-calculator-30-3",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

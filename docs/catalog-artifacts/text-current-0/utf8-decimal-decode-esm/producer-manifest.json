@@ -1,0 +1,48 @@
+{
+  "caseKey": "utf8-decimal-decode-esm",
+  "engineId": "number-base-converter",
+  "oracleKey": "utf8-decimal-decode",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "conversionKind": "utf8-bytes",
+    "byteFormat": "decimal",
+    "direction": "decode"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "195 169"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/utf8-decimal-decode-esm/output-1.bin",
+      "bytes": 2,
+      "sha256": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "d1730fb15f69e76d5fd4a19fe635447c70791854d81b0d60be52a042151a170c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T10:28:33.864Z",
+  "finishedAt": "2026-10-12T10:28:33.866Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Converting number base"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

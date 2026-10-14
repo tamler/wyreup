@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "amazon-fba-profit-calculator",
+  "caseKey": "declared-fixture-5-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-5",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-0/declared-fixture-5-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:19:11.400Z",
+  "finishedAt": "2026-10-12T09:19:11.531Z",
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-5-cjs/producer.log",
+    "bytes": 1205,
+    "sha256": "a1dfe84faa14b3483060a5cb709e44827362009511cba875e7b985a6ef3464db"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6038,
+      "sha256": "faa2011767a1b249ca644ed8a1a8170f2dc422c8f0e41684a2371f95f2fcf4b7"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-5-cjs/producer-manifest.json",
+    "bytes": 1309,
+    "sha256": "a86575288f39a98eaad4c7a5a7106c31fe99a8f74de378861cd1df5b39449b69"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-5-cjs/output-1.json",
+      "bytes": 2186,
+      "sha256": "d6528f3705188d5b7c29fc52582a11f9bbf3eaeb6157ad276eef91ec7907c56f",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-5",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/finance.test.ts",
+        "bytes": 32683,
+        "sha256": "94b353861bd8bef4d8da8360f2f1386413919cae0930ac29eac7210078ebabe2"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

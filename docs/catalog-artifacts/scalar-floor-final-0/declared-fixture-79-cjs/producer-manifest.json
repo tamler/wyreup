@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-79-cjs",
+  "engineId": "solar-battery-bank-calculator",
+  "oracleKey": "declared-fixture-79",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "dailyWh": 2000,
+    "autonomyDays": 2,
+    "bankV": 24,
+    "usableFraction": 0.8,
+    "efficiency": 0.9,
+    "batteryV": 12,
+    "batteryAh": 100
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-79-cjs/output-1.json",
+      "bytes": 554,
+      "sha256": "7e78cff072d57a8d8037cc2919d76e79f1077b53ba0c92e0fbfa6111b888206f",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:24.848Z",
+  "finishedAt": "2026-10-12T09:33:24.850Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

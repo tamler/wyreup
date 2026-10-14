@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "solar-panel-output-calculator",
+  "caseKey": "declared-fixture-76-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-76",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-76-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:33:18.294Z",
+  "finishedAt": "2026-10-12T09:33:18.425Z",
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-76-esm/producer.log",
+    "bytes": 1092,
+    "sha256": "f7ee486e950acd99de2405bf218aa0caadc2c5fb2ddcd2c4a30d1be7b53a7b55"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6390,
+      "sha256": "dce30c57bae2853350af76e0dc7f4af6edd40e664351a638d5948949efbfc762"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-76-esm/producer-manifest.json",
+    "bytes": 1153,
+    "sha256": "dfb679547950a6e7f52851a3d08ab73f0f48ad0ec48e0d249a3592ae0f8ea6c1"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-76-esm/output-1.json",
+      "bytes": 338,
+      "sha256": "889e26361127d2aaedc91c20ba8dab6cc1ee452eb20cd3ea3abccdb2c9298746",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-76",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/hardware.test.ts",
+        "bytes": 10708,
+        "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

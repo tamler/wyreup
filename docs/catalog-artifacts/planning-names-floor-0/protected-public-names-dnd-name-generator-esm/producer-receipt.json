@@ -1,0 +1,64 @@
+{
+  "role": "producer",
+  "engineId": "dnd-name-generator",
+  "caseKey": "protected-public-names-dnd-name-generator-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-public-names-dnd-name-generator",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-public-names-dnd-name-generator-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:16.219Z",
+  "finishedAt": "2026-10-12T13:24:16.491Z",
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-public-names-dnd-name-generator-esm/producer.log",
+    "bytes": 1155,
+    "sha256": "02937d7ef8b2f619b0dfde843a0c577f62bde42d0b155bcaf9da3fb3c24d68b9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-public-names-dnd-name-generator-esm/producer-manifest.json",
+    "bytes": 1182,
+    "sha256": "dd43df817fab48cde2dfad09928c1e870d50f76d0ec4e38c284d32b1940a02f8"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-public-names-dnd-name-generator-esm/output-1.json",
+      "bytes": 554,
+      "sha256": "aba7ee268896a1845944667eed269060f3f10745c8b5f039a35b8a68fca6efdf",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-public-names-dnd-name-generator",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-names.test.ts",
+        "bytes": 3266,
+        "sha256": "dedf72ff14d753a5da0e1d052c10df45fc58ee763f69b2ee9553d2b9a1c356f9"
+      },
+      {
+        "path": "packages/core/src/utilities/names.ts",
+        "bytes": 7327,
+        "sha256": "06337c5792e10006ed95275f467edc8b5c699833735df37a81c96ccad8647737"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

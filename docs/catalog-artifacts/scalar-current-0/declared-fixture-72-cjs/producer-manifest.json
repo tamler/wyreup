@@ -1,0 +1,39 @@
+{
+  "caseKey": "declared-fixture-72-cjs",
+  "engineId": "wire-size-calculator",
+  "oracleKey": "declared-fixture-72",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "supplyV": 24,
+    "currentA": 10,
+    "oneWayLengthM": 10,
+    "maxDropPercent": 3,
+    "temperatureC": 20,
+    "phase": "dc"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-72-cjs/output-1.json",
+      "bytes": 822,
+      "sha256": "830f38f03973084bd71539b0948f7ffa5eee8c7c9ab896784912287c87cd7139",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:19:28.827Z",
+  "finishedAt": "2026-10-12T09:19:28.830Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

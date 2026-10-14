@@ -1,0 +1,38 @@
+{
+  "caseKey": "duplicate-lines-empty-cjs",
+  "engineId": "remove-duplicate-lines-online",
+  "oracleKey": "duplicate-lines-empty",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {},
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": ""
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/duplicate-lines-empty-cjs/output-1.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "b441dc8e5876219ecff25b07143934a11e486f0f51cd6e1646d82f7ede28b84a",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:13.921Z",
+  "finishedAt": "2026-10-12T12:28:13.926Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/touchscreen-before.json",
+    "bytes": 409,
+    "sha256": "1bc9ee45ee0fda1b486b06d6e704e8b7cc354008e6965567b91b384bfa6afaf9"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:55517/tools/touchscreen-dead-zone-tester/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

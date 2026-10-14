@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "ups-runtime-calculator",
+  "caseKey": "declared-fixture-78-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-78",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-78-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:28:01.682Z",
+  "finishedAt": "2026-10-12T12:28:01.937Z",
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-78-cjs/producer.log",
+    "bytes": 1135,
+    "sha256": "412fe2215ae530f23a77c95a81a456ecf03fabe025c04017666784fd8cd15414"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-78-cjs/producer-manifest.json",
+    "bytes": 1213,
+    "sha256": "ae0cb8a0b774b3b4099a73d9644dd0fdec6e152c69b48aaa5666dab0fcb69c17"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-78-cjs/output-1.json",
+      "bytes": 424,
+      "sha256": "389ef82e8375955e453016cbeb1c7b10348fd7844f2ba40bbb6ab063676ddffe",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-78",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/hardware.test.ts",
+        "bytes": 10708,
+        "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

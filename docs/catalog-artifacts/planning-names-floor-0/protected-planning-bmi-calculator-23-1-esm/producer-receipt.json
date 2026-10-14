@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "bmi-calculator",
+  "caseKey": "protected-planning-bmi-calculator-23-1-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-bmi-calculator-23-1",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bmi-calculator-23-1-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:36.594Z",
+  "finishedAt": "2026-10-12T13:23:36.869Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bmi-calculator-23-1-esm/producer.log",
+    "bytes": 1095,
+    "sha256": "f617452f2768e11dc342e82e596ce44f10e855dfb4af8921ef3f4f1d3ec94cf2"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bmi-calculator-23-1-esm/producer-manifest.json",
+    "bytes": 1104,
+    "sha256": "3f75e8a86250a6fa91166bd35e00e8c90d88c48c039d000699d8ec6d713e25c5"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-bmi-calculator-23-1-esm/output-1.json",
+      "bytes": 220,
+      "sha256": "bf9828bdaf3a9ff6ad1e943473236eb760bd72f8be36b4f35ff563dbfcd74e14",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-bmi-calculator-23-1",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

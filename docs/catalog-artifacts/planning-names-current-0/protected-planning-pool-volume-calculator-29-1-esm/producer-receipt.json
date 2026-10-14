@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "pool-volume-calculator",
+  "caseKey": "protected-planning-pool-volume-calculator-29-1-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-pool-volume-calculator-29-1",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-pool-volume-calculator-29-1-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:47.177Z",
+  "finishedAt": "2026-10-12T13:23:47.416Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-pool-volume-calculator-29-1-esm/producer.log",
+    "bytes": 1139,
+    "sha256": "fa54b344f41c9fa42172d2c6c114921b5c75b4401366c63155653d79744afd94"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-pool-volume-calculator-29-1-esm/producer-manifest.json",
+    "bytes": 1138,
+    "sha256": "b5d277f9c58c14588f2557601e5618c603aebbad70c0440586ba55596193a324"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-pool-volume-calculator-29-1-esm/output-1.json",
+      "bytes": 257,
+      "sha256": "87e60f227c1f223a3ca14314d31f1742c4e753c23be59480eb6f2e382f45fe63",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-pool-volume-calculator-29-1",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

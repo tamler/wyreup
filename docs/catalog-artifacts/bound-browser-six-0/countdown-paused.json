@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "kind": "countdown",
+  "state": "paused",
+  "durationMs": 300000,
+  "elapsedMs": 12000
+}

@@ -1,0 +1,48 @@
+{
+  "caseKey": "utf8-hex-encode-cjs",
+  "engineId": "number-base-converter",
+  "oracleKey": "utf8-hex-encode",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "conversionKind": "utf8-bytes",
+    "byteFormat": "hex",
+    "direction": "encode"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "é"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/utf8-hex-encode-cjs/output-1.bin",
+      "bytes": 5,
+      "sha256": "45263d5d5adfccbb950d14c0fad5468167a7e2d1a0928c33b5623f05f545190d",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "d1730fb15f69e76d5fd4a19fe635447c70791854d81b0d60be52a042151a170c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:37:36.011Z",
+  "finishedAt": "2026-10-12T10:37:36.013Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Converting number base"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

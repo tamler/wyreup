@@ -1,0 +1,37 @@
+{
+  "caseKey": "declared-fixture-18-esm",
+  "engineId": "kdp-royalty-calculator",
+  "oracleKey": "declared-fixture-18",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "mode": "ebook70",
+    "eligibilityConfirmed": true,
+    "price": 10,
+    "deliveryCost": 1
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-18-esm/output-1.json",
+      "bytes": 1458,
+      "sha256": "bffcd0b78766dee92e87220696b0813793ebc741f55b2f52c977cfe488690d5a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:27:31.501Z",
+  "finishedAt": "2026-10-12T12:27:31.503Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-planning-propane-usage-calculator-33-4-esm",
+  "engineId": "propane-usage-calculator",
+  "oracleKey": "protected-planning-propane-usage-calculator-33-4",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "durationHours": 0,
+    "availableGallons": 0,
+    "pricePerGallon": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-propane-usage-calculator-33-4-esm/output-1.json",
+      "bytes": 245,
+      "sha256": "7d529a50104990f3f5c4a4cd84d9e22927268920a0dfc738e8bf6c3fd9b3f3a5",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:07.739Z",
+  "finishedAt": "2026-10-12T13:24:07.741Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

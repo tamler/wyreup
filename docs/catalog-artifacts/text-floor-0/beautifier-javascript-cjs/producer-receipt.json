@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "code-beautifier",
+  "caseKey": "beautifier-javascript-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "beautifier-javascript",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/text-floor-0/beautifier-javascript-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:37:33.059Z",
+  "finishedAt": "2026-10-12T10:37:33.235Z",
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "log": {
+    "path": "docs/catalog-artifacts/text-floor-0/beautifier-javascript-cjs/producer.log",
+    "bytes": 1087,
+    "sha256": "51e34f2f523c4b947bcfe6a04fd0b71009a6ac333b08111c23dc452476f94987"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-floor-0/beautifier-javascript-cjs/producer-manifest.json",
+    "bytes": 1169,
+    "sha256": "5d5c784313f85ae7b9a6b1f33ae060df1efb12a7effa898674d4b85c8212537a"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/beautifier-javascript-cjs/output-1.bin",
+      "bytes": 20,
+      "sha256": "573440a2c5b7ce4753a79769e322c3713be0477ce888156f3bb1ed08e2c3dbc6",
+      "mime": "text/plain"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "beautifier-javascript",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/code-beautifier.test.ts",
+        "bytes": 2162,
+        "sha256": "56dc8be8588bb9a25bee99eca951ca34ca27e913a229274b0dde4edc3869c667"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-70-esm",
+  "engineId": "ohms-law-calculator",
+  "oracleKey": "declared-fixture-70",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "pair": "VR",
+    "first": 12,
+    "second": 6
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-70-esm/output-1.json",
+      "bytes": 362,
+      "sha256": "6e8d1f95c8b80d49c2bb427565684b2e390e0466a98f948ba1cea7e02e1e84a9",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:28.183Z",
+  "finishedAt": "2026-10-12T09:19:28.185Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

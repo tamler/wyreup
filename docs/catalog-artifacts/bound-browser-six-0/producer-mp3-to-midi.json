@@ -1,0 +1,262 @@
+{
+  "role": "producer",
+  "engineId": "mp3-to-midi",
+  "caseKey": "bound-browser-six-0-mp3-to-midi",
+  "oracleKey": "browser-fixed-mp3-to-midi",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "vitest.production.config.ts",
+    "packages/web/test/catalog-baseline-browser.test.ts"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:24.347Z",
+  "finishedAt": "2026-10-12T12:27:27.790Z",
+  "sourceBindingDigest": "4380f3292878211680fffa95f24d9f79c4d1afd36a751d695b67628d9774ec0a",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/browser-native.log",
+    "bytes": 222,
+    "sha256": "af1bad19823dc2eacc3931beee24c4ac5485f9ea67b3b07c9ee4005489487b5d"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    },
+    {
+      "path": "packages/web/test/catalog-baseline-browser.test.ts",
+      "bytes": 17476,
+      "sha256": "f43a14de316e28f0ba20e895f82e9a58baf1a2648c16f9b1ef11fcbc0e61856e"
+    },
+    {
+      "path": "packages/web/test/productionBrowserHarness.ts",
+      "bytes": 20608,
+      "sha256": "b53cb910d40cbd17446aebd313842c14c967dd5f7568e411e6f80ca2db3d3bf3"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/browser-producer-manifest.json",
+    "bytes": 27930,
+    "sha256": "dd51186fba06259bab29b8bc4ade81dae811f08f929a21f182f40d8cde8ad215"
+  },
+  "productionBuildManifest": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/production-build-manifest.json",
+    "bytes": 309541,
+    "sha256": "cccd9bbccc99a5198231b5c4c2e765d782279b4b0281505d65e90f590a7b9e7c"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-browser-six-0/melody.json",
+      "bytes": 350,
+      "sha256": "5222475d5828543967223261bb449cbd66675dacd73e5699900eaaf29a66e09d"
+    },
+    {
+      "path": "docs/catalog-artifacts/bound-browser-six-0/melody.mid",
+      "bytes": 59,
+      "sha256": "99635083cfa5c9d6befbff761417e9b0b6bedece0d7f8044d4bdf25b0c1f8fdf"
+    }
+  ],
+  "sourceContext": {
+    "engineId": "mp3-to-midi",
+    "declaredPendingSourceBinding": {
+      "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+      "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+      "pins": [
+        {
+          "path": "packages/core/src/lib/canvas.ts",
+          "bytes": 5715,
+          "sha256": "628aebccc362f8c54a45ae01d62d0813c0bac4261c1d8d91bb4afac028c5df8e"
+        },
+        {
+          "path": "packages/core/src/lib/codecs.ts",
+          "bytes": 4951,
+          "sha256": "960b5728b60ec6cb38413b7583264babb17866677c221beb9e39b2e4f9c97ede"
+        },
+        {
+          "path": "packages/core/src/types.ts",
+          "bytes": 14030,
+          "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+        },
+        {
+          "path": "packages/core/src/utilities/bank-job.ts",
+          "bytes": 1364,
+          "sha256": "150157d66ea41f5c2e6dc28cc827c02f6d2e5bb8666b446cee1d4e04fff306e1"
+        },
+        {
+          "path": "packages/core/src/utilities/bank-pdf-platform.ts",
+          "bytes": 668,
+          "sha256": "c0680e9bd984910bb33967e0543f39a4e7a5023abc222f3fbfea7f7cb850a6ca"
+        },
+        {
+          "path": "packages/core/src/utilities/bank-pdf-worker.ts",
+          "bytes": 49,
+          "sha256": "742d982a3821d63a50f744af1af12c5fe4b6fa1f30fa3f33557084c6baa011f5"
+        },
+        {
+          "path": "packages/core/src/utilities/bank-pdf.ts",
+          "bytes": 1861,
+          "sha256": "c7b3ea3cb0147eaa5d519577d92ad0fb423460f9a78ebeadfbee0af829788560"
+        },
+        {
+          "path": "packages/core/src/utilities/bank-statement.ts",
+          "bytes": 44399,
+          "sha256": "558bf92ce2ffbbd426c29b11e139fd348c70c29912a7d2273fc62bb30c958d05"
+        },
+        {
+          "path": "packages/core/src/utilities/common.ts",
+          "bytes": 19061,
+          "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+        },
+        {
+          "path": "packages/core/src/utilities/csv-data.ts",
+          "bytes": 15990,
+          "sha256": "278165e861bd23bb05d1a6606bcb48dee5c53e643870cf9f5ad7faae08e4dd7d"
+        },
+        {
+          "path": "packages/core/src/utilities/file-job-platform.ts",
+          "bytes": 1074,
+          "sha256": "7e174dbc989f9178e7f6f7488244bd37cb569b2a9785f910d0f8d46d2311adf5"
+        },
+        {
+          "path": "packages/core/src/utilities/file-job.ts",
+          "bytes": 6622,
+          "sha256": "2984da6c0ebb6ca69ee3514b63b75e9d8b0ad4dbb4b04297954a420698d65b2f"
+        },
+        {
+          "path": "packages/core/src/utilities/file-worker.ts",
+          "bytes": 5304,
+          "sha256": "9d7614be07b6edfac6480f1b9303ae2d8a937b3394c7ebff2706f5825d315bbf"
+        },
+        {
+          "path": "packages/core/src/utilities/midi-audio.ts",
+          "bytes": 4719,
+          "sha256": "b90fb151cdfcfab22ad02ee8cf57f51babdc56af0d3b3ac6ea95ce44fa02fa13"
+        },
+        {
+          "path": "packages/core/src/utilities/midi-job.ts",
+          "bytes": 3511,
+          "sha256": "8efd98bcaa07693f7ffc5e2b1396789d66c6cc0cd785b172f81b37b61f7cc981"
+        },
+        {
+          "path": "packages/core/src/utilities/midi-pitch.ts",
+          "bytes": 14902,
+          "sha256": "be1b077d6a68a956c05960a152f385524d2bb5d482a8e81a56512cea22e7fabd"
+        },
+        {
+          "path": "packages/core/src/utilities/mp3-to-midi.ts",
+          "bytes": 2570,
+          "sha256": "e9065a3e517b5fee224eb1b0f45ae998cea6041720f0efdc44b00a42b262c9a7"
+        },
+        {
+          "path": "packages/core/src/utilities/psd-composite.ts",
+          "bytes": 8363,
+          "sha256": "af2f3fc83cea5c5a4d81e46f860209bb4f093c8cbbc5d2bf8b98850f598acb2f"
+        },
+        {
+          "path": "packages/core/src/utilities/stl-contours.ts",
+          "bytes": 40068,
+          "sha256": "a7a8d25c24546ca40169f69e46669bdc6f34ba1cb17b4ededd7bb8c06cf018dd"
+        },
+        {
+          "path": "packages/core/test/fixtures/catalog-files/melody-220-440.mp3",
+          "bytes": 32684,
+          "sha256": "9523d0a3a0a21c01b53d331e19bc958893a548efc0a34f92cffbf0467394e6e6"
+        },
+        {
+          "path": "packages/core/test/utilities/midi-audio.test.ts",
+          "bytes": 4435,
+          "sha256": "3913da7502dec337cb980378caae397499133015e2826567c64962102993d9f0"
+        },
+        {
+          "path": "packages/core/test/utilities/midi-pitch.test.ts",
+          "bytes": 6157,
+          "sha256": "a53d456d5ccb200d30ee657f7a3481c6b1722436b54f6be1e855c9a8d5cec999"
+        },
+        {
+          "path": "packages/web/src/components/runners/DropZone.svelte",
+          "bytes": 8439,
+          "sha256": "f0b069ecf537065d822f0f48711c27589a36b54f7a78c7275bade9e51103b34f"
+        },
+        {
+          "path": "packages/web/src/components/runners/MidiPitchRunner.svelte",
+          "bytes": 9426,
+          "sha256": "f1bbbc5772e9b931fd1420eae2b4d04fa6ac5eba93d8417dd670a8295af871f1"
+        },
+        {
+          "path": "packages/web/src/components/runners/UtilityForm.svelte",
+          "bytes": 7227,
+          "sha256": "22135571a1c898036c32a680e3410298e4b3bc72d3c9b4aeeb3ba933b127fe5b"
+        },
+        {
+          "path": "packages/web/src/components/runners/types.ts",
+          "bytes": 990,
+          "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+        },
+        {
+          "path": "packages/web/src/components/runners/utilityFormState.ts",
+          "bytes": 2853,
+          "sha256": "ad7c0e33b18101942a62d34e936e1f1d921f2cbeca7af554218154d061f5d033"
+        },
+        {
+          "path": "packages/web/test/browserHarness.ts",
+          "bytes": 3918,
+          "sha256": "0a61b63e4a1fe3760e015f45f40faf9b2c4f931092c5592d4a3b328183f23c56"
+        },
+        {
+          "path": "packages/web/test/midi-pitch-runner.test.ts",
+          "bytes": 14455,
+          "sha256": "dc9b11a43c0e7c31accbc5fdafe651bb93055eb8d2290f068b9afea650648abe"
+        },
+        {
+          "path": "packages/core/src/default-registry.ts",
+          "bytes": 23973,
+          "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+        },
+        {
+          "path": "packages/core/src/index.ts",
+          "bytes": 40318,
+          "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+        },
+        {
+          "path": "packages/core/package.json",
+          "bytes": 3633,
+          "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+        },
+        {
+          "path": "packages/core/tsup.config.ts",
+          "bytes": 2115,
+          "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+        },
+        {
+          "path": "package.json",
+          "bytes": 2655,
+          "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "bytes": 426956,
+          "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+        },
+        {
+          "path": "packages/web/src/components/runners/variantMap.ts",
+          "bytes": 21691,
+          "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+        }
+      ]
+    }
+  },
+  "observedMidi": {
+    "sampleRate": 48000,
+    "workers": [
+      "http://127.0.0.1:55517/_astro/file-worker-B0cuoVot.js"
+    ]
+  },
+  "scope": "Actual native6 genuine production-browser producer; fixed workflows only, pending independent checker/final current source and build parity/mobile/physical/full-row acceptance."
+}

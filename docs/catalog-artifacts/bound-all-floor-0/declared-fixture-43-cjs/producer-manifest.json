@@ -1,0 +1,39 @@
+{
+  "caseKey": "declared-fixture-43-cjs",
+  "engineId": "gravel-calculator",
+  "oracleKey": "declared-fixture-43",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "lengthM": 10,
+    "widthM": 2,
+    "depthM": 0.1,
+    "densityKgM3": 1600,
+    "wastePercent": 0,
+    "pricePerMetricTonne": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-43-cjs/output-1.json",
+      "bytes": 424,
+      "sha256": "e1ee9f27aed6cca60a894cbfd5a1a7ab0ac1cf20718fe22f3e01d63bf6e62b71",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:44.377Z",
+  "finishedAt": "2026-10-12T12:27:44.380Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

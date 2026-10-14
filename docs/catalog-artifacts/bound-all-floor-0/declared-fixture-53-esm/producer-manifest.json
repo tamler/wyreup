@@ -1,0 +1,42 @@
+{
+  "caseKey": "declared-fixture-53-esm",
+  "engineId": "hvac-btu-calculator",
+  "oracleKey": "declared-fixture-53",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "mode": "cooling",
+    "areaFt2": 200,
+    "ceilingFt": 8,
+    "shade": "normal",
+    "occupants": 2,
+    "kitchen": false,
+    "climateFactor": 1,
+    "additionalWindowBtuH": 0,
+    "heatingWPerM2": 100
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-53-esm/output-1.json",
+      "bytes": 581,
+      "sha256": "dbdbf9cc0665afc5398d64de768e4da9ea37d2c8864d143d0d80976c019f2750",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:27:49.092Z",
+  "finishedAt": "2026-10-12T12:27:49.094Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

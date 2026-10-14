@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "word-counter",
+  "caseKey": "word-unicode-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "word-unicode",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/text-floor-0/word-unicode-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:37:31.805Z",
+  "finishedAt": "2026-10-12T10:37:31.963Z",
+  "sourceBindingDigest": "9b915e3496d00980196af2517f70ea87fd90f5c0bbc05e2fe91131686feba9a1",
+  "log": {
+    "path": "docs/catalog-artifacts/text-floor-0/word-unicode-cjs/producer.log",
+    "bytes": 1124,
+    "sha256": "fa739e097d684a7b6753f5f6ccdaa5407b15b1d28ad47c3b3ff39eda14db9286"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-floor-0/word-unicode-cjs/producer-manifest.json",
+    "bytes": 1257,
+    "sha256": "e1330feedd3c80e9cf17d538e8320995350920089eb6230c2a5096704b888499"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/word-unicode-cjs/output-1.json",
+      "bytes": 342,
+      "sha256": "c9c307e6e70a1a8d284cf6a0e7c4cc4c048a5fd2e3a855f1b62151244b39cbed",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "word-unicode",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/tools/word-counter/word-counter-extension.test.ts",
+        "bytes": 2533,
+        "sha256": "c42de8d23d096fabc3e6001211ce59402f178af4aab0e0afe7011776d27b688c"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

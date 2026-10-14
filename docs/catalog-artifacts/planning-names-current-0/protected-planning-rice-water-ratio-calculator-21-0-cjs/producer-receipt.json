@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "rice-water-ratio-calculator",
+  "caseKey": "protected-planning-rice-water-ratio-calculator-21-0-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-rice-water-ratio-calculator-21-0",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-rice-water-ratio-calculator-21-0-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:50.473Z",
+  "finishedAt": "2026-10-12T13:23:50.732Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-rice-water-ratio-calculator-21-0-cjs/producer.log",
+    "bytes": 1204,
+    "sha256": "794a87594ef6017537c681890323d7ddaf42c631973711d3537095df406f3f9a"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-rice-water-ratio-calculator-21-0-cjs/producer-manifest.json",
+    "bytes": 1213,
+    "sha256": "ee200e36753b269b6afb183763ba97da42254b601e1891b5e1717cc1c85798f5"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-rice-water-ratio-calculator-21-0-cjs/output-1.json",
+      "bytes": 246,
+      "sha256": "f5e6a017a1247c01a14179f50b0ee2af7ba67749c0cb2005d57331e71fb7f079",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-rice-water-ratio-calculator-21-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

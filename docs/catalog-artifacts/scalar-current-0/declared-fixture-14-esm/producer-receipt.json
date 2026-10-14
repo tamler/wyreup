@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "youtube-rpm-calculator",
+  "caseKey": "declared-fixture-14-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "declared-fixture-14",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/scalar-current-0/declared-fixture-14-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T09:19:13.563Z",
+  "finishedAt": "2026-10-12T09:19:13.685Z",
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "log": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-14-esm/producer.log",
+    "bytes": 1025,
+    "sha256": "ae21c788b5ebd9eaf78e07a6f1d5c1aa2df7e90090eca3a88300a6bc3c0f5979"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6038,
+      "sha256": "faa2011767a1b249ca644ed8a1a8170f2dc422c8f0e41684a2371f95f2fcf4b7"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-14-esm/producer-manifest.json",
+    "bytes": 1074,
+    "sha256": "c193e658b991bf6d875e941394b479d50083812e1054355e16061bc4ec763c08"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-14-esm/output-1.json",
+      "bytes": 1072,
+      "sha256": "a78c79a3efd498b2057caa49654aab820532a27c29ccf9a9f49a4d2339cfcfa6",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "declared-fixture-14",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/finance.test.ts",
+        "bytes": 32683,
+        "sha256": "94b353861bd8bef4d8da8360f2f1386413919cae0930ac29eac7210078ebabe2"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

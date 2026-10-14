@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "code-beautifier",
+  "caseKey": "beautifier-xml-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "beautifier-xml",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/text-current-0/beautifier-xml-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:28:31.974Z",
+  "finishedAt": "2026-10-12T10:28:32.151Z",
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "log": {
+    "path": "docs/catalog-artifacts/text-current-0/beautifier-xml-cjs/producer.log",
+    "bytes": 1242,
+    "sha256": "896bbe83b90ee98109d2b46ba9d59e6e0a54926e28a40aa3f89c7603915a0f11"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-current-0/beautifier-xml-cjs/producer-manifest.json",
+    "bytes": 1431,
+    "sha256": "45921f654aca58d92e40f2d53dec47eb4f587988376e15f0772360e3d1cdd1cb"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/beautifier-xml-cjs/output-1.bin",
+      "bytes": 26,
+      "sha256": "1725cb7425cbad472afa1eb4fda8efcfca9fddb5b2ca8b3496ab1610d26bfe29",
+      "mime": "text/plain"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "beautifier-xml",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/code-beautifier.test.ts",
+        "bytes": 2162,
+        "sha256": "56dc8be8588bb9a25bee99eca951ca34ca27e913a229274b0dde4edc3869c667"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/browser-11bd510f-cca0-4dc9-b9cd-62caec7c45fa/seating.csv",
+    "bytes": 104,
+    "sha256": "8982fc8bf82782132cf78023eb973affa591080fc523151dcdc06de507b1e8f1"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:54455/tools/wedding-seating-chart-builder/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

@@ -1,0 +1,38 @@
+{
+  "caseKey": "duplicate-lines-empty-esm",
+  "engineId": "remove-duplicate-lines-online",
+  "oracleKey": "duplicate-lines-empty",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": ""
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/qualified-empty-current-0/duplicate-lines-empty-esm/output-1.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "b441dc8e5876219ecff25b07143934a11e486f0f51cd6e1646d82f7ede28b84a",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T11:59:36.778Z",
+  "finishedAt": "2026-10-12T11:59:36.872Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

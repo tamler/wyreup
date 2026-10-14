@@ -1,0 +1,38 @@
+{
+  "caseKey": "declared-fixture-44-cjs",
+  "engineId": "mulch-calculator",
+  "oracleKey": "declared-fixture-44",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "areaM2": 10,
+    "depthM": 0.05,
+    "bagVolumeM3": 0.05,
+    "wastePercent": 0,
+    "bagPrice": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-44-cjs/output-1.json",
+      "bytes": 351,
+      "sha256": "a086ae3df48458b3f68bb1c0d42ec5fa07feb002985279377f8ce279d76cb00a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:10.260Z",
+  "finishedAt": "2026-10-12T09:33:10.263Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

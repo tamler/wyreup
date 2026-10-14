@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-77-cjs",
+  "engineId": "led-resistor-calculator",
+  "oracleKey": "declared-fixture-77",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "supplyV": 12,
+    "forwardV": 2,
+    "ledsInSeries": 3,
+    "targetMa": 20,
+    "parallelStrings": 1,
+    "series": "E12",
+    "powerMargin": 2
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-77-cjs/output-1.json",
+      "bytes": 998,
+      "sha256": "e28d8537ec5e89ac58b9ff0932ce9caccf24278a14cf972a106333dc13d997cb",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:01.427Z",
+  "finishedAt": "2026-10-12T12:28:01.430Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

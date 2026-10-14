@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-cocktail-dilution-calculator-28-2-esm",
+  "engineId": "cocktail-dilution-calculator",
+  "oracleKey": "protected-planning-cocktail-dilution-calculator-28-2",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cocktail-dilution-calculator-28-2-esm/output-1.json",
+      "bytes": 264,
+      "sha256": "0da4f8ff3d85b92b318892745ff102dbed723107cf85b94811abe88884c8a7b1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "ea65469a9e7c013ff21f7e972f23d127ddc6e282ccb26a9962b8904d543dcd9c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:12.616Z",
+  "finishedAt": "2026-10-12T13:24:12.619Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

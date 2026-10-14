@@ -1,0 +1,12 @@
+{
+  "expression": "$.items[*].id",
+  "matchCount": 1,
+  "totalMatchCount": 2,
+  "truncated": true,
+  "matches": [
+    {
+      "path": "$.items[0].id",
+      "value": 1
+    }
+  ]
+}

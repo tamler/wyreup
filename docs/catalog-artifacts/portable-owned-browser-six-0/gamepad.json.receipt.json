@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/portable-owned-browser-six-0/gamepad.json",
+    "bytes": 276,
+    "sha256": "18ce33ac729e5bf1aaa8cf7e0772d7cfcf34f1ad224c342a1d748b9938d9adee"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:61098/tools/gamepad-tester/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

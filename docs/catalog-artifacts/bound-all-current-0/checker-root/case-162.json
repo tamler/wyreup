@@ -1,0 +1,48 @@
+{
+  "engineId": "solar-panel-output-calculator",
+  "caseKey": "declared-fixture-76-esm",
+  "oracleKey": "declared-fixture-76",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-76-esm/producer-receipt.json",
+    "bytes": 2151,
+    "sha256": "faa7376d9b66e1d7715725dfbfb98c60985a116b38a7ef7063a7deb2d6243273"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-76-esm/output-1.json",
+      "bytes": 338,
+      "sha256": "889e26361127d2aaedc91c20ba8dab6cc1ee452eb20cd3ea3abccdb2c9298746",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-current-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:06.443Z",
+  "finishedAt": "2026-10-12T12:29:07.786Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/checker-root/checker-native.log",
+    "bytes": 171484,
+    "sha256": "7e323a624a6a7578b753d67bac634bf7db15777f3d1cf75076f4a880508b17b4"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

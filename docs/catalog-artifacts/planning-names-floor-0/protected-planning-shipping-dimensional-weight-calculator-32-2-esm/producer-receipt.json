@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "shipping-dimensional-weight-calculator",
+  "caseKey": "protected-planning-shipping-dimensional-weight-calculator-32-2-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-shipping-dimensional-weight-calculator-32-2",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-2-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:06.764Z",
+  "finishedAt": "2026-10-12T13:24:07.040Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-2-esm/producer.log",
+    "bytes": 1296,
+    "sha256": "1dd8afa96f991ca549389f0eec62ee4c8293068cc82178564162cd1e7f86c090"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-2-esm/producer-manifest.json",
+    "bytes": 1314,
+    "sha256": "2efec6f84e16f47de4ce90988dc74b110699f5aefef01ca50478eb8cc31101b6"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-2-esm/output-1.json",
+      "bytes": 501,
+      "sha256": "f1520239c4ac4bc139764a656ae68e4a9f6f72437187a6f2029a3843a9143363",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-shipping-dimensional-weight-calculator-32-2",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

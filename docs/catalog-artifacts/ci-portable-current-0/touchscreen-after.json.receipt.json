@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/ci-portable-current-0/touchscreen-after.json",
+    "bytes": 409,
+    "sha256": "3bf944644eec3565bf86be806a6646b256c6ce70bb88afe122d53e54c7aa44dd"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:58503/tools/touchscreen-dead-zone-tester/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

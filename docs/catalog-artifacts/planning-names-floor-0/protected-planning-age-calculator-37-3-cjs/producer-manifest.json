@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-planning-age-calculator-37-3-cjs",
+  "engineId": "age-calculator",
+  "oracleKey": "protected-planning-age-calculator-37-3",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "birth": "2000-02-29",
+    "asOf": "2026-03-01",
+    "leapPolicy": "feb28"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-age-calculator-37-3-cjs/output-1.json",
+      "bytes": 209,
+      "sha256": "391b3453a74f05797a72e4d042a32504329b0077bf015daa016a577c781acfb1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:23:39.403Z",
+  "finishedAt": "2026-10-12T13:23:39.414Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

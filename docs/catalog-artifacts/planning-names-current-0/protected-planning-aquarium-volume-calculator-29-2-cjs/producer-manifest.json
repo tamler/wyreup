@@ -1,0 +1,34 @@
+{
+  "caseKey": "protected-planning-aquarium-volume-calculator-29-2-cjs",
+  "engineId": "aquarium-volume-calculator",
+  "oracleKey": "protected-planning-aquarium-volume-calculator-29-2",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "shape": "cylinder"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-aquarium-volume-calculator-29-2-cjs/output-1.json",
+      "bytes": 197,
+      "sha256": "dc098bed3773009364bdab58487826e6df028ffcdd4403de460534686923954c",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:23:49.197Z",
+  "finishedAt": "2026-10-12T13:23:49.200Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

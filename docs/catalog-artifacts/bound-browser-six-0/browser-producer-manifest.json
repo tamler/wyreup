@@ -1,0 +1,727 @@
+{
+  "run": "bound-browser-six-0",
+  "startedAt": "2026-10-12T12:27:25.007Z",
+  "finishedAt": "2026-10-12T12:27:27.770Z",
+  "completedCases": [
+    "stopwatch",
+    "countdown-timer",
+    "wedding-seating-chart-builder",
+    "gamepad-tester",
+    "touchscreen-dead-zone-tester",
+    "mp3-to-midi"
+  ],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "vitest.production.config.ts",
+    "packages/web/test/catalog-baseline-browser.test.ts"
+  ],
+  "environment": {
+    "WYREUP_CATALOG_DIST": "/private/tmp/wyreup-catalog-evidence/integration-pdf-coordinate-production/production-catalog-kvJY00/packages/web/dist"
+  },
+  "buildManifestPin": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/production-build-manifest.json",
+    "bytes": 309541,
+    "sha256": "cccd9bbccc99a5198231b5c4c2e765d782279b4b0281505d65e90f590a7b9e7c"
+  },
+  "commandSourcePins": [
+    {
+      "path": "packages/web/test/catalog-baseline-browser.test.ts",
+      "bytes": 17476,
+      "sha256": "f43a14de316e28f0ba20e895f82e9a58baf1a2648c16f9b1ef11fcbc0e61856e"
+    },
+    {
+      "path": "packages/web/test/productionBrowserHarness.ts",
+      "bytes": 20608,
+      "sha256": "b53cb910d40cbd17446aebd313842c14c967dd5f7568e411e6f80ca2db3d3bf3"
+    }
+  ],
+  "sourceContext": [
+    {
+      "engineId": "mp3-to-midi",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/lib/canvas.ts",
+            "bytes": 5715,
+            "sha256": "628aebccc362f8c54a45ae01d62d0813c0bac4261c1d8d91bb4afac028c5df8e"
+          },
+          {
+            "path": "packages/core/src/lib/codecs.ts",
+            "bytes": 4951,
+            "sha256": "960b5728b60ec6cb38413b7583264babb17866677c221beb9e39b2e4f9c97ede"
+          },
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/bank-job.ts",
+            "bytes": 1364,
+            "sha256": "150157d66ea41f5c2e6dc28cc827c02f6d2e5bb8666b446cee1d4e04fff306e1"
+          },
+          {
+            "path": "packages/core/src/utilities/bank-pdf-platform.ts",
+            "bytes": 668,
+            "sha256": "c0680e9bd984910bb33967e0543f39a4e7a5023abc222f3fbfea7f7cb850a6ca"
+          },
+          {
+            "path": "packages/core/src/utilities/bank-pdf-worker.ts",
+            "bytes": 49,
+            "sha256": "742d982a3821d63a50f744af1af12c5fe4b6fa1f30fa3f33557084c6baa011f5"
+          },
+          {
+            "path": "packages/core/src/utilities/bank-pdf.ts",
+            "bytes": 1861,
+            "sha256": "c7b3ea3cb0147eaa5d519577d92ad0fb423460f9a78ebeadfbee0af829788560"
+          },
+          {
+            "path": "packages/core/src/utilities/bank-statement.ts",
+            "bytes": 44399,
+            "sha256": "558bf92ce2ffbbd426c29b11e139fd348c70c29912a7d2273fc62bb30c958d05"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/csv-data.ts",
+            "bytes": 15990,
+            "sha256": "278165e861bd23bb05d1a6606bcb48dee5c53e643870cf9f5ad7faae08e4dd7d"
+          },
+          {
+            "path": "packages/core/src/utilities/file-job-platform.ts",
+            "bytes": 1074,
+            "sha256": "7e174dbc989f9178e7f6f7488244bd37cb569b2a9785f910d0f8d46d2311adf5"
+          },
+          {
+            "path": "packages/core/src/utilities/file-job.ts",
+            "bytes": 6622,
+            "sha256": "2984da6c0ebb6ca69ee3514b63b75e9d8b0ad4dbb4b04297954a420698d65b2f"
+          },
+          {
+            "path": "packages/core/src/utilities/file-worker.ts",
+            "bytes": 5304,
+            "sha256": "9d7614be07b6edfac6480f1b9303ae2d8a937b3394c7ebff2706f5825d315bbf"
+          },
+          {
+            "path": "packages/core/src/utilities/midi-audio.ts",
+            "bytes": 4719,
+            "sha256": "b90fb151cdfcfab22ad02ee8cf57f51babdc56af0d3b3ac6ea95ce44fa02fa13"
+          },
+          {
+            "path": "packages/core/src/utilities/midi-job.ts",
+            "bytes": 3511,
+            "sha256": "8efd98bcaa07693f7ffc5e2b1396789d66c6cc0cd785b172f81b37b61f7cc981"
+          },
+          {
+            "path": "packages/core/src/utilities/midi-pitch.ts",
+            "bytes": 14902,
+            "sha256": "be1b077d6a68a956c05960a152f385524d2bb5d482a8e81a56512cea22e7fabd"
+          },
+          {
+            "path": "packages/core/src/utilities/mp3-to-midi.ts",
+            "bytes": 2570,
+            "sha256": "e9065a3e517b5fee224eb1b0f45ae998cea6041720f0efdc44b00a42b262c9a7"
+          },
+          {
+            "path": "packages/core/src/utilities/psd-composite.ts",
+            "bytes": 8363,
+            "sha256": "af2f3fc83cea5c5a4d81e46f860209bb4f093c8cbbc5d2bf8b98850f598acb2f"
+          },
+          {
+            "path": "packages/core/src/utilities/stl-contours.ts",
+            "bytes": 40068,
+            "sha256": "a7a8d25c24546ca40169f69e46669bdc6f34ba1cb17b4ededd7bb8c06cf018dd"
+          },
+          {
+            "path": "packages/core/test/fixtures/catalog-files/melody-220-440.mp3",
+            "bytes": 32684,
+            "sha256": "9523d0a3a0a21c01b53d331e19bc958893a548efc0a34f92cffbf0467394e6e6"
+          },
+          {
+            "path": "packages/core/test/utilities/midi-audio.test.ts",
+            "bytes": 4435,
+            "sha256": "3913da7502dec337cb980378caae397499133015e2826567c64962102993d9f0"
+          },
+          {
+            "path": "packages/core/test/utilities/midi-pitch.test.ts",
+            "bytes": 6157,
+            "sha256": "a53d456d5ccb200d30ee657f7a3481c6b1722436b54f6be1e855c9a8d5cec999"
+          },
+          {
+            "path": "packages/web/src/components/runners/DropZone.svelte",
+            "bytes": 8439,
+            "sha256": "f0b069ecf537065d822f0f48711c27589a36b54f7a78c7275bade9e51103b34f"
+          },
+          {
+            "path": "packages/web/src/components/runners/MidiPitchRunner.svelte",
+            "bytes": 9426,
+            "sha256": "f1bbbc5772e9b931fd1420eae2b4d04fa6ac5eba93d8417dd670a8295af871f1"
+          },
+          {
+            "path": "packages/web/src/components/runners/UtilityForm.svelte",
+            "bytes": 7227,
+            "sha256": "22135571a1c898036c32a680e3410298e4b3bc72d3c9b4aeeb3ba933b127fe5b"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/web/src/components/runners/utilityFormState.ts",
+            "bytes": 2853,
+            "sha256": "ad7c0e33b18101942a62d34e936e1f1d921f2cbeca7af554218154d061f5d033"
+          },
+          {
+            "path": "packages/web/test/browserHarness.ts",
+            "bytes": 3918,
+            "sha256": "0a61b63e4a1fe3760e015f45f40faf9b2c4f931092c5592d4a3b328183f23c56"
+          },
+          {
+            "path": "packages/web/test/midi-pitch-runner.test.ts",
+            "bytes": 14455,
+            "sha256": "dc9b11a43c0e7c31accbc5fdafe651bb93055eb8d2290f068b9afea650648abe"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    },
+    {
+      "engineId": "gamepad-tester",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/building.ts",
+            "bytes": 52180,
+            "sha256": "a2075ed96ef17e397215d5514bec1a33c4b48bddc637ab8b1e99c8df1c7726d6"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/hardware.ts",
+            "bytes": 47492,
+            "sha256": "9b87e59cdc6613478ab520f02ac4a1e856797220161b6069e2b8b9ed2a4c7f1b"
+          },
+          {
+            "path": "packages/core/test/utilities/hardware.test.ts",
+            "bytes": 10708,
+            "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+          },
+          {
+            "path": "packages/web/src/components/runners/GamepadRunner.svelte",
+            "bytes": 6490,
+            "sha256": "ce3be19734736787d2d3ce9a0bf19df5fc54020ec847d838bead6b863b51216d"
+          },
+          {
+            "path": "packages/web/src/components/runners/gamepad-session.ts",
+            "bytes": 2288,
+            "sha256": "ed90bf7961db8b74c90c3cdd9160763fc51de1f247b649f5a9e423b56adbbfd8"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    },
+    {
+      "engineId": "touchscreen-dead-zone-tester",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/building.ts",
+            "bytes": 52180,
+            "sha256": "a2075ed96ef17e397215d5514bec1a33c4b48bddc637ab8b1e99c8df1c7726d6"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/hardware.ts",
+            "bytes": 47492,
+            "sha256": "9b87e59cdc6613478ab520f02ac4a1e856797220161b6069e2b8b9ed2a4c7f1b"
+          },
+          {
+            "path": "packages/core/test/utilities/hardware.test.ts",
+            "bytes": 10708,
+            "sha256": "c01aecdcc2c16adc259f259ebb62f1774fb752157db3ceb0b2474c9858da0ba4"
+          },
+          {
+            "path": "packages/web/src/components/runners/TouchscreenRunner.svelte",
+            "bytes": 9125,
+            "sha256": "35bdb7071f8679344e7cee863b8713fe42cad38fec4af947e1ac25b2501ae3bc"
+          },
+          {
+            "path": "packages/web/src/components/runners/touchscreen-session.ts",
+            "bytes": 3647,
+            "sha256": "b63acd1b9824e88c345dd6c2c114be85f94f603d5b8ed4211c3ca23a4a6c2f3a"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    },
+    {
+      "engineId": "stopwatch",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/planning.ts",
+            "bytes": 59974,
+            "sha256": "5037a7a0788445f04cbb2d21a7bd9974404acedaa2a1ed7a0c4ef70cc8fae48c"
+          },
+          {
+            "path": "packages/core/test/utilities-planning.test.ts",
+            "bytes": 22065,
+            "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+          },
+          {
+            "path": "packages/web/src/components/runners/TimerRunner.svelte",
+            "bytes": 10811,
+            "sha256": "609dcb507c24a26ec7630fb817e2ce87f0f90f00b57e070893ac25f7fca52ec8"
+          },
+          {
+            "path": "packages/web/src/components/runners/timerState.ts",
+            "bytes": 4195,
+            "sha256": "74b59e84e84d1f5d928db7a28759ec2d15c01151550fd1454c3d7ff96a4d00e2"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    },
+    {
+      "engineId": "countdown-timer",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/planning.ts",
+            "bytes": 59974,
+            "sha256": "5037a7a0788445f04cbb2d21a7bd9974404acedaa2a1ed7a0c4ef70cc8fae48c"
+          },
+          {
+            "path": "packages/core/test/utilities-planning.test.ts",
+            "bytes": 22065,
+            "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+          },
+          {
+            "path": "packages/web/src/components/runners/TimerRunner.svelte",
+            "bytes": 10811,
+            "sha256": "609dcb507c24a26ec7630fb817e2ce87f0f90f00b57e070893ac25f7fca52ec8"
+          },
+          {
+            "path": "packages/web/src/components/runners/timerState.ts",
+            "bytes": 4195,
+            "sha256": "74b59e84e84d1f5d928db7a28759ec2d15c01151550fd1454c3d7ff96a4d00e2"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    },
+    {
+      "engineId": "wedding-seating-chart-builder",
+      "declaredPendingSourceBinding": {
+        "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+        "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+        "pins": [
+          {
+            "path": "packages/core/src/types.ts",
+            "bytes": 14030,
+            "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+          },
+          {
+            "path": "packages/core/src/utilities/common.ts",
+            "bytes": 19061,
+            "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+          },
+          {
+            "path": "packages/core/src/utilities/planning.ts",
+            "bytes": 59974,
+            "sha256": "5037a7a0788445f04cbb2d21a7bd9974404acedaa2a1ed7a0c4ef70cc8fae48c"
+          },
+          {
+            "path": "packages/core/test/utilities-planning.test.ts",
+            "bytes": 22065,
+            "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+          },
+          {
+            "path": "packages/web/src/components/runners/SeatingChartRunner.svelte",
+            "bytes": 11190,
+            "sha256": "eed2b03ea01268d21624ef8217b13bf9a3b18e4a502ea25d91554d8b09e01b15"
+          },
+          {
+            "path": "packages/web/src/components/runners/seatingState.ts",
+            "bytes": 1151,
+            "sha256": "086f6b71a57fc0f444a354fd18d72e786df3b77d08703eecbd70e672bb551992"
+          },
+          {
+            "path": "packages/web/src/components/runners/types.ts",
+            "bytes": 990,
+            "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+          },
+          {
+            "path": "packages/core/src/default-registry.ts",
+            "bytes": 23973,
+            "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+          },
+          {
+            "path": "packages/core/src/index.ts",
+            "bytes": 40318,
+            "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+          },
+          {
+            "path": "packages/core/package.json",
+            "bytes": 3633,
+            "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+          },
+          {
+            "path": "packages/core/tsup.config.ts",
+            "bytes": 2115,
+            "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+          },
+          {
+            "path": "package.json",
+            "bytes": 2655,
+            "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "bytes": 426956,
+            "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+          },
+          {
+            "path": "packages/web/src/components/runners/variantMap.ts",
+            "bytes": 21691,
+            "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "engineId": "stopwatch",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/stopwatch.json",
+        "bytes": 212,
+        "sha256": "e74e068d6411456ecc7ed3a8c8f41be4b2f1849751d7312a3a9b75fb61885b83"
+      }
+    },
+    {
+      "engineId": "countdown-timer",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/countdown-paused.json",
+        "bytes": 108,
+        "sha256": "4e19b6a39f2463a573e722e747f6e6f3a9aab571b880368c8078f60bc1f3ffa5"
+      }
+    },
+    {
+      "engineId": "countdown-timer",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/countdown-done.json",
+        "bytes": 103,
+        "sha256": "bf84a3fbc9429572e90e3d0f95d3903f4a455a2c675853a7252ac68588a29f3f"
+      }
+    },
+    {
+      "engineId": "wedding-seating-chart-builder",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/seating.json",
+        "bytes": 356,
+        "sha256": "0c0265d1703b9e09c1e613cf2755b94a096b49ee8e4fe53563d587e52b14c9f0"
+      }
+    },
+    {
+      "engineId": "wedding-seating-chart-builder",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/seating.csv",
+        "bytes": 104,
+        "sha256": "8982fc8bf82782132cf78023eb973affa591080fc523151dcdc06de507b1e8f1"
+      }
+    },
+    {
+      "engineId": "gamepad-tester",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/gamepad.json",
+        "bytes": 276,
+        "sha256": "18ce33ac729e5bf1aaa8cf7e0772d7cfcf34f1ad224c342a1d748b9938d9adee"
+      }
+    },
+    {
+      "engineId": "touchscreen-dead-zone-tester",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/touchscreen-before.json",
+        "bytes": 409,
+        "sha256": "1bc9ee45ee0fda1b486b06d6e704e8b7cc354008e6965567b91b384bfa6afaf9"
+      }
+    },
+    {
+      "engineId": "touchscreen-dead-zone-tester",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/touchscreen-after.json",
+        "bytes": 409,
+        "sha256": "1bc9ee45ee0fda1b486b06d6e704e8b7cc354008e6965567b91b384bfa6afaf9"
+      }
+    },
+    {
+      "engineId": "mp3-to-midi",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/melody.json",
+        "bytes": 350,
+        "sha256": "5222475d5828543967223261bb449cbd66675dacd73e5699900eaaf29a66e09d"
+      }
+    },
+    {
+      "engineId": "mp3-to-midi",
+      "artifact": {
+        "path": "docs/catalog-artifacts/bound-browser-six-0/melody.mid",
+        "bytes": 59,
+        "sha256": "99635083cfa5c9d6befbff761417e9b0b6bedece0d7f8044d4bdf25b0c1f8fdf"
+      }
+    }
+  ],
+  "observedMidi": {
+    "sampleRate": 48000,
+    "workers": [
+      "http://127.0.0.1:55517/_astro/file-worker-B0cuoVot.js"
+    ]
+  },
+  "scope": "Actual owned production-browser producer. Native exit/log must be paired externally; current-source/build parity, independent checker, all modes/mobile and physical acceptance remain pending."
+}

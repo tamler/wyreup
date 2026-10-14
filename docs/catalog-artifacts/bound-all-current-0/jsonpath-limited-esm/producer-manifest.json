@@ -1,0 +1,52 @@
+{
+  "caseKey": "jsonpath-limited-esm",
+  "engineId": "json-path",
+  "oracleKey": "jsonpath-limited",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "expression": "$.items[*].id",
+    "limit": 1
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "{\"items\":[{\"id\":1},{\"id\":2}]}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/jsonpath-limited-esm/output-1.json",
+      "bytes": 179,
+      "sha256": "c7668ac2648069421c46931a654e36f9b03f1e1ebc6d2c5874943d3dbb16b19c",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "d20db37a56baae20262785e93919a457ab7f195ef7acda7a78c837c8418c8e73",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:28:08.866Z",
+  "finishedAt": "2026-10-12T12:28:08.869Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 30,
+      "message": "Parsing UTF-8 JSON"
+    },
+    {
+      "stage": "processing",
+      "percent": 70,
+      "message": "Evaluating bounded path"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

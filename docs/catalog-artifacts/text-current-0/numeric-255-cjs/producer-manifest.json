@@ -1,0 +1,46 @@
+{
+  "caseKey": "numeric-255-cjs",
+  "engineId": "number-base-converter",
+  "oracleKey": "numeric-255",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "inputBase": 10
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "255"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/numeric-255-cjs/output-1.json",
+      "bytes": 138,
+      "sha256": "018e76d8df01050a93321be8a45ba85e3b87154b659acbc3c9ddc3cbb3392c53",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "d1730fb15f69e76d5fd4a19fe635447c70791854d81b0d60be52a042151a170c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:28:34.242Z",
+  "finishedAt": "2026-10-12T10:28:34.244Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Converting number base"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

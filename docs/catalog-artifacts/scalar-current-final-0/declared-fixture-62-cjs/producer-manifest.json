@@ -1,0 +1,37 @@
+{
+  "caseKey": "declared-fixture-62-cjs",
+  "engineId": "stair-stringer-calculator",
+  "oracleKey": "declared-fixture-62",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "totalRiseM": 2.8,
+    "targetRiserM": 0.175,
+    "treadRunM": 0.28,
+    "topFloorIsLastTread": true
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-62-cjs/output-1.json",
+      "bytes": 440,
+      "sha256": "9ac313bb04caa658fe11afc84f7810c81cf7b7c01a6882080aef1663d2662033",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:14.963Z",
+  "finishedAt": "2026-10-12T09:33:14.966Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

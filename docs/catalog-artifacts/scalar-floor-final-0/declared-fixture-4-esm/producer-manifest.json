@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-4-esm",
+  "engineId": "sales-tax-calculator",
+  "oracleKey": "declared-fixture-4",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "mode": "reverse",
+    "amount": 110,
+    "rate": 10
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-4-esm/output-1.json",
+      "bytes": 660,
+      "sha256": "2f0c07f6c71682ab7625da6f0a3abfef5c8ba5e7b81d2e4a31509caba4513aa2",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:33:01.479Z",
+  "finishedAt": "2026-10-12T09:33:01.482Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

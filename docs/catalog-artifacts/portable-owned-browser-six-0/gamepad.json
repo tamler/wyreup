@@ -1,0 +1,1 @@
+{"status":"observed","deadZone":0.1,"devices":[{"slot":1,"index":7,"descriptor":"<img src=x>","mapping":"standard","connected":true,"timestamp":42,"axes":[1.2,-0.05],"buttons":[{"index":0,"value":1.1,"pressed":true,"touched":true}],"outOfNominal":{"axes":[0],"buttons":[0]}}]}

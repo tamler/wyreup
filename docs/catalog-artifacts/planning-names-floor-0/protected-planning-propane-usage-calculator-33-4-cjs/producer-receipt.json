@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "propane-usage-calculator",
+  "caseKey": "protected-planning-propane-usage-calculator-33-4-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-propane-usage-calculator-33-4",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-propane-usage-calculator-33-4-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:10.951Z",
+  "finishedAt": "2026-10-12T13:24:11.235Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-propane-usage-calculator-33-4-cjs/producer.log",
+    "bytes": 1203,
+    "sha256": "c549bb0c5ef79492ff50e057c8c6c15111318c8c73b52b3c5e3a10bbddf4649c"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-propane-usage-calculator-33-4-cjs/producer-manifest.json",
+    "bytes": 1223,
+    "sha256": "3c2fb9decf0dc9ba1bdb55b6839236a35f17a7b59b23c5b2525ce38f0b167164"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-propane-usage-calculator-33-4-cjs/output-1.json",
+      "bytes": 245,
+      "sha256": "7d529a50104990f3f5c4a4cd84d9e22927268920a0dfc738e8bf6c3fd9b3f3a5",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-propane-usage-calculator-33-4",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

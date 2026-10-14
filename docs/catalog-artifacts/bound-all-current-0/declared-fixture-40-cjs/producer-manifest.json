@@ -1,0 +1,39 @@
+{
+  "caseKey": "declared-fixture-40-cjs",
+  "engineId": "recipe-cost-calculator",
+  "oracleKey": "declared-fixture-40",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "ingredientsJson": "[{\"packageCost\":10,\"packageQuantity\":1000,\"usedQuantity\":200,\"unit\":\"g\"},{\"packageCost\":6,\"packageQuantity\":12,\"usedQuantity\":2,\"unit\":\"eggs\"}]",
+    "servings": 3,
+    "laborOverhead": 3,
+    "targetFoodCostPercent": 25,
+    "salePriceEnabled": true,
+    "salePrice": 4
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-40-cjs/output-1.json",
+      "bytes": 1412,
+      "sha256": "1a0ce130970ca340d90345ffbb80d7983bc861d309b0b1b0fbc1f1e60b98155b",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:41.124Z",
+  "finishedAt": "2026-10-12T12:27:41.127Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

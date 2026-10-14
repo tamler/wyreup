@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "cake-pan-size-converter",
+  "caseKey": "protected-planning-cake-pan-size-converter-31-0-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-cake-pan-size-converter-31-0",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cake-pan-size-converter-31-0-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:02.330Z",
+  "finishedAt": "2026-10-12T13:24:02.609Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cake-pan-size-converter-31-0-esm/producer.log",
+    "bytes": 1140,
+    "sha256": "0cf5e93c38aea239fa9441b0d01a8190ea3f441d440ceb3cd3901b75f99a5c8a"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cake-pan-size-converter-31-0-esm/producer-manifest.json",
+    "bytes": 1140,
+    "sha256": "1dc42e4c3ab034301ea658fc9e7cff64695ca71957940afb95bbfa2092c25773"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cake-pan-size-converter-31-0-esm/output-1.json",
+      "bytes": 131,
+      "sha256": "dc59b85418f25e8580c4742e523ca62d55d5c55b13700cc2d643639f7b42b6a2",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-cake-pan-size-converter-31-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "cocktail-dilution-calculator",
+  "caseKey": "protected-planning-cocktail-dilution-calculator-28-3-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-cocktail-dilution-calculator-28-3",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cocktail-dilution-calculator-28-3-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:13.182Z",
+  "finishedAt": "2026-10-12T13:24:13.466Z",
+  "sourceBindingDigest": "ea65469a9e7c013ff21f7e972f23d127ddc6e282ccb26a9962b8904d543dcd9c",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cocktail-dilution-calculator-28-3-cjs/producer.log",
+    "bytes": 1166,
+    "sha256": "73432ad117b1e573515a1771aa66f7099ddfc0570440a4192494ad4f6358de51"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cocktail-dilution-calculator-28-3-cjs/producer-manifest.json",
+    "bytes": 1161,
+    "sha256": "d939392e0cdf72c602ce601f95a3b0ac03c52721993237c67e544a814b77963d"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-cocktail-dilution-calculator-28-3-cjs/output-1.json",
+      "bytes": 264,
+      "sha256": "0da4f8ff3d85b92b318892745ff102dbed723107cf85b94811abe88884c8a7b1",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-cocktail-dilution-calculator-28-3",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

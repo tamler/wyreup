@@ -1,0 +1,47 @@
+{
+  "engineId": "stopwatch",
+  "caseKey": "portable-owned-browser-six-0-stopwatch",
+  "oracleKey": "browser-fixed-stopwatch",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/producer-stopwatch.json",
+    "bytes": 5177,
+    "sha256": "f8e575eb6417cead81139d5bd3923da0671648847183903e1aa55ec9ca4649e8"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/stopwatch.json",
+      "bytes": 212,
+      "sha256": "e74e068d6411456ecc7ed3a8c8f41be4b2f1849751d7312a3a9b75fb61885b83"
+    }
+  ],
+  "sourceBindingDigest": "77a0c08f3812222b56cb9e733774554ca06d57b8324471e91a4ca0ba98dbd7e0",
+  "role": "checker",
+  "owner": "library_dependencies",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/production-binding-before-20261014-0",
+    "--checker-owner",
+    "library_dependencies"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-13T16:25:10.961Z",
+  "finishedAt": "2026-10-13T16:25:11.112Z",
+  "log": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/checker-library_dependencies/checker-native.log",
+    "bytes": 5946,
+    "sha256": "34de0aa6100cb8e1103dc6da2c9b7baf75801b3a76b8dfefe31f02b35fccfebc"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 69839,
+      "sha256": "49e30815aed0acbf083da1d6078128bff36ca256f43cfc21ced67b6c8b0aea68"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

@@ -1,0 +1,1 @@
+{"tileAreaM2":0.25,"theoreticalTiles":44,"tiles":44,"boxes":5,"purchasedAreaM2":12.5,"cost":0,"units":{"length":"metres unless field suffix specifies otherwise","area":"square metres","volume":"cubic metres","mass":"kilograms","cost":"entered currency units; rounded once to hundredths"},"assumptions":["Face-area estimate; layout and joints are not inferred."]}

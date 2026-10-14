@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/ci-portable-current-0/melody.json",
+    "bytes": 350,
+    "sha256": "5222475d5828543967223261bb449cbd66675dacd73e5699900eaaf29a66e09d"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:58503/tools/mp3-to-midi/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

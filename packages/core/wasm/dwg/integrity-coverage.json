@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "stage": "strict-reader-in-progress",
+  "upstreamCommit": "7b35c785be8f2e803a807b901794526f54b7c9ac",
+  "acceptedVersions": [],
+  "candidates": [
+    {
+      "signature": "AC1015",
+      "eligible": false,
+      "reason": "Selected checksum regions are implemented; whole-file integrity applicability and complete semantic/loss accounting remain unestablished.",
+      "algorithm": "Reflected CRC16, polynomial 0xa001; original bitwise implementation.",
+      "primarySpecification": "https://www.opendesign.com/files/guestdownloads/OpenDesign_Specification_for_.dwg_files.pdf",
+      "specificationVersion": "5.4.1",
+      "implementedChecks": [
+        { "region": "BOF and section locator directory", "seed": 0, "postXor": "3:0xa598,4:0x8101,5:0x3cc4,6:0x8461", "storedEndian": "little", "reference": "2.14.1,3.2.6" },
+        { "region": "Header variables size field and payload", "seed": 49345, "storedEndian": "little", "reference": "9" },
+        { "region": "Classes size field and payload", "seed": 49345, "storedEndian": "little", "reference": "10" },
+        { "region": "Every handle-map page including terminal size-2 page", "seed": 49345, "storedEndian": "big", "reference": "23" },
+        { "region": "Every located object MS size field, body, handle stream and alignment bits", "seed": 49345, "storedEndian": "little", "reference": "20.1,20.2" }
+      ],
+      "originalFixture": {
+        "path": "tests/fixtures/wyreup-original-AC1015.dwg",
+        "sha256": "abf2205f709068e38733ae2e0e2572652b994afd52f6264688b7f4a6bc2f66b5",
+        "bytes": 6071,
+        "locatorCrc": 17882,
+        "headerCrc": 44915,
+        "classesCrc": 23237,
+        "handleMapPages": 2,
+        "objects": 82,
+        "terminalPageCrc": 464,
+        "lineHandle72ObjectCrc": 12430
+      },
+      "originalRawAccounting": {
+        "bytesRepresented": 6071,
+        "byteRegions": 90,
+        "unresolvedBytes": 217,
+        "unresolvedByteRanges": [
+          { "kind": "section", "id": 5, "start": 97, "end": 220 },
+          { "kind": "unmapped", "start": 220, "end": 257 },
+          { "kind": "section", "id": 3, "start": 6014, "end": 6067 },
+          { "kind": "section", "id": 4, "start": 6067, "end": 6071 }
+        ],
+        "recordsRepresented": 82,
+        "rawParsedRecords": 24,
+        "unresolvedRecords": 58,
+        "recordLossClassificationComplete": false,
+        "emittedRecords": 0,
+        "reference": "dwg-stage-b-ledger-original-0.json; native original-fixture diagnostics only"
+      },
+      "remainingIntegrityGates": [
+        "Second-header AC1015 applicability: ODA section26 heading includes R15 but the detailed body labels R13/R14. Original pinned ACadSharp AC15 writer emits no second header. Permissive GNU decoder behavior does not prove format-defined optionality.",
+        "Auxiliary header, object-free-space and template sections: exact field semantics and proof of which integrity checks the format defines remain incomplete.",
+        "Preview, unmapped gaps and trailing-region ownership/structural accounting remain incomplete. A complete coverage manifest must justify checks absent by format."
+      ],
+      "semanticLimitations": [
+        "Raw classes, object headers, LINE/ARC/TEXT/INSERT/VIEWPORT, LAYER, BLOCK_HEADER, BLOCK_CONTROL, space header and LAYOUT inspection are not drawing acceptance.",
+        "Raw block chains validate endpoints, reciprocal links, owner and exact nonmarker membership; this is not drawing order or a loss classification. Global per-handle loss classification, style/dictionary validation, insert occurrence/cycle accounting and per-output-slot ledger remain incomplete.",
+        "Raw STYLE/LTYPE fields preserve fixed text areas and references, but the original STYLE trailing handle4 is named differently by ODA and the author reader. No semantic safety classification follows from retaining it.",
+        "Original writer reconstructs viewport IDs from collection order and leaves activation at a library default; exact binary ID/activation provenance is not established. No paired-DXF values are injected into the reader.",
+        "Class alignment-value self-correction is retained as worker reassessment history and requires genuine independent source scrutiny; no independent-fixer compliance is claimed."
+      ],
+      "wasmIntegration": false
+    },
+    { "signature": "AC1018", "eligible": false, "reason": "Complete integrity checks and independent mutation coverage are not established." },
+    { "signature": "AC1021", "eligible": false, "reason": "Complete integrity checks and independent mutation coverage are not established." }
+  ],
+  "producesSceneOrPdf": false
+}

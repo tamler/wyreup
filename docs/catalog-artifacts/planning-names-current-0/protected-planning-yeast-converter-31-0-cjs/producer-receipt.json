@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "yeast-converter",
+  "caseKey": "protected-planning-yeast-converter-31-0-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-yeast-converter-31-0",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-yeast-converter-31-0-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:01.087Z",
+  "finishedAt": "2026-10-12T13:24:01.343Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-yeast-converter-31-0-cjs/producer.log",
+    "bytes": 1105,
+    "sha256": "a31c04a1a5719bfabe572b04393e7f9d855799efb20e539a1958a6af10ea525f"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-yeast-converter-31-0-cjs/producer-manifest.json",
+    "bytes": 1111,
+    "sha256": "7a2773a2c89facd9a121e05cfcca0bbbbe4ac031a04982b7642bee6f8a72719e"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-yeast-converter-31-0-cjs/output-1.json",
+      "bytes": 365,
+      "sha256": "50b287499e918e962d19c167306068e8182d74e18ca12878c6f074e0a080ed80",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-yeast-converter-31-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

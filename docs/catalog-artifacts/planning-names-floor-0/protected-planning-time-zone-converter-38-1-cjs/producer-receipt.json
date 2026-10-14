@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "time-zone-converter",
+  "caseKey": "protected-planning-time-zone-converter-38-1-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-time-zone-converter-38-1",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-time-zone-converter-38-1-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:40.847Z",
+  "finishedAt": "2026-10-12T13:23:41.139Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-time-zone-converter-38-1-cjs/producer.log",
+    "bytes": 1201,
+    "sha256": "ae37d7b8fd78ba8d4ddf6294974fe80268e6b39d8190fd79ca9a689d2197babb"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-time-zone-converter-38-1-cjs/producer-manifest.json",
+    "bytes": 1226,
+    "sha256": "860218308f2b440932328c561194e62748dbc47e0e6b8cf49c64db574e8441ce"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-time-zone-converter-38-1-cjs/output-1.json",
+      "bytes": 414,
+      "sha256": "85286e8d70cc6577ce504426eb8735eaa9208e1edd69820132a6fa5ba06b8eba",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-time-zone-converter-38-1",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

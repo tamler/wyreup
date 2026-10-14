@@ -1,0 +1,57 @@
+{
+  "caseKey": "declared-fixture-68-esm",
+  "engineId": "construction-estimate-generator",
+  "oracleKey": "declared-fixture-68",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "title": "Construction estimate",
+    "customer": "Example customer",
+    "currency": "USD",
+    "materials": [
+      {
+        "description": "Material",
+        "quantity": 10,
+        "unit": "each",
+        "unitPrice": 5
+      }
+    ],
+    "labor": [
+      {
+        "description": "Labor",
+        "hours": 2,
+        "hourlyRate": 20
+      }
+    ],
+    "markupPercent": 10,
+    "discount": 0,
+    "taxPercent": 5,
+    "notes": "Quantities and rates are estimates.",
+    "issueDate": "",
+    "format": "json"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-68-esm/output-1.json",
+      "bytes": 1104,
+      "sha256": "02f6606210dfff2d3a8fdae135fe99ac465dea7a020ce51f995324f748845ee6",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f2ca1bc9d2a099cc0ddc42ccc782738b1df1514ab846a60c473e2a309823d508",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:27.677Z",
+  "finishedAt": "2026-10-12T09:19:27.679Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

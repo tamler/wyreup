@@ -1,0 +1,1 @@
+{"pair":"VR","voltageV":12,"currentA":2,"resistanceOhm":6,"powerW":24,"units":{"voltageV":"volts","currentA":"amperes","resistanceOhm":"ohms","powerW":"watts"},"assumptions":["Selected pair first/second units: VI volts/amps; VR volts/ohms; IR amps/ohms; VP volts/watts; IP amps/watts; RP ohms/watts. Positive-resistance DC/resistive PF1; no complex impedance."]}

@@ -1,0 +1,37 @@
+{
+  "caseKey": "declared-fixture-32-esm",
+  "engineId": "teespring-profit-calculator",
+  "oracleKey": "declared-fixture-32",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "productPrice": 25,
+    "baseCost": 10,
+    "discountRate": 20,
+    "quantity": 3
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-32-esm/output-1.json",
+      "bytes": 1431,
+      "sha256": "7b45fb850ec77956c7f5410435ed4ff21ca2bae7e14fc9e1b01d33a7a50a32f1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:18.385Z",
+  "finishedAt": "2026-10-12T09:19:18.387Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

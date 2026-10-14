@@ -1,0 +1,141 @@
+{
+  "role": "producer",
+  "engineId": "stopwatch",
+  "caseKey": "bound-browser-six-0-stopwatch",
+  "oracleKey": "browser-fixed-stopwatch",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "vitest.production.config.ts",
+    "packages/web/test/catalog-baseline-browser.test.ts"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:24.347Z",
+  "finishedAt": "2026-10-12T12:27:27.790Z",
+  "sourceBindingDigest": "77a0c08f3812222b56cb9e733774554ca06d57b8324471e91a4ca0ba98dbd7e0",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/browser-native.log",
+    "bytes": 222,
+    "sha256": "af1bad19823dc2eacc3931beee24c4ac5485f9ea67b3b07c9ee4005489487b5d"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    },
+    {
+      "path": "packages/web/test/catalog-baseline-browser.test.ts",
+      "bytes": 17476,
+      "sha256": "f43a14de316e28f0ba20e895f82e9a58baf1a2648c16f9b1ef11fcbc0e61856e"
+    },
+    {
+      "path": "packages/web/test/productionBrowserHarness.ts",
+      "bytes": 20608,
+      "sha256": "b53cb910d40cbd17446aebd313842c14c967dd5f7568e411e6f80ca2db3d3bf3"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/browser-producer-manifest.json",
+    "bytes": 27930,
+    "sha256": "dd51186fba06259bab29b8bc4ade81dae811f08f929a21f182f40d8cde8ad215"
+  },
+  "productionBuildManifest": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/production-build-manifest.json",
+    "bytes": 309541,
+    "sha256": "cccd9bbccc99a5198231b5c4c2e765d782279b4b0281505d65e90f590a7b9e7c"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-browser-six-0/stopwatch.json",
+      "bytes": 212,
+      "sha256": "e74e068d6411456ecc7ed3a8c8f41be4b2f1849751d7312a3a9b75fb61885b83"
+    }
+  ],
+  "sourceContext": {
+    "engineId": "stopwatch",
+    "declaredPendingSourceBinding": {
+      "baseSha": "ca9b5e72e4db5169970fdd0d4afcd228beb6959b",
+      "tree": "uncommitted isolated checkout; exact listed bytes, no invented containing commit",
+      "pins": [
+        {
+          "path": "packages/core/src/types.ts",
+          "bytes": 14030,
+          "sha256": "628a9ae4c88ccfbe4a325c04e0087b2dfdd444294e841e026f634fba2973ecaf"
+        },
+        {
+          "path": "packages/core/src/utilities/common.ts",
+          "bytes": 19061,
+          "sha256": "fda910defff6b56dc22e7be8f18f9a91ea62971f3bedc1300e730c874c0257b7"
+        },
+        {
+          "path": "packages/core/src/utilities/planning.ts",
+          "bytes": 59974,
+          "sha256": "5037a7a0788445f04cbb2d21a7bd9974404acedaa2a1ed7a0c4ef70cc8fae48c"
+        },
+        {
+          "path": "packages/core/test/utilities-planning.test.ts",
+          "bytes": 22065,
+          "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+        },
+        {
+          "path": "packages/web/src/components/runners/TimerRunner.svelte",
+          "bytes": 10811,
+          "sha256": "609dcb507c24a26ec7630fb817e2ce87f0f90f00b57e070893ac25f7fca52ec8"
+        },
+        {
+          "path": "packages/web/src/components/runners/timerState.ts",
+          "bytes": 4195,
+          "sha256": "74b59e84e84d1f5d928db7a28759ec2d15c01151550fd1454c3d7ff96a4d00e2"
+        },
+        {
+          "path": "packages/web/src/components/runners/types.ts",
+          "bytes": 990,
+          "sha256": "0776e03bd952393590b7b8673c07ab9a13c1c26a596a88b07f9862ba5b94741b"
+        },
+        {
+          "path": "packages/core/src/default-registry.ts",
+          "bytes": 23973,
+          "sha256": "016c1c38311dc14a874ae31ccc5358df40b7db00613d4cfca7f2d9de519801a1"
+        },
+        {
+          "path": "packages/core/src/index.ts",
+          "bytes": 40318,
+          "sha256": "5f82719dee8d33c8da512068508a84c938611c6c51cb497f8634edce2a60e29d"
+        },
+        {
+          "path": "packages/core/package.json",
+          "bytes": 3633,
+          "sha256": "9428736bd248961c56548cde57b91dfea638e7f35fa351ccfa07aac769e9aea6"
+        },
+        {
+          "path": "packages/core/tsup.config.ts",
+          "bytes": 2115,
+          "sha256": "e49a67e2fdc256cd7e02efa6b750bffcdbf4b59779d6e53f4bd9364499a8691b"
+        },
+        {
+          "path": "package.json",
+          "bytes": 2655,
+          "sha256": "0a5dd44141666dc4878b95f7b188264c0497c945540a72d1ad5d9b028b857552"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "bytes": 426956,
+          "sha256": "0bbe1703864c0bd298125613dcb6531311853380d11ac51b7bdaa3f1ecbe291a"
+        },
+        {
+          "path": "packages/web/src/components/runners/variantMap.ts",
+          "bytes": 21691,
+          "sha256": "bd547651430428eb19c5225ea2ac15000c7927165610afeb9cc8d08c1d4bb48c"
+        }
+      ]
+    }
+  },
+  "scope": "Actual native6 genuine production-browser producer; fixed workflows only, pending independent checker/final current source and build parity/mobile/physical/full-row acceptance."
+}

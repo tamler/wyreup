@@ -1,0 +1,48 @@
+{
+  "engineId": "paver-calculator",
+  "caseKey": "declared-fixture-50-cjs",
+  "oracleKey": "declared-fixture-50",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-50-cjs/producer-receipt.json",
+    "bytes": 2166,
+    "sha256": "d4be8d17b504ad7b2c811aabd253892c66c211807cdfabf4bea3244b764e5ff8"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-50-cjs/output-1.json",
+      "bytes": 397,
+      "sha256": "a4d084948926ecf051916dadeb925755c26c7f6e4d8a15f6ffd0faad41890b44",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-floor-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:07.674Z",
+  "finishedAt": "2026-10-12T12:29:09.016Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/checker-root/checker-native.log",
+    "bytes": 170668,
+    "sha256": "910f97489564a75eeb5446d6bff16c42df4ee18a3e4bdbc1425bcd75279c79f9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "propane-usage-calculator",
+  "caseKey": "protected-planning-propane-usage-calculator-33-4-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-propane-usage-calculator-33-4",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-propane-usage-calculator-33-4-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:07.750Z",
+  "finishedAt": "2026-10-12T13:24:08.009Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-propane-usage-calculator-33-4-cjs/producer.log",
+    "bytes": 1207,
+    "sha256": "8d27451cb6c5f5d548f9e3bf68b4d8080e60fbe7a6512467b5b1e9d158d25358"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-propane-usage-calculator-33-4-cjs/producer-manifest.json",
+    "bytes": 1225,
+    "sha256": "35856832744c1942c53c5efe2629c89430bf3640571cbd7acbab19bb5af019ff"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-propane-usage-calculator-33-4-cjs/output-1.json",
+      "bytes": 245,
+      "sha256": "7d529a50104990f3f5c4a4cd84d9e22927268920a0dfc738e8bf6c3fd9b3f3a5",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-propane-usage-calculator-33-4",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,35 @@
+{
+  "caseKey": "protected-planning-grade-calculator-26-4-cjs",
+  "engineId": "grade-calculator",
+  "oracleKey": "protected-planning-grade-calculator-26-4",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "rowsText": "name,grade,weight\nDone,0,100",
+    "remainingWeight": "0"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-grade-calculator-26-4-cjs/output-1.json",
+      "bytes": 187,
+      "sha256": "e07bc7c014894f588d6f9b956ffd437d130d719503bee24361e598f18388e97a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "ea65469a9e7c013ff21f7e972f23d127ddc6e282ccb26a9962b8904d543dcd9c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:23:46.657Z",
+  "finishedAt": "2026-10-12T13:23:46.661Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

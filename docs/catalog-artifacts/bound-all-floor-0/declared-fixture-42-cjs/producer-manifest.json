@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-42-cjs",
+  "engineId": "concrete-bag-calculator",
+  "oracleKey": "declared-fixture-42",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "lengthM": 3,
+    "widthM": 2,
+    "thicknessM": 0.1,
+    "wastePercent": 0,
+    "bagPreset": "custom",
+    "bagYieldM3": 0.02,
+    "bagMassKg": 25,
+    "bagPrice": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-42-cjs/output-1.json",
+      "bytes": 583,
+      "sha256": "0c252f521ee1403c0a8249145dc5a980d1eac9efc580e7418ed3110a82ea830b",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:43.873Z",
+  "finishedAt": "2026-10-12T12:27:43.876Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-69-cjs",
+  "engineId": "screen-ppi-calculator",
+  "oracleKey": "declared-fixture-69",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "pixelWidth": 800,
+    "pixelHeight": 600,
+    "diagonalIn": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-69-cjs/output-1.json",
+      "bytes": 247,
+      "sha256": "8c62ba143839bfecfc3a9b779eb1b482235c7a53d50516fbdb983929ec9f97f5",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:16.745Z",
+  "finishedAt": "2026-10-12T09:33:16.748Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "pool-volume-calculator",
+  "caseKey": "protected-planning-pool-volume-calculator-29-1-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-pool-volume-calculator-29-1",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-pool-volume-calculator-29-1-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:48.473Z",
+  "finishedAt": "2026-10-12T13:23:48.749Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-pool-volume-calculator-29-1-esm/producer.log",
+    "bytes": 1135,
+    "sha256": "f19012f524a1f59f5822b43d5805c020ae14919efd3430a268b7a4c76b78c74a"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-pool-volume-calculator-29-1-esm/producer-manifest.json",
+    "bytes": 1136,
+    "sha256": "08939483dc6d275db90a7d4f9fa69c1c97adb7844b703941ebcf707f988d3eb5"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-pool-volume-calculator-29-1-esm/output-1.json",
+      "bytes": 257,
+      "sha256": "87e60f227c1f223a3ca14314d31f1742c4e753c23be59480eb6f2e382f45fe63",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-pool-volume-calculator-29-1",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

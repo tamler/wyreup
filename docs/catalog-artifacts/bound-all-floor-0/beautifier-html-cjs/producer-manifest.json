@@ -1,0 +1,55 @@
+{
+  "caseKey": "beautifier-html-cjs",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-html",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "language": "html"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "<p>x</p>"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/beautifier-html-cjs/output-1.bin",
+      "bytes": 9,
+      "sha256": "4e29150f4b637511bc7b0cb3bf626d63ce65a89e045f33ff39bd9ce68737741e",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:07.813Z",
+  "finishedAt": "2026-10-12T12:28:07.848Z",
+  "progress": [
+    {
+      "stage": "loading-deps",
+      "percent": 0,
+      "message": "Loading formatter"
+    },
+    {
+      "stage": "processing",
+      "percent": 30,
+      "message": "Formatting HTML"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    },
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

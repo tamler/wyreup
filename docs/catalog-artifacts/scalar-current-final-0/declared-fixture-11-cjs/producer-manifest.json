@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-11-cjs",
+  "engineId": "airbnb-host-payout-calculator",
+  "oracleKey": "declared-fixture-11",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "nightlyPrice": 100,
+    "nights": 2,
+    "discountRate": 10,
+    "cleaningFee": 50,
+    "hostServiceRate": 10,
+    "collectedTax": 30,
+    "cleaningCost": 40,
+    "operatingCost": 20
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-11-cjs/output-1.json",
+      "bytes": 1714,
+      "sha256": "1a9c6b94c6fb0d52e300f63105469cee0034faa7a950d86ed91c98c9bb7d2f91",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:01.780Z",
+  "finishedAt": "2026-10-12T09:33:01.783Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,10 @@
+{
+  "artifact": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/seating.json",
+    "bytes": 356,
+    "sha256": "0c0265d1703b9e09c1e613cf2755b94a096b49ee8e4fe53563d587e52b14c9f0"
+  },
+  "producer": "actual production default registry/ToolRunner/emitted components",
+  "url": "http://127.0.0.1:55517/tools/wedding-seating-chart-builder/",
+  "limitation": "This fixed case is not all branch/package/source or physical-device acceptance."
+}

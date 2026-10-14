@@ -1,0 +1,38 @@
+{
+  "caseKey": "declared-fixture-76-esm",
+  "engineId": "solar-panel-output-calculator",
+  "oracleKey": "declared-fixture-76",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "panelW": 400,
+    "panelCount": 2,
+    "peakSunHours": 5,
+    "lossPercent": 20,
+    "days": 30
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-76-esm/output-1.json",
+      "bytes": 338,
+      "sha256": "889e26361127d2aaedc91c20ba8dab6cc1ee452eb20cd3ea3abccdb2c9298746",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "64d78041206c341e4f30bc2cfa93652fe2f3ee71a2e7b5d09bea17e019461244",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:33:18.418Z",
+  "finishedAt": "2026-10-12T09:33:18.420Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

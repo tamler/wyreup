@@ -1,0 +1,1 @@
+{"strips":20,"cutHeightM":3,"stripsPerRoll":3,"baseRolls":7,"extraRolls":0,"rolls":7,"units":{"length":"metres unless field suffix specifies otherwise","area":"square metres","volume":"cubic metres","mass":"kilograms","cost":"entered currency units; rounded once to hundredths"},"assumptions":["Full-height strips do not subtract openings or model half-drop matching."]}

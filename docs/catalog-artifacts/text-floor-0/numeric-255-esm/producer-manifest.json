@@ -1,0 +1,46 @@
+{
+  "caseKey": "numeric-255-esm",
+  "engineId": "number-base-converter",
+  "oracleKey": "numeric-255",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "inputBase": 10
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "255"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/numeric-255-esm/output-1.json",
+      "bytes": 138,
+      "sha256": "018e76d8df01050a93321be8a45ba85e3b87154b659acbc3c9ddc3cbb3392c53",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "d1730fb15f69e76d5fd4a19fe635447c70791854d81b0d60be52a042151a170c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T10:37:37.065Z",
+  "finishedAt": "2026-10-12T10:37:37.068Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Converting number base"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-shipping-dimensional-weight-calculator-32-1-esm",
+  "engineId": "shipping-dimensional-weight-calculator",
+  "oracleKey": "protected-planning-shipping-dimensional-weight-calculator-32-1",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-shipping-dimensional-weight-calculator-32-1-esm/output-1.json",
+      "bytes": 486,
+      "sha256": "382ab6ee84ccec00f85e424d16cafcde97b1e320082d85f8e74bb29492a5d350",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:06.473Z",
+  "finishedAt": "2026-10-12T13:24:06.475Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

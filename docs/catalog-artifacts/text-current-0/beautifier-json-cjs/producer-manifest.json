@@ -1,0 +1,40 @@
+{
+  "caseKey": "beautifier-json-cjs",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-json",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "language": "json"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "{\"a\":1}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/beautifier-json-cjs/output-1.bin",
+      "bytes": 12,
+      "sha256": "8164669836e51c324aa26742645b519732d41a60b8047ebdea8e769ef8565d79",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:28:31.149Z",
+  "finishedAt": "2026-10-12T10:28:31.168Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

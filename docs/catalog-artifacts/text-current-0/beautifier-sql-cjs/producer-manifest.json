@@ -1,0 +1,55 @@
+{
+  "caseKey": "beautifier-sql-cjs",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-sql",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "language": "sql"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "select a from t"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/beautifier-sql-cjs/output-1.bin",
+      "bytes": 19,
+      "sha256": "3709938c78cdffdb924019365e27cea3493abb0ef03fd93d45934c6dfbe9a648",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:28:32.455Z",
+  "finishedAt": "2026-10-12T10:28:32.493Z",
+  "progress": [
+    {
+      "stage": "loading-deps",
+      "percent": 0,
+      "message": "Loading SQL formatter"
+    },
+    {
+      "stage": "processing",
+      "percent": 30,
+      "message": "Formatting SQL"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    },
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

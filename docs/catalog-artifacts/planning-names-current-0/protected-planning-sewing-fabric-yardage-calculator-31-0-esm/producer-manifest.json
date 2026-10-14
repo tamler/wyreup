@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-sewing-fabric-yardage-calculator-31-0-esm",
+  "engineId": "sewing-fabric-yardage-calculator",
+  "oracleKey": "protected-planning-sewing-fabric-yardage-calculator-31-0",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sewing-fabric-yardage-calculator-31-0-esm/output-1.json",
+      "bytes": 207,
+      "sha256": "7d60ae767a1b1d4b3d183f09c659a1a50510eddb6306a6945dee368953fc8420",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:02.662Z",
+  "finishedAt": "2026-10-12T13:24:02.664Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,55 @@
+{
+  "caseKey": "beautifier-sql-esm",
+  "engineId": "code-beautifier",
+  "oracleKey": "beautifier-sql",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "language": "sql"
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "select a from t"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/beautifier-sql-esm/output-1.bin",
+      "bytes": 19,
+      "sha256": "3709938c78cdffdb924019365e27cea3493abb0ef03fd93d45934c6dfbe9a648",
+      "mime": "text/plain"
+    }
+  ],
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T10:37:34.862Z",
+  "finishedAt": "2026-10-12T10:37:34.910Z",
+  "progress": [
+    {
+      "stage": "loading-deps",
+      "percent": 0,
+      "message": "Loading SQL formatter"
+    },
+    {
+      "stage": "processing",
+      "percent": 30,
+      "message": "Formatting SQL"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    },
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

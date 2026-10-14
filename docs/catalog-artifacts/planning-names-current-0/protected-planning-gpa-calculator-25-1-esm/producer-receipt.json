@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "gpa-calculator",
+  "caseKey": "protected-planning-gpa-calculator-25-1-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-gpa-calculator-25-1",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-gpa-calculator-25-1-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:43.566Z",
+  "finishedAt": "2026-10-12T13:23:43.818Z",
+  "sourceBindingDigest": "ea65469a9e7c013ff21f7e972f23d127ddc6e282ccb26a9962b8904d543dcd9c",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-gpa-calculator-25-1-esm/producer.log",
+    "bytes": 1141,
+    "sha256": "d49fac2af0fe1c22f042168947699829ff5c2b1f843899f879c01c2cf4bc0376"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-gpa-calculator-25-1-esm/producer-manifest.json",
+    "bytes": 1157,
+    "sha256": "ad64d6ee4fa945235aabc4887992cb590f851ab49816af4bef6974570bf4037b"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-gpa-calculator-25-1-esm/output-1.json",
+      "bytes": 146,
+      "sha256": "037e86ca8b74588d131c881fab536e681c550293bbe23c9e839c17e79fcd6d1f",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-gpa-calculator-25-1",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

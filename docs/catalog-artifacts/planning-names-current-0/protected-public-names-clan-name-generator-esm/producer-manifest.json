@@ -1,0 +1,37 @@
+{
+  "caseKey": "protected-public-names-clan-name-generator-esm",
+  "engineId": "clan-name-generator",
+  "oracleKey": "protected-public-names-clan-name-generator",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "count": 12,
+    "topic": "",
+    "style": "tactical",
+    "tagLength": 3
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-public-names-clan-name-generator-esm/output-1.json",
+      "bytes": 592,
+      "sha256": "9e0beeb3c9a971c80e9ddb52d9c889467ce9065baee480dfa7106ba9858db3c1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:12.337Z",
+  "finishedAt": "2026-10-12T13:24:12.340Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,42 @@
+{
+  "caseKey": "declared-fixture-61-cjs",
+  "engineId": "board-foot-calculator",
+  "oracleKey": "declared-fixture-61",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "pieces": [
+      {
+        "thicknessIn": 1,
+        "widthIn": 12,
+        "lengthFt": 8,
+        "quantity": 2,
+        "pricePerBoardFoot": 3
+      }
+    ]
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-61-cjs/output-1.json",
+      "bytes": 738,
+      "sha256": "965d39dcc95c576612267a6333966005b038493c4e50e2835f215ef079d5d4cf",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "506d8ba026f1be4857eb6afbbedc67fbbdd25b7f3c64360c1cb87ba59960624c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:19.318Z",
+  "finishedAt": "2026-10-12T09:33:19.321Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

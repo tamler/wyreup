@@ -1,0 +1,48 @@
+{
+  "engineId": "kickstarter-fee-calculator",
+  "caseKey": "declared-fixture-29-esm",
+  "oracleKey": "declared-fixture-29",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-29-esm/producer-receipt.json",
+    "bytes": 2176,
+    "sha256": "6f7fec4e774d9e3728c6e2428e56e5db096babdfda48456090e2e39fb4497211"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-29-esm/output-1.json",
+      "bytes": 1942,
+      "sha256": "500bc14484a72645b18a640d3949bfb71ceb43ed7c966767943115e5005784a2",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-floor-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:07.674Z",
+  "finishedAt": "2026-10-12T12:29:09.016Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/checker-root/checker-native.log",
+    "bytes": 170668,
+    "sha256": "910f97489564a75eeb5446d6bff16c42df4ee18a3e4bdbc1425bcd75279c79f9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

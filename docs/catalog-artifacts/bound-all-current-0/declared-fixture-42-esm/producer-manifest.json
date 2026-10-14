@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-42-esm",
+  "engineId": "concrete-bag-calculator",
+  "oracleKey": "declared-fixture-42",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "lengthM": 3,
+    "widthM": 2,
+    "thicknessM": 0.1,
+    "wastePercent": 0,
+    "bagPreset": "custom",
+    "bagYieldM3": 0.02,
+    "bagMassKg": 25,
+    "bagPrice": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-42-esm/output-1.json",
+      "bytes": 583,
+      "sha256": "0c252f521ee1403c0a8249145dc5a980d1eac9efc580e7418ed3110a82ea830b",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:27:41.802Z",
+  "finishedAt": "2026-10-12T12:27:41.804Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

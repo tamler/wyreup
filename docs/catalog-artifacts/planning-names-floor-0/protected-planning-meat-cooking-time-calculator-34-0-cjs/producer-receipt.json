@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "meat-cooking-time-calculator",
+  "caseKey": "protected-planning-meat-cooking-time-calculator-34-0-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-meat-cooking-time-calculator-34-0",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/planning-names-floor-0/protected-planning-meat-cooking-time-calculator-34-0-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:23:54.830Z",
+  "finishedAt": "2026-10-12T13:23:55.117Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-meat-cooking-time-calculator-34-0-cjs/producer.log",
+    "bytes": 1166,
+    "sha256": "cf099732833015a0c3103973a19305d8e2ee858b83ac2a7908a9179be00e20ff"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-meat-cooking-time-calculator-34-0-cjs/producer-manifest.json",
+    "bytes": 1161,
+    "sha256": "b00d6380e089bcc47490975aac42453135a23d3cc816852207f325881caba796"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-planning-meat-cooking-time-calculator-34-0-cjs/output-1.json",
+      "bytes": 590,
+      "sha256": "457f4c2394d40c1e7210f1b4a1e33842e281ae2939a88721efec450f135dbbad",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-meat-cooking-time-calculator-34-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

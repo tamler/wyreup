@@ -1,0 +1,44 @@
+{
+  "caseKey": "declared-fixture-57-cjs",
+  "engineId": "retaining-wall-block-calculator",
+  "oracleKey": "declared-fixture-57",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "lengthM": 10,
+    "heightM": 1,
+    "blockWidthM": 0.5,
+    "blockHeightM": 0.2,
+    "capWidthM": 0.5,
+    "baseWidthM": 0.5,
+    "baseDepthM": 0.1,
+    "drainWidthM": 0.2,
+    "geogridEveryCourses": 2,
+    "geogridLengthM": 1,
+    "wastePercent": 0
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-57-cjs/output-1.json",
+      "bytes": 493,
+      "sha256": "e202f81d37d4476aa55053be115222e4ad24f8f284844f1b1657bfc03f33849c",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:48.981Z",
+  "finishedAt": "2026-10-12T12:27:48.984Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

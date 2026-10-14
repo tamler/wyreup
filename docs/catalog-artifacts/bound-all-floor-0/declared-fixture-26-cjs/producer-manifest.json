@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-26-cjs",
+  "engineId": "twitch-subscription-revenue-calculator",
+  "oracleKey": "declared-fixture-26",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "tiersJson": "[{\"subscriberCount\":100,\"netSubscriptionPrice\":4,\"creatorSharePercent\":50},{\"subscriberCount\":10,\"netSubscriptionPrice\":10,\"creatorSharePercent\":70}]",
+    "primeJson": "[{\"count\":5,\"payoutPerSubscription\":2}]",
+    "expenses": 10
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-26-cjs/output-1.json",
+      "bytes": 1357,
+      "sha256": "30417e9b6f16dde65e875db9b577b03dc82500f46d3f8df90a4ef35f4d689476",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:35.785Z",
+  "finishedAt": "2026-10-12T12:27:35.788Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

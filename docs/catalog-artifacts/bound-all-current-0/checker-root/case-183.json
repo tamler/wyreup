@@ -1,0 +1,48 @@
+{
+  "engineId": "json-formatter",
+  "caseKey": "json-valid-cjs",
+  "oracleKey": "json-valid",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/json-valid-cjs/producer-receipt.json",
+    "bytes": 2098,
+    "sha256": "e139715ff65cbe5cea10b3af7226a932aa78c3232d87a80e30fbc4305206db79"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/json-valid-cjs/output-1.json",
+      "bytes": 14,
+      "sha256": "8daf09a6fc31937457dd77e9c25ce4b21349d605b561a8c5d557841bf964c9a0",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "8de5a158f15f9b0bfa0e3ff20f5fb9b51780c1544058b55aac402c277cf0f16c",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-current-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:06.443Z",
+  "finishedAt": "2026-10-12T12:29:07.786Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/checker-root/checker-native.log",
+    "bytes": 171484,
+    "sha256": "7e323a624a6a7578b753d67bac634bf7db15777f3d1cf75076f4a880508b17b4"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

@@ -1,0 +1,48 @@
+{
+  "engineId": "mulch-calculator",
+  "caseKey": "declared-fixture-44-esm",
+  "oracleKey": "declared-fixture-44",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-44-esm/producer-receipt.json",
+    "bytes": 2166,
+    "sha256": "2bef6a1e259b4aa8c60208ec48f8bf47922592823f2af59facf873cbef7c018c"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-44-esm/output-1.json",
+      "bytes": 351,
+      "sha256": "a086ae3df48458b3f68bb1c0d42ec5fa07feb002985279377f8ce279d76cb00a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-all-floor-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:07.674Z",
+  "finishedAt": "2026-10-12T12:29:09.016Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-floor-0/checker-root/checker-native.log",
+    "bytes": 170668,
+    "sha256": "910f97489564a75eeb5446d6bff16c42df4ee18a3e4bdbc1425bcd75279c79f9"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

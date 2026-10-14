@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-25-cjs",
+  "engineId": "shopify-break-even-roas-calculator",
+  "oracleKey": "declared-fixture-25",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "AOV": 100,
+    "productCost": 60,
+    "targetProfitPercent": 10
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-25-cjs/output-1.json",
+      "bytes": 929,
+      "sha256": "cc2d406254208c3fe01ea9a9ece44ce0fd6e41af95ab4e755abf491560a798cc",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:19:16.678Z",
+  "finishedAt": "2026-10-12T09:19:16.681Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

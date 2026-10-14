@@ -1,0 +1,47 @@
+{
+  "caseKey": "json-sort-integer-keys-cjs",
+  "engineId": "json-formatter",
+  "oracleKey": "json-sort-integer-keys",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "indent": 0,
+    "sortKeys": true
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "{\"b\":1,\"10\":2,\"2\":3}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/json-sort-integer-keys-cjs/output-1.json",
+      "bytes": 20,
+      "sha256": "536425d9a1c528b30e8411ecdf524c81cbf35698f6305aa91da1997d8136ecd1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "8de5a158f15f9b0bfa0e3ff20f5fb9b51780c1544058b55aac402c277cf0f16c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:04.524Z",
+  "finishedAt": "2026-10-12T12:28:04.527Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Parsing JSON"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

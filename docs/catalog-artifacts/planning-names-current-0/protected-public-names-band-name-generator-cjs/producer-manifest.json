@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-public-names-band-name-generator-cjs",
+  "engineId": "band-name-generator",
+  "oracleKey": "protected-public-names-band-name-generator",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "count": 12,
+    "topic": "",
+    "genre": "rock"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-public-names-band-name-generator-cjs/output-1.json",
+      "bytes": 525,
+      "sha256": "a45e0cb37e8969eaea3df1b31f522b9d484b5dac2483a212123e3ecdcff4ce60",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:24:12.096Z",
+  "finishedAt": "2026-10-12T13:24:12.100Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,37 @@
+{
+  "caseKey": "declared-fixture-32-cjs",
+  "engineId": "teespring-profit-calculator",
+  "oracleKey": "declared-fixture-32",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "productPrice": 25,
+    "baseCost": 10,
+    "discountRate": 20,
+    "quantity": 3
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-32-cjs/output-1.json",
+      "bytes": 1431,
+      "sha256": "7b45fb850ec77956c7f5410435ed4ff21ca2bae7e14fc9e1b01d33a7a50a32f1",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:38.827Z",
+  "finishedAt": "2026-10-12T12:27:38.830Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-public-names-podcast-name-generator-cjs",
+  "engineId": "podcast-name-generator",
+  "oracleKey": "protected-public-names-podcast-name-generator",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "count": 12,
+    "topic": "",
+    "style": "descriptive"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-public-names-podcast-name-generator-cjs/output-1.json",
+      "bytes": 499,
+      "sha256": "fe30854d5ec5ed709c7cf40f02f9f60702d7f36fb513e8a14697e751ec960fd9",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:24:11.592Z",
+  "finishedAt": "2026-10-12T13:24:11.596Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

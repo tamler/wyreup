@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "word-counter",
+  "caseKey": "word-simple-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "word-simple",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/bound-all-current-0/word-simple-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:27:59.924Z",
+  "finishedAt": "2026-10-12T12:28:00.161Z",
+  "sourceBindingDigest": "9b915e3496d00980196af2517f70ea87fd90f5c0bbc05e2fe91131686feba9a1",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/word-simple-cjs/producer.log",
+    "bytes": 1113,
+    "sha256": "bfccd999da35ba8e7ca21ec296d84393ed1d345893e0b62a46c4e1bdbbb47fbb"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/word-simple-cjs/producer-manifest.json",
+    "bytes": 1231,
+    "sha256": "dea0f87ea6d885918d945754b59243a59b9b51d964f51c85614a0bbe7c7f5a8e"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/word-simple-cjs/output-1.json",
+      "bytes": 345,
+      "sha256": "53d109ff434f8d5f4bccd492076a8f543cf851ff237338a05e41f7d7c6bfecfb",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "word-simple",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/tools/word-counter/word-counter-extension.test.ts",
+        "bytes": 2533,
+        "sha256": "c42de8d23d096fabc3e6001211ce59402f178af4aab0e0afe7011776d27b688c"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,18 @@
+{
+  "words": 2,
+  "characters": 4,
+  "charactersNoSpaces": 3,
+  "lines": 1,
+  "sentences": 1,
+  "paragraphs": 1,
+  "readingTimeMinutes": 0,
+  "utf8Bytes": 4,
+  "codePoints": 4,
+  "graphemes": 4,
+  "graphemeCounting": "available",
+  "wordCounting": "intl-segmenter",
+  "speakingSeconds": 0.8,
+  "postLimit": 280,
+  "remaining": 276,
+  "over": 0
+}

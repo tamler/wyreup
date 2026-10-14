@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-55-esm",
+  "engineId": "asphalt-driveway-calculator",
+  "oracleKey": "declared-fixture-55",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "lengthM": 10,
+    "widthM": 3,
+    "thicknessM": 0.05,
+    "densityKgM3": 2400,
+    "wastePercent": 0,
+    "truckCapacityMetricTonnes": 2,
+    "pricePerMetricTonne": 100
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-55-esm/output-1.json",
+      "bytes": 399,
+      "sha256": "9f29f37a415d0f7d5d1a51de66d6de7280b37c1fb1f09aa83a1ac546cd066a37",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:27:50.082Z",
+  "finishedAt": "2026-10-12T12:27:50.085Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

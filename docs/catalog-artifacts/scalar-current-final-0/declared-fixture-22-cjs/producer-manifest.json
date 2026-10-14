@@ -1,0 +1,42 @@
+{
+  "caseKey": "declared-fixture-22-cjs",
+  "engineId": "depop-fee-calculator",
+  "oracleKey": "declared-fixture-22",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "unitPrice": 50,
+    "customerShipping": 5,
+    "collectedTax": 5,
+    "platformRate": 0,
+    "paymentRate": 5,
+    "paymentFixed": 0.5,
+    "boostedRate": 10,
+    "productCost": 20,
+    "shippingCost": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-final-0/declared-fixture-22-cjs/output-1.json",
+      "bytes": 2041,
+      "sha256": "66c44dae1ca136f2e9911306ba0607f43c5ab489146b5038e644e26d96d88c84",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:04.595Z",
+  "finishedAt": "2026-10-12T09:33:04.599Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

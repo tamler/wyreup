@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "json-path",
+  "caseKey": "jsonpath-limited-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "jsonpath-limited",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/text-current-0/jsonpath-limited-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:28:34.377Z",
+  "finishedAt": "2026-10-12T10:28:34.508Z",
+  "sourceBindingDigest": "d20db37a56baae20262785e93919a457ab7f195ef7acda7a78c837c8418c8e73",
+  "log": {
+    "path": "docs/catalog-artifacts/text-current-0/jsonpath-limited-cjs/producer.log",
+    "bytes": 1266,
+    "sha256": "41b7dd3badf5e4b5115b6bcd7b84202ac98cb9a83038afa2e66a08152d7795e2"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-current-0/jsonpath-limited-cjs/producer-manifest.json",
+    "bytes": 1433,
+    "sha256": "9b91af85c08594c0be77603d87000ce0ff13392909a3efda948545e42ed9afac"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/jsonpath-limited-cjs/output-1.json",
+      "bytes": 179,
+      "sha256": "c7668ac2648069421c46931a654e36f9b03f1e1ebc6d2c5874943d3dbb16b19c",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "jsonpath-limited",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/tools/json-path/json-path.test.ts",
+        "bytes": 13553,
+        "sha256": "c1c9e231c9bbc2276a4f0420953d6f438416f7d14584cbaf507436262106b3da"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

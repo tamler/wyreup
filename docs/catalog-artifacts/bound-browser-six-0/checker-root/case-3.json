@@ -1,0 +1,52 @@
+{
+  "engineId": "mp3-to-midi",
+  "caseKey": "bound-browser-six-0-mp3-to-midi",
+  "oracleKey": "browser-fixed-mp3-to-midi",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/producer-mp3-to-midi.json",
+    "bytes": 9828,
+    "sha256": "3fe43d7b5d06da3db87dfb7cdc70e1a6498e1670485d5c3ff13e410ae5c1e6f2"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-browser-six-0/melody.json",
+      "bytes": 350,
+      "sha256": "5222475d5828543967223261bb449cbd66675dacd73e5699900eaaf29a66e09d"
+    },
+    {
+      "path": "docs/catalog-artifacts/bound-browser-six-0/melody.mid",
+      "bytes": 59,
+      "sha256": "99635083cfa5c9d6befbff761417e9b0b6bedece0d7f8044d4bdf25b0c1f8fdf"
+    }
+  ],
+  "sourceBindingDigest": "4380f3292878211680fffa95f24d9f79c4d1afd36a751d695b67628d9774ec0a",
+  "role": "checker",
+  "owner": "root",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/bound-browser-six-0",
+    "--checker-owner",
+    "root"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:29:08.895Z",
+  "finishedAt": "2026-10-12T12:29:09.061Z",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-browser-six-0/checker-root/checker-native.log",
+    "bytes": 5700,
+    "sha256": "bd2957653c144917a89e13c6c12f059353f23288858279ddb76a9f6cb9cbe3c5"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 52646,
+      "sha256": "00bc5dd0eccf14f15ad60ca9bdc31fefd0088a249512fc5b83b4612a65237bdf"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

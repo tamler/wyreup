@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "code-beautifier",
+  "caseKey": "beautifier-css-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/private/tmp/wyreup-catalog-evidence/node22-floor/node-v22.13.0-darwin-arm64/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "beautifier-css",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/text-floor-0/beautifier-css-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T10:37:33.743Z",
+  "finishedAt": "2026-10-12T10:37:33.911Z",
+  "sourceBindingDigest": "e613d5d39ba4316fbfbc79fed113523baa02e057fa5cc8cfaba4b5a7c45bf9bd",
+  "log": {
+    "path": "docs/catalog-artifacts/text-floor-0/beautifier-css-cjs/producer.log",
+    "bytes": 1229,
+    "sha256": "b06825f6fd222d8780eb8c0b4619a80e78134244586d3fb60ba7410cfed155e7"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 6851,
+      "sha256": "07928b6d3ca5346e987599976ecb32edc2e9255c84e95457310bbc95b6d3bb81"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/text-floor-0/beautifier-css-cjs/producer-manifest.json",
+    "bytes": 1420,
+    "sha256": "6a715cdce75badc4c9326c75266f10dc7668d1c3e0a460c3cd1256f423b1681c"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/text-floor-0/beautifier-css-cjs/output-1.bin",
+      "bytes": 20,
+      "sha256": "0ec130abd0373e47d991db8e5d8a706712ac1c0fda11a9ece2bbc0086ad59103",
+      "mime": "text/plain"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "beautifier-css",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities/code-beautifier.test.ts",
+        "bytes": 2162,
+        "sha256": "56dc8be8588bb9a25bee99eca951ca34ca27e913a229274b0dde4edc3869c667"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

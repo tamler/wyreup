@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-gpa-calculator-25-0-esm",
+  "engineId": "gpa-calculator",
+  "oracleKey": "protected-planning-gpa-calculator-25-0",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-gpa-calculator-25-0-esm/output-1.json",
+      "bytes": 194,
+      "sha256": "a1b803049ed99e4f209a1072c2e6c95b6becb9b27d6a01b8bb7aa2a4487bb589",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "ea65469a9e7c013ff21f7e972f23d127ddc6e282ccb26a9962b8904d543dcd9c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:23:43.291Z",
+  "finishedAt": "2026-10-12T13:23:43.295Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

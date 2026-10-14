@@ -1,0 +1,38 @@
+{
+  "caseKey": "declared-fixture-21-esm",
+  "engineId": "poshmark-fee-calculator",
+  "oracleKey": "declared-fixture-21",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "salePrice": 20,
+    "threshold": 20,
+    "fixedLowerTier": 3,
+    "percentUpperTier": 20,
+    "productCost": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-21-esm/output-1.json",
+      "bytes": 1568,
+      "sha256": "97b1bcb4c46141688b06237fb3f1e9e7c3bf07d2055b333418cdeda8768d919e",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:15.486Z",
+  "finishedAt": "2026-10-12T09:19:15.489Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

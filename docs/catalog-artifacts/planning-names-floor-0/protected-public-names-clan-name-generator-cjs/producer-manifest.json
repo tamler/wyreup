@@ -1,0 +1,37 @@
+{
+  "caseKey": "protected-public-names-clan-name-generator-cjs",
+  "engineId": "clan-name-generator",
+  "oracleKey": "protected-public-names-clan-name-generator",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "count": 12,
+    "topic": "",
+    "style": "tactical",
+    "tagLength": 3
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-floor-0/protected-public-names-clan-name-generator-cjs/output-1.json",
+      "bytes": 591,
+      "sha256": "8bca384d49986a8851c8a352d99ece4bf7ddd604a52190b2d322e74d91b2b228",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837759,
+    "sha256": "985575791bae74e0f7f2889dc48c627eeb4152caa96b03a2dfe953ce6d9a0051"
+  },
+  "startedAt": "2026-10-12T13:24:16.208Z",
+  "finishedAt": "2026-10-12T13:24:16.212Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

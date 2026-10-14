@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-planning-time-zone-converter-38-1-esm",
+  "engineId": "time-zone-converter",
+  "oracleKey": "protected-planning-time-zone-converter-38-1",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "sourceZone": "America/New_York",
+    "wallTime": "2026-11-01T01:30",
+    "repeated": "later"
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-time-zone-converter-38-1-esm/output-1.json",
+      "bytes": 414,
+      "sha256": "85286e8d70cc6577ce504426eb8735eaa9208e1edd69820132a6fa5ba06b8eba",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:23:40.232Z",
+  "finishedAt": "2026-10-12T13:23:40.239Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

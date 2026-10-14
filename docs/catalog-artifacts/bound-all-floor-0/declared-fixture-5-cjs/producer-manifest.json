@@ -1,0 +1,44 @@
+{
+  "caseKey": "declared-fixture-5-cjs",
+  "engineId": "amazon-fba-profit-calculator",
+  "oracleKey": "declared-fixture-5",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "unitPrice": 100,
+    "quantity": 1,
+    "customerShipping": 10,
+    "collectedTax": 5,
+    "productCost": 40,
+    "shippingCost": 8,
+    "referralRate": 10,
+    "fulfillmentFee": 5,
+    "storagePerUnit": 1,
+    "inboundPerUnit": 2,
+    "sellingPlanPerUnit": 1
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-5-cjs/output-1.json",
+      "bytes": 2186,
+      "sha256": "d6528f3705188d5b7c29fc52582a11f9bbf3eaeb6157ad276eef91ec7907c56f",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:24.926Z",
+  "finishedAt": "2026-10-12T12:27:24.929Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

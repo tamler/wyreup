@@ -1,0 +1,36 @@
+{
+  "caseKey": "protected-public-names-dnd-name-generator-esm",
+  "engineId": "dnd-name-generator",
+  "oracleKey": "protected-public-names-dnd-name-generator",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "count": 12,
+    "ancestry": "human",
+    "surname": true
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-public-names-dnd-name-generator-esm/output-1.json",
+      "bytes": 560,
+      "sha256": "a681253a219c5d014487bb92ca2ee0361ab71818312a0ba098430506ac996829",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "f6d3f8a920842b09b6aea3a915406c7b18f3257664d0b50f7c8ce39fb426b70b",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:24:12.838Z",
+  "finishedAt": "2026-10-12T13:24:12.841Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

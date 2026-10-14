@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "sewing-fabric-yardage-calculator",
+  "caseKey": "protected-planning-sewing-fabric-yardage-calculator-31-0-esm",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "protected-planning-sewing-fabric-yardage-calculator-31-0",
+    "--format",
+    "esm",
+    "--out",
+    "docs/catalog-artifacts/planning-names-current-0/protected-planning-sewing-fabric-yardage-calculator-31-0-esm"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T13:24:02.422Z",
+  "finishedAt": "2026-10-12T13:24:02.672Z",
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "log": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sewing-fabric-yardage-calculator-31-0-esm/producer.log",
+    "bytes": 1189,
+    "sha256": "97f185b921c92d8eb0f8075eab71972f2368799d1e39667f395274f97d37b81f"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sewing-fabric-yardage-calculator-31-0-esm/producer-manifest.json",
+    "bytes": 1178,
+    "sha256": "3e2998d6786e8feba46b22159ea9d7af0dd291118731953f7607f024febcb44c"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-sewing-fabric-yardage-calculator-31-0-esm/output-1.json",
+      "bytes": 207,
+      "sha256": "7d60ae767a1b1d4b3d183f09c659a1a50510eddb6306a6945dee368953fc8420",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "protected-planning-sewing-fabric-yardage-calculator-31-0",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/utilities-planning.test.ts",
+        "bytes": 22065,
+        "sha256": "095354db5f7ebf0568303f29824eca4a4008182a6ce3fbecebaa68d73e6c9653"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

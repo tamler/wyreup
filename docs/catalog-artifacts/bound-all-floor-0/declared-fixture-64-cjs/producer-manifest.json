@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-64-cjs",
+  "engineId": "pipe-volume-calculator",
+  "oracleKey": "declared-fixture-64",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "internalDiameterMm": 100,
+    "lengthM": 10,
+    "fluidDensityKgM3": 1000
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-64-cjs/output-1.json",
+      "bytes": 398,
+      "sha256": "99c52c018ce501770651d7b0d41df18a4e0ec1985c893976cf9fcd62c708f42f",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:54.869Z",
+  "finishedAt": "2026-10-12T12:27:54.871Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

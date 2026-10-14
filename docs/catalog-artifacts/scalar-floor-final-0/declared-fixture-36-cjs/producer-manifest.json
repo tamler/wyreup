@@ -1,0 +1,41 @@
+{
+  "caseKey": "declared-fixture-36-cjs",
+  "engineId": "discogs-fee-calculator",
+  "oracleKey": "declared-fixture-36",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "unitPrice": 50,
+    "customerShipping": 10,
+    "collectedTax": 5,
+    "marketplaceRate": 10,
+    "paymentRate": 4,
+    "paymentFixed": 0.4,
+    "productCost": 20,
+    "shippingCost": 8
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-36-cjs/output-1.json",
+      "bytes": 1943,
+      "sha256": "cefdb7886192a3184a03212a23ae15df5bd530ab5e666bdece294305bea9c2f8",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:11.521Z",
+  "finishedAt": "2026-10-12T09:33:11.524Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

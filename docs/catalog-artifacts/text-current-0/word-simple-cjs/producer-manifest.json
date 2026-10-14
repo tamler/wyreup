@@ -1,0 +1,44 @@
+{
+  "caseKey": "word-simple-cjs",
+  "engineId": "word-counter",
+  "oracleKey": "word-simple",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {},
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "A B."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/text-current-0/word-simple-cjs/output-1.json",
+      "bytes": 345,
+      "sha256": "53d109ff434f8d5f4bccd492076a8f543cf851ff237338a05e41f7d7c6bfecfb",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "9b915e3496d00980196af2517f70ea87fd90f5c0bbc05e2fe91131686feba9a1",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T10:28:29.545Z",
+  "finishedAt": "2026-10-12T10:28:29.549Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Counting words"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

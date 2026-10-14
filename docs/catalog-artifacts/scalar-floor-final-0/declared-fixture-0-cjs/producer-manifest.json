@@ -1,0 +1,40 @@
+{
+  "caseKey": "declared-fixture-0-cjs",
+  "engineId": "mortgage-calculator",
+  "oracleKey": "declared-fixture-0",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "price": 120000,
+    "downPayment": 0,
+    "APR": 0,
+    "years": 10,
+    "annualPropertyTax": 1200,
+    "annualInsurance": 600,
+    "monthlyHOA": 50
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-0-cjs/output-1.json",
+      "bytes": 10291,
+      "sha256": "6720ae4406fac3870f1963318682ee414ba5998e147809d4ed4b0ecdf3a4b8b5",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T09:33:00.388Z",
+  "finishedAt": "2026-10-12T09:33:00.393Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

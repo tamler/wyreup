@@ -1,0 +1,53 @@
+{
+  "caseKey": "declared-fixture-66-cjs",
+  "engineId": "gutter-size-calculator",
+  "oracleKey": "declared-fixture-66",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "projectedRoofAreaM2": 100,
+    "rainMmH": 100,
+    "runoffCoefficient": 1,
+    "catchmentFactor": 1,
+    "safetyFactor": 1,
+    "downspoutCapacityLS": 1,
+    "manningN": 0.02,
+    "slope": 0.01,
+    "candidates": [
+      {
+        "name": "small rectangle",
+        "widthM": 0.1,
+        "waterDepthM": 0.05
+      },
+      {
+        "name": "large rectangle",
+        "widthM": 0.2,
+        "waterDepthM": 0.1
+      }
+    ]
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/declared-fixture-66-cjs/output-1.json",
+      "bytes": 833,
+      "sha256": "2ecab05b5decb942c5f3a7393e7720299a20efebfa2bffedbb7e0e778272e40c",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "506d8ba026f1be4857eb6afbbedc67fbbdd25b7f3c64360c1cb87ba59960624c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:27:55.858Z",
+  "finishedAt": "2026-10-12T12:27:55.861Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

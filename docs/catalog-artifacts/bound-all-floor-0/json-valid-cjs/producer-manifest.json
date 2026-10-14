@@ -1,0 +1,46 @@
+{
+  "caseKey": "json-valid-cjs",
+  "engineId": "json-formatter",
+  "oracleKey": "json-valid",
+  "format": "cjs",
+  "surface": "cli",
+  "params": {
+    "validationOnly": true
+  },
+  "inputs": [
+    {
+      "name": "fixed.txt",
+      "mime": "text/plain",
+      "text": "{\"a\":1}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-floor-0/json-valid-cjs/output-1.json",
+      "bytes": 14,
+      "sha256": "8daf09a6fc31937457dd77e9c25ce4b21349d605b561a8c5d557841bf964c9a0",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "8de5a158f15f9b0bfa0e3ff20f5fb9b51780c1544058b55aac402c277cf0f16c",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.cjs",
+    "bytes": 2837577,
+    "sha256": "26a70387c5685859b05c862351b9887f61f10449a6dcb3930cae03b33275a8a1"
+  },
+  "startedAt": "2026-10-12T12:28:05.577Z",
+  "finishedAt": "2026-10-12T12:28:05.579Z",
+  "progress": [
+    {
+      "stage": "processing",
+      "percent": 0,
+      "message": "Parsing JSON"
+    },
+    {
+      "stage": "done",
+      "percent": 100,
+      "message": "Done"
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

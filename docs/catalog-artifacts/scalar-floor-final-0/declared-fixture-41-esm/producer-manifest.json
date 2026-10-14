@@ -1,0 +1,44 @@
+{
+  "caseKey": "declared-fixture-41-esm",
+  "engineId": "paint-calculator",
+  "oracleKey": "declared-fixture-41",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "lengthM": 4,
+    "widthM": 3,
+    "heightM": 2.5,
+    "openingsM2": 3,
+    "includeCeiling": false,
+    "paintCoats": 2,
+    "primerCoats": 1,
+    "paintCoverageM2PerL": 10,
+    "primerCoverageM2PerL": 10,
+    "wastePercent": 0,
+    "containerL": 5
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-floor-final-0/declared-fixture-41-esm/output-1.json",
+      "bytes": 538,
+      "sha256": "7b728bec186e2414c002efcaa3c65224a9477bcdafee130be74f4461ef1f5c9e",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "1143cc906b44d1a6c195a9e60d7a3067e522efd3f06f10866a4e205c32631e52",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:33:13.033Z",
+  "finishedAt": "2026-10-12T09:33:13.035Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,52 @@
+{
+  "engineId": "mp3-to-midi",
+  "caseKey": "portable-owned-browser-six-0-mp3-to-midi",
+  "oracleKey": "browser-fixed-mp3-to-midi",
+  "producerOwner": "catalog_gap_inventory",
+  "producerReceipt": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/producer-mp3-to-midi.json",
+    "bytes": 9882,
+    "sha256": "803fa4bc885eb64c26b6dd8ad32f4be0acef45f6a3043eee81fa411d8c57c687"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/melody.json",
+      "bytes": 350,
+      "sha256": "5222475d5828543967223261bb449cbd66675dacd73e5699900eaaf29a66e09d"
+    },
+    {
+      "path": "docs/catalog-artifacts/portable-owned-browser-six-0/melody.mid",
+      "bytes": 59,
+      "sha256": "99635083cfa5c9d6befbff761417e9b0b6bedece0d7f8044d4bdf25b0c1f8fdf"
+    }
+  ],
+  "sourceBindingDigest": "4380f3292878211680fffa95f24d9f79c4d1afd36a751d695b67628d9774ec0a",
+  "role": "checker",
+  "owner": "library_dependencies",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/check-catalog-evidence.mjs",
+    "--check-artifact-run",
+    "docs/catalog-artifacts/production-binding-before-20261014-0",
+    "--checker-owner",
+    "library_dependencies"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-13T16:25:10.961Z",
+  "finishedAt": "2026-10-13T16:25:11.112Z",
+  "log": {
+    "path": "docs/catalog-artifacts/production-binding-before-20261014-0/checker-library_dependencies/checker-native.log",
+    "bytes": 5946,
+    "sha256": "34de0aa6100cb8e1103dc6da2c9b7baf75801b3a76b8dfefe31f02b35fccfebc"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/check-catalog-evidence.mjs",
+      "bytes": 69839,
+      "sha256": "49e30815aed0acbf083da1d6078128bff36ca256f43cfc21ced67b6c8b0aea68"
+    }
+  ],
+  "scope": "Independent complete fixed artifact/source-case checks only; all branches/current integrated SOURCE/package/mobile/physical acceptance remain required. No row promotion."
+}

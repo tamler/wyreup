@@ -1,0 +1,44 @@
+{
+  "caseKey": "declared-fixture-12-esm",
+  "engineId": "shopify-profit-margin-calculator",
+  "oracleKey": "declared-fixture-12",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "unitPrice": 100,
+    "discountPercent": 20,
+    "customerShipping": 5,
+    "collectedTax": 8,
+    "paymentRate": 5,
+    "paymentFixed": 0.5,
+    "productCost": 30,
+    "shippingCost": 6,
+    "adCost": 10,
+    "monthlyPlanCost": 100,
+    "monthlyOrders": 10
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/scalar-current-0/declared-fixture-12-esm/output-1.json",
+      "bytes": 2096,
+      "sha256": "a5806ad5cd10e6fe7d9cddf1ce88695b02800aa479b2b4f0bb9899b8151a072f",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T09:19:13.166Z",
+  "finishedAt": "2026-10-12T09:19:13.169Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; canonical scalar case only. No full row/branch/source/package/browser acceptance."
+}

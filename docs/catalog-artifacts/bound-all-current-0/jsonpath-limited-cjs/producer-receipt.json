@@ -1,0 +1,59 @@
+{
+  "role": "producer",
+  "engineId": "json-path",
+  "caseKey": "jsonpath-limited-cjs",
+  "owner": "catalog_gap_inventory",
+  "command": [
+    "/Users/jacob/.nvm/versions/node/v24.18.1/bin/node",
+    "tools/catalog-baseline-producers.mjs",
+    "--fixture",
+    "jsonpath-limited",
+    "--format",
+    "cjs",
+    "--out",
+    "docs/catalog-artifacts/bound-all-current-0/jsonpath-limited-cjs"
+  ],
+  "cwd": ".",
+  "exitCode": 0,
+  "caseCount": 1,
+  "startedAt": "2026-10-12T12:28:08.876Z",
+  "finishedAt": "2026-10-12T12:28:09.122Z",
+  "sourceBindingDigest": "d20db37a56baae20262785e93919a457ab7f195ef7acda7a78c837c8418c8e73",
+  "log": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/jsonpath-limited-cjs/producer.log",
+    "bytes": 1276,
+    "sha256": "93e590e6f78c0f0efbb6735c4486cfc51b9c4da22f7f1bd199596ae26d51f41e"
+  },
+  "commandSourcePins": [
+    {
+      "path": "tools/catalog-baseline-producers.mjs",
+      "bytes": 11765,
+      "sha256": "d19e328006baef8f2b512c66afc6007ac7c13533daa371b47638b7064d955d5a"
+    }
+  ],
+  "manifest": {
+    "path": "docs/catalog-artifacts/bound-all-current-0/jsonpath-limited-cjs/producer-manifest.json",
+    "bytes": 1438,
+    "sha256": "4cac9a8ade3c252480fd9f9d4810e0d3a6ec6546ddd1251dd68c8326ba2e16e9"
+  },
+  "artifactPins": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/jsonpath-limited-cjs/output-1.json",
+      "bytes": 179,
+      "sha256": "c7668ac2648069421c46931a654e36f9b03f1e1ebc6d2c5874943d3dbb16b19c",
+      "mime": "application/json"
+    }
+  ],
+  "independentExpectation": {
+    "oracleKey": "jsonpath-limited",
+    "authorityPins": [
+      {
+        "path": "packages/core/test/tools/json-path/json-path.test.ts",
+        "bytes": 13553,
+        "sha256": "c1c9e231c9bbc2276a4f0420953d6f438416f7d14584cbaf507436262106b3da"
+      }
+    ],
+    "check": "Complete actual JSON artifact checked against separately pinned declared literals and source-defined tolerance."
+  },
+  "status": "Actual native producer exit0 and independent literal checks; pending additional branches/packed/browser/current integrated SOURCE; no row promotion."
+}

@@ -1,0 +1,1 @@
+{"nominalWh":1200,"usableWh":864,"totalDrawW":120,"runtimeHours":7.2,"units":{"nominalWh":"watt-hours","usableWh":"watt-hours","totalDrawW":"watts","runtimeHours":"hours"},"assumptions":["Entered usable fraction/efficiency; excludes Peukert curves, aging, temperature and safe discharge recommendations."]}

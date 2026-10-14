@@ -1,0 +1,36 @@
+{
+  "caseKey": "declared-fixture-8-esm",
+  "engineId": "paypal-fee-calculator",
+  "oracleKey": "declared-fixture-8",
+  "format": "esm",
+  "surface": "cli",
+  "params": {
+    "gross": 100,
+    "percent": 10,
+    "fixed": 1
+  },
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/bound-all-current-0/declared-fixture-8-esm/output-1.json",
+      "bytes": 1550,
+      "sha256": "08bbb1af7873d18d1c3d5d5140bc0524ed579d9c40e3f4f61df0d161f4d5677a",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "4d673940679f0859ef149d14a78ede2b1612f08ff62925dfb415cf53d03578d6",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558139,
+    "sha256": "52f7bd4ce5806cf9ab883b48502156e63e1ddfe8cc4b4d1d5e23a2e97033701b"
+  },
+  "startedAt": "2026-10-12T12:27:25.707Z",
+  "finishedAt": "2026-10-12T12:27:25.710Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}

@@ -1,0 +1,32 @@
+{
+  "caseKey": "protected-planning-age-calculator-37-0-esm",
+  "engineId": "age-calculator",
+  "oracleKey": "protected-planning-age-calculator-37-0",
+  "format": "esm",
+  "surface": "cli",
+  "params": {},
+  "inputs": [],
+  "artifacts": [
+    {
+      "path": "docs/catalog-artifacts/planning-names-current-0/protected-planning-age-calculator-37-0-esm/output-1.json",
+      "bytes": 207,
+      "sha256": "b8dbe8303265c56b571e6441a131a7905a841081bb63821832a51abea47b704c",
+      "mime": "application/json"
+    }
+  ],
+  "sourceBindingDigest": "2b87095c1a9a1e52c00cee80f833f6fcbffb74b8c1a595833b34da96e15c7675",
+  "builtEntry": {
+    "path": "packages/core/dist/node/index.js",
+    "bytes": 1558321,
+    "sha256": "c3a66097d8ac2ec415077f55d66f1a7ef0979b5c0cfd015eeaa2b81231097104"
+  },
+  "startedAt": "2026-10-12T13:23:37.111Z",
+  "finishedAt": "2026-10-12T13:23:37.116Z",
+  "progress": [
+    {
+      "stage": "done",
+      "percent": 100
+    }
+  ],
+  "scope": "Actual current public default registry/module run; independent fixed scalar/text case only. No full row/branch/source/package/browser acceptance."
+}
