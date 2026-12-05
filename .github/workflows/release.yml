@@ -53,7 +53,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 'lts/*'
           cache: pnpm
           registry-url: 'https://registry.npmjs.org'
 
@@ -67,9 +67,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm release:verify
 
-      # npm OIDC trusted-publishing requires npm >= 11.5.1. Node 24 already
+      # npm OIDC trusted-publishing requires npm >= 11.5.1. Node LTS already
       # bundles npm 11.x, so this step is belt-and-braces rather than load-
-      # bearing — it pins the floor explicitly so a future runner image that
+      # bearing: it pins the floor explicitly so a future runner image that
       # ships a different bundled npm can't silently break OIDC publishing.
       # Kept on the 11 line deliberately: npm 12 is what `@latest` resolves
       # to now, and moving the publish path onto an untested npm major is a
