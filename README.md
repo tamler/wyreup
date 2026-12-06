@@ -224,6 +224,8 @@ wyreup init-tool
 
 The site is a fully static Astro build that deploys to any static host. See [DEPLOYMENT.md](./DEPLOYMENT.md) for Cloudflare Pages setup, CI/CD workflow details, GitHub secrets, and npm publishing instructions.
 
+Release verification checks npm tarball integrity against the CI artifacts for both existing and newly published package versions. After publishing, it retries exact-version lookups that return 404 while npm makes the version visible.
+
 ---
 
 ## Contributing
