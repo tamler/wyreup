@@ -1,5 +1,11 @@
 # @wyreup/exceljs
 
+## 0.2.2
+
+### Patch Changes
+
+- ef0797d: Require the patched fast-xml-parser release and rebuild the maintained ExcelJS archive bundle with patched glob and minimatch.
+
 ## 0.2.1
 
 ### Patch Changes
