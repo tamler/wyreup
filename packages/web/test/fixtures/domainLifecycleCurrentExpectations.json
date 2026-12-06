@@ -784,6 +784,202 @@
         "failedLaunch": "failed-launch.json",
         "terminal": "manifest.json"
       }
+    },
+    {
+      "revisionId": "after-provider-route-capture",
+      "helperSha256": "537bd5aa6d3bb1f781616cc7ee7ca1bdfceb6fddd409d411a8169651cb35055a",
+      "suiteSha256": "7b1162cb152298300684df4d459375017a5730c5ba75363cc04fe7e64e840f1e",
+      "sourcePins": [
+        {
+          "path": "domainFunctionsHarness.mjs",
+          "bytes": 41034,
+          "sha256": "537bd5aa6d3bb1f781616cc7ee7ca1bdfceb6fddd409d411a8169651cb35055a"
+        },
+        {
+          "path": "domain-functions-integration.test.ts",
+          "bytes": 20658,
+          "sha256": "7b1162cb152298300684df4d459375017a5730c5ba75363cc04fe7e64e840f1e"
+        },
+        {
+          "path": "domainFunctionsHarness.d.mts",
+          "bytes": 1392,
+          "sha256": "ab970de77a852c0013dded5633d3cd9f0ed154fa9c4e7e147ca07f439a954e83"
+        },
+        {
+          "path": "productionBrowserHarness.ts",
+          "bytes": 31407,
+          "sha256": "940cb2c32183be3ec5c6d7c966c5652170087be3dbf87c4f68ae56b56ac3bb05"
+        }
+      ],
+      "nodeMinimumMajor": 22,
+      "childArgvForbidden": "--host-child",
+      "helperBoundaryFactories": [
+        {
+          "key": "node:fs",
+          "marker": "helperFs"
+        },
+        {
+          "key": "node:child_process",
+          "marker": "helperChildren"
+        },
+        {
+          "key": "node:module",
+          "marker": "helperModule"
+        }
+      ],
+      "suiteBoundaryFactories": [
+        {
+          "key": "vitest",
+          "marker": "suiteVitest"
+        },
+        {
+          "key": "playwright",
+          "marker": "suiteBrowser"
+        },
+        {
+          "key": "./productionBrowserHarness",
+          "marker": "suiteFixture"
+        },
+        {
+          "key": "./domainFunctionsHarness.mjs",
+          "marker": "suiteHost"
+        },
+        {
+          "key": "node:fs/promises",
+          "marker": "suiteFs"
+        },
+        {
+          "key": "node:os",
+          "marker": "suiteOs"
+        }
+      ],
+      "probeBoundaryFactory": {
+        "key": "vitest",
+        "marker": "suiteVitest"
+      },
+      "expectedProbeExports": [
+        "afterAll",
+        "beforeAll",
+        "it"
+      ],
+      "registrations": {
+        "beforeAll": {
+          "count": 1,
+          "timeout": 240000
+        },
+        "afterAll": {
+          "count": 1,
+          "timeout": 15000
+        },
+        "tests": [
+          {
+            "name": "uses the real page, same-origin POST, native D1 admission and a reopened complete known registration artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "refuses an offline warm-page run without API, provider or counter work, then explicitly recovers",
+            "timeout": 60000
+          },
+          {
+            "name": "reports provider-rate-limited from the actual handler and refuses a successful client artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "reports provider-error from the actual handler and refuses a successful client artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "admits six real browser requests and rejects the seventh in the same measured D1 minute",
+            "timeout": 60000
+          },
+          {
+            "name": "fails closed with missing-secret on the actual binding boundary",
+            "timeout": 180000
+          },
+          {
+            "name": "fails closed with missing-database on the actual binding boundary",
+            "timeout": 180000
+          },
+          {
+            "name": "rejects a native foreign-origin form POST before body parsing, admission or provider work",
+            "timeout": 60000
+          }
+        ]
+      },
+      "controlledExportAllowLists": {
+        "helperFs": [
+          "createWriteStream",
+          "promises"
+        ],
+        "helperChildren": [
+          "fork",
+          "spawn"
+        ],
+        "helperModule": [
+          "createRequire"
+        ],
+        "suiteVitest": [
+          "afterAll",
+          "beforeAll",
+          "expect",
+          "it"
+        ],
+        "suiteBrowser": [
+          "chromium"
+        ],
+        "suiteFixture": [
+          "buildProductionCatalogFixture"
+        ],
+        "suiteHost": [
+          "startDomainFunctionsHost"
+        ],
+        "suiteFs": [
+          "mkdtemp",
+          "readFile",
+          "writeFile"
+        ],
+        "suiteOs": [
+          "tmpdir"
+        ]
+      },
+      "helperPromisesMembers": [
+        "copyFile",
+        "mkdir",
+        "mkdtemp",
+        "readFile",
+        "readdir",
+        "realpath",
+        "symlink",
+        "writeFile"
+      ],
+      "helperRequireResultMembers": [
+        "resolve"
+      ],
+      "controlledObjectMembers": {
+        "chromium": [
+          "launch"
+        ],
+        "fixture": [
+          "close",
+          "distDir",
+          "manifest"
+        ],
+        "browser": [
+          "close",
+          "newContext"
+        ],
+        "host": [
+          "close",
+          "inspect",
+          "resetAdmission",
+          "setProviderScenario",
+          "url"
+        ]
+      },
+      "diagnosticRecords": {
+        "failedLaunch": "failed-launch.json",
+        "terminal": "manifest.json"
+      }
     }
   ]
 }

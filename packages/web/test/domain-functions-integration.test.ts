@@ -193,10 +193,8 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
     await host!.resetAdmission();
     await host!.setProviderScenario(scenario);
     const lookup = await openLookup();
-    const matchesDomainPost = (request: Request) => {
-      const url = new URL(request.url());
-      return url.origin === host!.url && url.pathname === '/api/domain-age' && request.method() === 'POST';
-    };
+    const matchesDomainURL = (url: URL) => url.origin === host!.url && url.pathname === '/api/domain-age';
+    const matchesDomainPost = (request: Request) => matchesDomainURL(new URL(request.url())) && request.method() === 'POST';
     const boundedError = (reason: unknown) => (reason instanceof Error ? reason.message : String(reason)).slice(0, 2000);
     let failed = false;
     let firstFailure: unknown;
@@ -221,6 +219,7 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
       if (frameURLs.length < 20) frameURLs.push(frame.url().slice(0, 500));
     };
     let capturedResponse: Response | undefined;
+    let capturedBody: Buffer | undefined;
     let responseMetadata: { status: number; resourceType: string; fromServiceWorker: boolean; isNavigationRequest: boolean } | undefined;
     let bodyStatus: string | undefined;
     let bodyOutcome = 'not-started';
@@ -239,27 +238,41 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
     try {
       lookup.page.on('request', onRequest);
       lookup.page.on('framenavigated', onFrameNavigated);
-      const capture = lookup.page.waitForResponse((response) => matchesDomainPost(response.request())).then(async (response) => {
+      const routeFailure = Promise.withResolvers<never>();
+      await lookup.page.route(matchesDomainURL, async (route) => {
+        if (!matchesDomainPost(route.request())) {
+          await route.fallback();
+          return;
+        }
+        try {
+          // Read the real handler response before delivering it to Chromium,
+          // whose network inspector can lose the body after delivery.
+          const upstream = await route.fetch({ maxRedirects: 0 });
+          bodyOutcome = 'pending';
+          capturedBody = await upstream.body();
+          bodyOutcome = 'fulfilled';
+          await route.fulfill({ response: upstream });
+        } catch (reason) {
+          if (bodyOutcome === 'pending') {
+            bodyOutcome = 'rejected';
+            bodyError = boundedError(reason);
+          }
+          routeFailure.reject(reason);
+          await route.abort().catch(() => {});
+        }
+      });
+      const browserResponse = lookup.page.waitForResponse((response) => matchesDomainPost(response.request()));
+      const capture = Promise.race([browserResponse, routeFailure.promise]).then((response) => {
         capturedResponse = response;
         const request = response.request();
         responseMetadata = {
           status: response.status(), resourceType: request.resourceType(),
           fromServiceWorker: response.fromServiceWorker(), isNavigationRequest: request.isNavigationRequest(),
         };
-        bodyOutcome = 'pending';
-        try {
-          const body = await response.body();
-          bodyOutcome = 'fulfilled';
-          return body;
-        } catch (reason) {
-          bodyOutcome = 'rejected';
-          bodyError = boundedError(reason);
-          return captureFailure(reason);
-        }
-      }, captureFailure).then((result) => {
+        if (capturedBody === undefined) throw new Error('Domain POST reached the browser without a captured handler response.');
         captureOutcome = 'fulfilled';
-        return result;
-      }, captureFailure);
+        return capturedBody;
+      }).catch(captureFailure);
       const click = lookup.page.getByRole('button', { name: 'Calculate', exact: true }).click().then(() => {
         clickOutcome = 'fulfilled';
       }, (reason) => {
