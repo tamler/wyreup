@@ -1,5 +1,13 @@
 # @wyreup/core
 
+## 3.0.3
+
+### Patch Changes
+
+- ef0797d: Require the patched fast-xml-parser release and rebuild the maintained ExcelJS archive bundle with patched glob and minimatch.
+- Updated dependencies [ef0797d]
+  - @wyreup/exceljs@0.2.2
+
 ## 3.0.2
 
 ### Patch Changes
