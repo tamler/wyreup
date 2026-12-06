@@ -26,7 +26,7 @@ function pins(row: Record<string, unknown>): SourcePin[] {
 function inputs() {
   const historical = document('domainLifecycleExpectations.json');
   const current = document('domainLifecycleCurrentExpectations.json');
-  const matches = current.value.revisions.filter(row => row.revisionId === 'after-source4-provider-capture-480a8c9');
+  const matches = current.value.revisions.filter(row => row.revisionId === 'after-provider-route-capture');
   const row = matches[0];
   if (matches.length !== 1 || !row) throw new Error('Expected exactly one approved current row.');
   return { historical, current, row, sources: pins(row) };
@@ -44,15 +44,15 @@ it('selects the actual canonical four-source files with unique qualification and
     const bytes = readFileSync(new URL(path, import.meta.url));
     return { path, bytes: bytes.length, sha256: digest(bytes) };
   });
-  expect(selectQualificationRevision(sources, historical.value, current.value).revisionId).toBe('after-source4-provider-capture-480a8c9');
+  expect(selectQualificationRevision(sources, historical.value, current.value).revisionId).toBe('after-provider-route-capture');
 });
 
 it('selects the exact approved current four-source tuple while preserving all historical bytes and row digests', () => {
   const { historical, current, row, sources } = inputs();
   const beforeRows = historical.value.revisions.map(item => digest(JSON.stringify(item)));
   expect(digest(historical.bytes)).toBe('afbde92bf01a7ab1736f065ab60c88c5b38f4b5724f16d7a80e2f7abf4ae8734');
-  expect(digest(current.bytes)).toBe('25dc25a8155a6785adfd7c494929afa29ed9c14edeaa3e42baf026e81fbfbe60');
-  expect(current.value.revisions).toHaveLength(4);
+  expect(digest(current.bytes)).toBe('1752e042dd97c2a3dbabb53b4f723d59ba56b1cbbd0e57ce1dfcf489c382e1ed');
+  expect(current.value.revisions).toHaveLength(5);
   const oldRows = current.value.revisions.filter(item => item.revisionId === 'after-source0-followup-browser-binding-0');
   expect(oldRows).toHaveLength(1);
   const oldRow = oldRows[0];

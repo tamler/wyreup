@@ -865,6 +865,222 @@
           "lateClose": "faultHost"
         }
       ]
+    },
+    {
+      "revisionId": "s-after-provider-route-capture",
+      "qualificationRevisionId": "after-provider-route-capture",
+      "sourcePins": [
+        {
+          "path": "domainFunctionsHarness.mjs",
+          "bytes": 41034,
+          "sha256": "537bd5aa6d3bb1f781616cc7ee7ca1bdfceb6fddd409d411a8169651cb35055a"
+        },
+        {
+          "path": "domain-functions-integration.test.ts",
+          "bytes": 20590,
+          "sha256": "c464ebed6879b63f7464b388674d5fdce69c5942ba3ddb9f9c345bc19c065389"
+        },
+        {
+          "path": "domainFunctionsHarness.d.mts",
+          "bytes": 1392,
+          "sha256": "ab970de77a852c0013dded5633d3cd9f0ed154fa9c4e7e147ca07f439a954e83"
+        },
+        {
+          "path": "productionBrowserHarness.ts",
+          "bytes": 31407,
+          "sha256": "940cb2c32183be3ec5c6d7c966c5652170087be3dbf87c4f68ae56b56ac3bb05"
+        }
+      ],
+      "qualificationPrimitive": {
+        "path": "fixtures/domainLifecyclePrimitives.ts",
+        "bytes": 43020,
+        "sha256": "0ecf52a952ceed954df2011e0fc3ff68cf37aff8e9a61f783160dfabc80e7607"
+      },
+      "historicalDataSha256": "afbde92bf01a7ab1736f065ab60c88c5b38f4b5724f16d7a80e2f7abf4ae8734",
+      "currentDataSha256": "1752e042dd97c2a3dbabb53b4f723d59ba56b1cbbd0e57ce1dfcf489c382e1ed",
+      "epochMs": 1792022400000,
+      "microtaskTurns": 128,
+      "factories": [
+        {
+          "key": "vitest",
+          "marker": "suiteVitest"
+        },
+        {
+          "key": "playwright",
+          "marker": "suiteBrowser"
+        },
+        {
+          "key": "./productionBrowserHarness",
+          "marker": "suiteFixture"
+        },
+        {
+          "key": "./domainFunctionsHarness.mjs",
+          "marker": "suiteHost"
+        },
+        {
+          "key": "node:fs/promises",
+          "marker": "suiteFs"
+        },
+        {
+          "key": "node:os",
+          "marker": "suiteOs"
+        }
+      ],
+      "extraFactory": {
+        "key": "node:http",
+        "marker": "suiteHttp",
+        "members": [
+          "createServer"
+        ]
+      },
+      "exports": {
+        "helperFs": [
+          "createWriteStream",
+          "promises"
+        ],
+        "helperChildren": [
+          "fork",
+          "spawn"
+        ],
+        "helperModule": [
+          "createRequire"
+        ],
+        "suiteVitest": [
+          "afterAll",
+          "beforeAll",
+          "expect",
+          "it"
+        ],
+        "suiteBrowser": [
+          "chromium"
+        ],
+        "suiteFixture": [
+          "buildProductionCatalogFixture"
+        ],
+        "suiteHost": [
+          "startDomainFunctionsHost"
+        ],
+        "suiteFs": [
+          "mkdtemp",
+          "readFile",
+          "writeFile"
+        ],
+        "suiteOs": [
+          "tmpdir"
+        ]
+      },
+      "objects": {
+        "chromium": [
+          "launch"
+        ],
+        "fixture": [
+          "close",
+          "distDir",
+          "manifest"
+        ],
+        "browser": [
+          "close",
+          "newContext"
+        ],
+        "host": [
+          "close",
+          "inspect",
+          "resetAdmission",
+          "setProviderScenario",
+          "url"
+        ]
+      },
+      "registrations": {
+        "beforeAll": {
+          "count": 1,
+          "timeout": 240000
+        },
+        "afterAll": {
+          "count": 1,
+          "timeout": 15000
+        },
+        "tests": [
+          {
+            "name": "uses the real page, same-origin POST, native D1 admission and a reopened complete known registration artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "refuses an offline warm-page run without API, provider or counter work, then explicitly recovers",
+            "timeout": 60000
+          },
+          {
+            "name": "reports provider-rate-limited from the actual handler and refuses a successful client artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "reports provider-error from the actual handler and refuses a successful client artifact",
+            "timeout": 60000
+          },
+          {
+            "name": "admits six real browser requests and rejects the seventh in the same measured D1 minute",
+            "timeout": 60000
+          },
+          {
+            "name": "fails closed with missing-secret on the actual binding boundary",
+            "timeout": 180000
+          },
+          {
+            "name": "fails closed with missing-database on the actual binding boundary",
+            "timeout": 180000
+          },
+          {
+            "name": "rejects a native foreign-origin form POST before body parsing, admission or provider work",
+            "timeout": 60000
+          }
+        ]
+      },
+      "selectedFaultName": "fails closed with missing-secret on the actual binding boundary",
+      "paths": {
+        "tmp": "/unit-domain-suite/tmp",
+        "evidence": "/unit-domain-suite/tmp/wyreup-domain-browser-s-owned",
+        "dist": "/unit-domain-suite/fixture/dist",
+        "manifest": "/unit-domain-suite/fixture/manifest.json"
+      },
+      "coreDist": [
+        {
+          "path": "browser/index.js",
+          "bytes": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "safeOracle": {
+        "pendingFixtureClose": 0,
+        "lateCloseInvocations": 1,
+        "settledFixtureClose": 1,
+        "postTeardownHostAcquisitions": 0,
+        "postTeardownUiAcquisitions": 0,
+        "networkAndServerCalls": 0
+      },
+      "cases": [
+        {
+          "id": "S1",
+          "heldAcquisition": "mainHost",
+          "releasePrecedingCloses": [
+            "browser"
+          ],
+          "lateClose": "mainHost"
+        },
+        {
+          "id": "S2",
+          "heldAcquisition": "browser",
+          "releasePrecedingCloses": [],
+          "lateClose": "browser"
+        },
+        {
+          "id": "S3",
+          "heldAcquisition": "faultHost",
+          "releasePrecedingCloses": [
+            "mainHost",
+            "browser"
+          ],
+          "lateClose": "faultHost"
+        }
+      ]
     }
   ]
 }
