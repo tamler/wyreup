@@ -788,7 +788,7 @@
     {
       "revisionId": "after-provider-route-capture",
       "helperSha256": "537bd5aa6d3bb1f781616cc7ee7ca1bdfceb6fddd409d411a8169651cb35055a",
-      "suiteSha256": "c464ebed6879b63f7464b388674d5fdce69c5942ba3ddb9f9c345bc19c065389",
+      "suiteSha256": "7b1162cb152298300684df4d459375017a5730c5ba75363cc04fe7e64e840f1e",
       "sourcePins": [
         {
           "path": "domainFunctionsHarness.mjs",
@@ -797,8 +797,8 @@
         },
         {
           "path": "domain-functions-integration.test.ts",
-          "bytes": 20590,
-          "sha256": "c464ebed6879b63f7464b388674d5fdce69c5942ba3ddb9f9c345bc19c065389"
+          "bytes": 20658,
+          "sha256": "7b1162cb152298300684df4d459375017a5730c5ba75363cc04fe7e64e840f1e"
         },
         {
           "path": "domainFunctionsHarness.d.mts",

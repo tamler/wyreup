@@ -51,7 +51,7 @@ it('selects the exact approved current four-source tuple while preserving all hi
   const { historical, current, row, sources } = inputs();
   const beforeRows = historical.value.revisions.map(item => digest(JSON.stringify(item)));
   expect(digest(historical.bytes)).toBe('afbde92bf01a7ab1736f065ab60c88c5b38f4b5724f16d7a80e2f7abf4ae8734');
-  expect(digest(current.bytes)).toBe('1752e042dd97c2a3dbabb53b4f723d59ba56b1cbbd0e57ce1dfcf489c382e1ed');
+  expect(digest(current.bytes)).toBe('0ea81e56d83d6a355edf85a678219ed7e97219bff350b38216d87014d9c5aa19');
   expect(current.value.revisions).toHaveLength(5);
   const oldRows = current.value.revisions.filter(item => item.revisionId === 'after-source0-followup-browser-binding-0');
   expect(oldRows).toHaveLength(1);

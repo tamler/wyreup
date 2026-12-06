@@ -193,10 +193,8 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
     await host!.resetAdmission();
     await host!.setProviderScenario(scenario);
     const lookup = await openLookup();
-    const matchesDomainPost = (request: Request) => {
-      const url = new URL(request.url());
-      return url.origin === host!.url && url.pathname === '/api/domain-age' && request.method() === 'POST';
-    };
+    const matchesDomainURL = (url: URL) => url.origin === host!.url && url.pathname === '/api/domain-age';
+    const matchesDomainPost = (request: Request) => matchesDomainURL(new URL(request.url())) && request.method() === 'POST';
     const boundedError = (reason: unknown) => (reason instanceof Error ? reason.message : String(reason)).slice(0, 2000);
     let failed = false;
     let firstFailure: unknown;
@@ -241,7 +239,7 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
       lookup.page.on('request', onRequest);
       lookup.page.on('framenavigated', onFrameNavigated);
       const routeFailure = Promise.withResolvers<never>();
-      await lookup.page.route(`${host!.url}/api/domain-age`, async (route) => {
+      await lookup.page.route(matchesDomainURL, async (route) => {
         if (!matchesDomainPost(route.request())) {
           await route.fallback();
           return;
@@ -260,6 +258,7 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
             bodyError = boundedError(reason);
           }
           routeFailure.reject(reason);
+          await route.abort().catch(() => {});
         }
       });
       const browserResponse = lookup.page.waitForResponse((response) => matchesDomainPost(response.request()));
@@ -270,7 +269,7 @@ for (const scenario of ['provider-rate-limited', 'provider-error'] as const) {
           status: response.status(), resourceType: request.resourceType(),
           fromServiceWorker: response.fromServiceWorker(), isNavigationRequest: request.isNavigationRequest(),
         };
-        if (!capturedBody) throw new Error('Domain POST reached the browser without a captured handler response.');
+        if (capturedBody === undefined) throw new Error('Domain POST reached the browser without a captured handler response.');
         captureOutcome = 'fulfilled';
         return capturedBody;
       }).catch(captureFailure);
