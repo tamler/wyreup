@@ -67,15 +67,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm release:verify
 
-      # npm OIDC trusted-publishing requires npm >= 11.5.1. Node LTS already
-      # bundles npm 11.x, so this step is belt-and-braces rather than load-
-      # bearing: it pins the floor explicitly so a future runner image that
-      # ships a different bundled npm can't silently break OIDC publishing.
-      # Kept on the 11 line deliberately: npm 12 is what `@latest` resolves
-      # to now, and moving the publish path onto an untested npm major is a
-      # change worth making on its own, not as a side effect of a Node bump.
-      - name: Upgrade npm for OIDC trusted publishing
-        run: npm install -g npm@11
+      - name: Verify bundled npm supports OIDC trusted publishing
+        run: |
+          set -euo pipefail
+          npm_version="$(npm --version)"
+          if ! pnpm exec semver "$npm_version" --range '>=11.5.1'; then
+            echo "::error::npm $npm_version does not meet the trusted-publishing minimum."
+            exit 1
+          fi
 
       - name: Create Release Pull Request or Publish
         id: changesets

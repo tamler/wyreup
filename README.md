@@ -171,7 +171,7 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the full design.
 
 ## Development
 
-Use current Node LTS and pnpm 10.34.5 for full-workspace development, matching CI.
+Use current Node LTS and pnpm 10.34.5 for full-workspace development. CI runs full-workspace tests on the current and previous LTS lines and checks the published packages at the Node minimum declared in the core package manifest.
 The workspace uses tar 8 for packaging. The maintained ExcelJS archive bundle uses glob 14.0.6 and minimatch 11.0.10, and the core XML tools require fast-xml-parser 5.12.1 or later.
 The private web toolchain requires Node 22.23.4 or newer.
 The published core, MCP, and CLI packages support Node 22.13.0 and later.

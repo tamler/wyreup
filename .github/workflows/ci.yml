@@ -12,6 +12,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  node-floor:
+    name: Resolve Node floor
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.floor.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: floor
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const range = require('./packages/core/package.json').engines.node;
+          const match = /^>=(\d+\.\d+\.\d+)$/.exec(range);
+          if (!match) throw new Error(`Expected a single inclusive Node floor, got ${range}`);
+          console.log(`version=${match[1]}`);
+          NODE
+
   lint-and-types:
     name: Lint + Types
     runs-on: ubuntu-latest
@@ -32,15 +48,17 @@ jobs:
       - run: pnpm typecheck:functions
 
   unit-tests:
-    # Exercise Node LTS and current channels.
+    # Full workspace coverage on recent LTS lines and package coverage at the floor.
     name: Unit tests (${{ matrix.runtime.label }})
+    needs: node-floor
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         runtime:
           - { label: lts, node: 'lts/*' }
-          - { label: current, node: node }
+          - { label: lts-1, node: 'lts/-1' }
+          - { label: floor, node: "${{ needs.node-floor.outputs.version }}" }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -53,14 +71,23 @@ jobs:
       # exists. Without this, `runInWorker` fails to spawn and every worker-
       # dispatched test reports "Tool worker crashed (exit=1, signal=null)".
       - run: pnpm build
+        if: matrix.runtime.label != 'floor'
+      - run: pnpm build --filter='!@wyreup/web'
+        if: matrix.runtime.label == 'floor'
       - run: pnpm exec playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y sqlite3
       - run: pnpm test:functions
       - run: pnpm exec vitest run tools/test/dependency-parent-compatibility.test.mjs
       - run: pnpm test
+        if: matrix.runtime.label != 'floor'
+      - run: pnpm test --filter='!@wyreup/web'
+        if: matrix.runtime.label == 'floor'
       - run: pnpm --filter @wyreup/web check:pwa
+        if: matrix.runtime.label != 'floor'
       - run: pnpm --filter @wyreup/web check:remote-cache
+        if: matrix.runtime.label != 'floor'
       - run: pnpm --filter @wyreup/web check:pgp
+        if: matrix.runtime.label != 'floor'
       - name: Packaged file worker tests
         run: node --test tools/test/catalog-packaged-workers.test.mjs
 
@@ -92,13 +119,16 @@ jobs:
     # other tests' cwd-relative work. Skipped from `pnpm test`; run it
     # here in a dedicated job where the process is fresh and isolated.
     name: convert-geo Node integration (${{ matrix.runtime.label }})
+    needs: node-floor
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         runtime:
           - { label: lts, node: 'lts/*' }
-          - { label: current, node: node }
+          - { label: lts-1, node: 'lts/-1' }
+          - { label: lts-2, node: 'lts/-2' }
+          - { label: floor, node: "${{ needs.node-floor.outputs.version }}" }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -171,7 +201,7 @@ jobs:
 
   package-consumers:
     name: Packed consumers (${{ matrix.os }}, ${{ matrix.runtime.label }})
-    needs: build
+    needs: [build, node-floor]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -179,7 +209,8 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         runtime:
           - { label: lts-npm-bundled, node: 'lts/*', npm: bundled }
-          - { label: current-npm-latest, node: node, npm: latest }
+          - { label: lts-1-npm-latest, node: 'lts/-1', npm: latest }
+          - { label: floor-npm-compatible, node: "${{ needs.node-floor.outputs.version }}", npm: compatible }
         include:
           - os: ubuntu-latest
             runtime: { label: lts-npm-latest, node: 'lts/*', npm: latest }
@@ -199,18 +230,22 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$NPM_CHANNEL" = "bundled" ]; then
-            target_major="$(npm --version | tr -d '\r' | cut -d. -f1)"
+            target_version="$(npm --version | tr -d '\r')"
+          elif [ "$NPM_CHANNEL" = "compatible" ]; then
+            npm install -g 'npm@*' --engine-strict
+            target_version="$(npm ls -g npm --depth=0 --json | node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).dependencies.npm.version')"
           elif [ "$NPM_CHANNEL" = "latest" ]; then
-            target_major="$(npm view npm@latest version | tr -d '\r' | cut -d. -f1)"
+            target_version="$(npm view npm@latest version | tr -d '\r')"
+            npm install -g "npm@${target_version}" --engine-strict
           else
             echo "::error::Unsupported npm channel: $NPM_CHANNEL"
             exit 1
           fi
+          target_major="${target_version%%.*}"
           if ! [[ "$target_major" =~ ^[1-9][0-9]*$ ]]; then
             echo "::error::Invalid resolved npm major: $target_major"
             exit 1
           fi
-          npm install -g "npm@${target_major}"
           echo "expected-major=${target_major}" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v5
         with:

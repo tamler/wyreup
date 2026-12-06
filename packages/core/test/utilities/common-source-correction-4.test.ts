@@ -96,10 +96,9 @@ describe.each(targets)(
       console.log(JSON.stringify({outcome,calls,thenReads,thenCalls,constructorReads,speciesReads,
         unhandledListeners:process.listenerCount('unhandledRejection')}));
     `;
-      const flags: string[] = [];
       const native = spawnSync(
         process.execPath,
-        [...flags, '--unhandled-rejections=strict', '--input-type=module', '--eval', script],
+        ['--unhandled-rejections=strict', '--input-type=module', '--eval', script],
         { encoding: 'utf8', timeout: 5000, maxBuffer: 1024 * 1024 },
       );
       const evidence = process.env['WYREUP_CORRECTION4_EVIDENCE'];
@@ -110,8 +109,8 @@ describe.each(targets)(
           JSON.stringify(
             {
               command: process.execPath,
-              flags,
               moduleUrl,
+              transpiled: importUrl !== moduleUrl,
               scenario,
               status: native.status,
               signal: native.signal,
