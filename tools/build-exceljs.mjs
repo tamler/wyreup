@@ -23,7 +23,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const recipeFiles = ['tools/build-exceljs.mjs', 'packages/exceljs/UPSTREAM.json', 'packages/exceljs/NOTICE',
   'packages/exceljs/src/browser-globals.mjs', 'packages/exceljs/src/browser-crypto.cjs', 'packages/exceljs/src/browser-fs.cjs',
   'packages/exceljs/licenses/saxes-5.0.1.txt', 'packages/exceljs/src/browser-entry.mjs',
-  'packages/exceljs/src/node-archive.cjs', 'patches/glob@14.0.2.patch'];
+  'packages/exceljs/src/node-archive.cjs', 'patches/glob@14.0.6.patch'];
 const recipeHash = createHash('sha256');
 for (const file of recipeFiles) recipeHash.update(file).update(await readFile(join(root, file)));
 const ownManifest = JSON.parse(await readFile(join(packageDir, 'package.json'), 'utf8'));
@@ -56,7 +56,7 @@ function validateNodePackages(packages, lock) {
       throw new Error(`Bundled Node dependency excludes Node 22.13.0: ${dependency.name}@${dependency.version}`);
     }
   }
-  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.2'], ['minimatch', '11.0.1'], ['lru-cache', '11.5.3']]) {
+  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.6'], ['minimatch', '11.0.10'], ['lru-cache', '11.5.4']]) {
     const identities = packages.filter(dependency => dependency.name === name);
     if (identities.length !== 1 || identities[0].version !== version) {
       throw new Error(`Expected one bundled ${name}@${version} identity`);

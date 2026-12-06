@@ -14,21 +14,22 @@ export async function inspectTarball(file) {
   let manifest;
   let inventory;
   const files = new Map();
-  await listTar({ file, onReadEntry(entry) {
+  await listTar({ file, async onEntry(entry) {
     assert(!entry.path.startsWith('/') && !entry.path.split('/').includes('..'), 'Unsafe tar entry');
     assert(['File', 'Directory', 'ExtendedHeader', 'GlobalExtendedHeader'].includes(entry.type), `Unexpected tar entry type: ${entry.type}`);
     assert(!entry.path.includes('/node_modules/'), 'Published package must use normal dependencies, not bundled node_modules');
-    if (entry.type !== 'File') { entry.resume(); return; }
+    if (entry.type !== 'File') return;
     const hash = createHash('sha256');
     const chunks = [];
     const capture = entry.path === 'package/package.json' || entry.path === 'package/vendor/BUILD-MANIFEST.json';
     assert(!capture || entry.size < 1024 * 1024, 'Unexpected metadata size');
-    entry.on('data', (chunk) => { hash.update(chunk); if (capture) chunks.push(chunk); });
-    entry.on('end', () => {
-      files.set(entry.path, hash.digest('hex'));
-      if (entry.path === 'package/package.json') manifest = JSON.parse(Buffer.concat(chunks).toString());
-      if (entry.path === 'package/vendor/BUILD-MANIFEST.json') inventory = JSON.parse(Buffer.concat(chunks).toString());
-    });
+    for await (const chunk of entry.body) {
+      hash.update(chunk);
+      if (capture) chunks.push(chunk);
+    }
+    files.set(entry.path, hash.digest('hex'));
+    if (entry.path === 'package/package.json') manifest = JSON.parse(Buffer.concat(chunks).toString());
+    if (entry.path === 'package/vendor/BUILD-MANIFEST.json') inventory = JSON.parse(Buffer.concat(chunks).toString());
   } });
   assert(manifest, 'Tarball lacks package.json');
   const entrypoints = (value) => typeof value === 'string' ? [value]

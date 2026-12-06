@@ -3,7 +3,7 @@
 ExcelJS 4.4.0 with native UUID generation and a browser bundle rebuilt from
 integrity-pinned source. The upstream MIT license and browser dependency
 license texts are included. The Node streaming writer ships an Archiver 7 bundle
-with fixed glob 14.0.2 and minimatch 11.0.1. This package is maintained by Wyreup, independently
+with fixed glob 14.0.6 and minimatch 11.0.10. This package is maintained by Wyreup, independently
 of the upstream ExcelJS project.
 
 Node.js 22.13 or newer is required. Browser use requires a secure context
