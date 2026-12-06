@@ -246,6 +246,10 @@ jobs:
             echo "::error::Invalid resolved npm major: $target_major"
             exit 1
           fi
+          if [ "$NPM_CHANNEL" = "bundled" ]; then
+            # Consumer smoke resolves the installed npm CLI from the global prefix.
+            npm install -g "npm@${target_major}" --engine-strict
+          fi
           echo "expected-major=${target_major}" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v5
         with:
