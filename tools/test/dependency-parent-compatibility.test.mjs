@@ -54,7 +54,7 @@ for (const [name, resolver] of [
   ['eslint', eslintRequire],
 ]) {
   it(`${name} resolves the fixed matcher and retains named, class, dot and negation APIs`, async () => {
-    expect(await version(resolver, 'minimatch')).toBe('11.0.1');
+    expect(await version(resolver, 'minimatch')).toBe('11.0.10');
     const matcher = resolver('minimatch');
     expect(matcher.match(paths, '**/*.{js,ts}', { dot: true }).sort()).toEqual([
       '.hidden.js', 'a.js', 'b.ts', 'ignore/no.js', 'nested/a.js', 'nested/deeper/c.js', 'nested/skip.js',
@@ -91,7 +91,7 @@ for (const [name, resolver] of [['archiver-utils', utilityRequire], ['workbox-bu
       console.log(JSON.stringify({ entry, raw, matcherVersion: manifest.version, loadedByGlob: reaches(require.cache[entry]) }));
     `, parent], { encoding: 'utf8' });
     const result = JSON.parse(output);
-    expect(result).toEqual({ entry: result.raw, raw: result.raw, matcherVersion: '11.0.1', loadedByGlob: true });
+    expect(result).toEqual({ entry: result.raw, raw: result.raw, matcherVersion: '11.0.10', loadedByGlob: true });
   });
 
   it(`${name} selects the published unbundled ESM entry too`, () => {
@@ -111,7 +111,7 @@ for (const [name, resolver] of [['archiver-utils', utilityRequire], ['workbox-bu
 
 for (const [name, resolver, method] of [['archiver-utils', utilityRequire, 'sync'], ['workbox-build', workboxRequire, 'globSync']]) {
   it(`${name} retains the consumed glob API with explicit dot and ignore selections`, async () => {
-    expect(await version(resolver, 'glob')).toBe('14.0.2');
+    expect(await version(resolver, 'glob')).toBe('14.0.6');
     const glob = resolver('glob');
     expect(glob[method]('**/*.{js,ts}', { cwd: directory, dot: true, nodir: true, follow: false, ignore: ['ignore/**', '**/skip.js'] }).sort()).toEqual(selected);
   });
