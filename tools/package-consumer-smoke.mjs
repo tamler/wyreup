@@ -157,7 +157,7 @@ if (excelRequire) {
   assert.equal(manifest.dependencies.glob, undefined);
   const graph = JSON.parse(await readFile(path.join(vendor, 'NODE-DEPENDENCIES.json'), 'utf8'));
   assert.deepEqual(graph.inputs.filter(input => /\.min\.[cm]?js$/i.test(input.path)), []);
-  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.2'], ['minimatch', '11.0.1']]) {
+  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.6'], ['minimatch', '11.0.10']]) {
     assert.deepEqual(graph.packages.filter(item => item.name === name).map(item => item.version), [version]);
   }
   const meta = JSON.parse(await readFile(path.join(vendor, 'NODE-METAFILE.json'), 'utf8'));

@@ -100,7 +100,7 @@ test('Node provenance names fixed packages and ships their full license texts', 
   for (const name of ['minipass', 'path-scurry', 'lru-cache']) {
     assert.equal(graph.packages.filter(item => item.name === name).length, 1);
   }
-  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.2'], ['minimatch', '11.0.1']]) {
+  for (const [name, version] of [['archiver', '7.0.1'], ['glob', '14.0.6'], ['minimatch', '11.0.10']]) {
     assert.deepEqual(graph.packages.filter(item => item.name === name).map(item => item.version), [version]);
   }
   for (const item of graph.packages) {
@@ -110,8 +110,8 @@ test('Node provenance names fixed packages and ships their full license texts', 
   }
   const notices = await readFile(join(packageRoot, 'vendor/NODE-THIRD-PARTY-NOTICES.txt'), 'utf8');
   assert.match(notices, /archiver@7\.0\.1/);
-  assert.match(notices, /glob@14\.0\.2/);
-  assert.match(notices, /minimatch@11\.0\.1/);
+  assert.match(notices, /glob@14\.0\.6/);
+  assert.match(notices, /minimatch@11\.0\.10/);
   assert.match(notices, /Permission is hereby granted/);
   const manifest = require('../package.json');
   assert.equal(manifest.dependencies.archiver, undefined);
@@ -130,7 +130,7 @@ test('read-only verifier refuses output, input, manifest, license and lock drift
       'packages/exceljs/src/browser-globals.mjs', 'packages/exceljs/src/browser-crypto.cjs',
       'packages/exceljs/src/browser-fs.cjs', 'packages/exceljs/src/browser-entry.mjs',
       'packages/exceljs/licenses/saxes-5.0.1.txt', 'packages/exceljs/src/node-archive.cjs',
-      'patches/glob@14.0.2.patch',
+      'patches/glob@14.0.6.patch',
       ...browser.inputs.map(item => item.path), ...browser.packages.map(item => item.manifest),
       ...node.inputs.map(item => item.path), ...node.packages.map(item => item.manifest),
       ...node.packages.flatMap(item => item.licenses.map(license => license.path)),
