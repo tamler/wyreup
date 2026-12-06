@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdtemp, mkdir, rm, writeFile, symlink } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { c as createTar } from 'tar';
-import { inspectTarball } from '../check-release-artifacts.mjs';
+import { digest, inspectTarball, verifyRegistryArtifact } from '../check-release-artifacts.mjs';
 import { assertMinimumVersion, checkInstalledVersions, minimumVersions } from '../check-dependency-versions.mjs';
 
 let directory;
@@ -13,6 +13,65 @@ beforeEach(async () => {
   await mkdir(path.join(directory, 'package'));
 });
 afterEach(async () => { await rm(directory, { recursive: true, force: true }); });
+
+describe('release registry verification', () => {
+  const artifact = { name: '@wyreup/example', version: '1.0.0', integrity: digest('packed bytes') };
+  const missing = () => new Response(null, { status: 404 });
+  const visible = (integrity = artifact.integrity) => Response.json({ dist: { integrity } });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('accepts an already-published version only when its integrity matches', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(visible()).mockResolvedValueOnce(visible());
+    vi.stubGlobal('fetch', fetch);
+    await expect(verifyRegistryArtifact(artifact)).resolves.toBe(true);
+    await expect(verifyRegistryArtifact(artifact, { waitForPublication: true })).resolves.toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledWith('https://registry.npmjs.org/%40wyreup%2Fexample/1.0.0', expect.objectContaining({ cache: 'no-cache' }));
+  });
+
+  it('leaves a missing version eligible for publishing during preparation', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(missing());
+    vi.stubGlobal('fetch', fetch);
+    await expect(verifyRegistryArtifact(artifact)).resolves.toBe(false);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits for an initially missing exact version after publishing', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn().mockResolvedValueOnce(missing()).mockResolvedValueOnce(visible());
+    vi.stubGlobal('fetch', fetch);
+    const result = expect(verifyRegistryArtifact(artifact, { waitForPublication: true })).resolves.toBe(true);
+    await vi.runAllTimersAsync();
+    await result;
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('fails when the exact version stays missing through the bounded wait', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn().mockImplementation(async () => missing());
+    vi.stubGlobal('fetch', fetch);
+    const result = expect(verifyRegistryArtifact(artifact, { waitForPublication: true })).rejects.toThrow('was not visible on npm');
+    await vi.runAllTimersAsync();
+    await result;
+    expect(fetch).toHaveBeenCalledTimes(31);
+  });
+
+  it.each([
+    ['mismatched integrity', () => visible(digest('different bytes')), 'registry bytes differ'],
+    ['missing integrity', () => Response.json({ dist: {} }), 'registry integrity missing'],
+    ['null integrity', () => visible(null), 'registry integrity missing'],
+    ['registry error', () => new Response(null, { status: 503 }), 'Registry check failed: 503'],
+  ])('fails %s immediately after publishing', async (_label, response, message) => {
+    const fetch = vi.fn().mockResolvedValueOnce(response());
+    vi.stubGlobal('fetch', fetch);
+    await expect(verifyRegistryArtifact(artifact, { waitForPublication: true })).rejects.toThrow(message);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
 
 async function pack(manifest) {
   await writeFile(path.join(directory, 'package/package.json'), JSON.stringify(manifest));

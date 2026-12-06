@@ -100,11 +100,31 @@ export async function loadArtifacts(directory = 'artifacts') {
 }
 
 async function registryIntegrity(artifact) {
-  const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(artifact.name)}/${encodeURIComponent(artifact.version)}`, { signal: AbortSignal.timeout(30_000) });
+  const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(artifact.name)}/${encodeURIComponent(artifact.version)}`, {
+    cache: 'no-cache',
+    signal: AbortSignal.timeout(30_000),
+  });
   if (response.status === 404) return null;
   assert(response.ok, `Registry check failed: ${response.status}`);
   const metadata = await response.json();
-  return metadata.dist?.integrity;
+  const integrity = metadata?.dist?.integrity;
+  assert(typeof integrity === 'string' && integrity.length > 0, `${artifact.name}@${artifact.version}: registry integrity missing`);
+  return integrity;
+}
+
+export async function verifyRegistryArtifact(artifact, { waitForPublication = false } = {}) {
+  let integrity = await registryIntegrity(artifact);
+  if (integrity === null && waitForPublication) {
+    console.log(`Waiting for ${artifact.name}@${artifact.version} to become visible on npm.`);
+    for (let retry = 0; retry < 30 && integrity === null; retry++) {
+      await new Promise(resolve => setTimeout(resolve, 10_000));
+      integrity = await registryIntegrity(artifact);
+    }
+    assert(integrity !== null, `${artifact.name}@${artifact.version} was not visible on npm after waiting`);
+  }
+  if (integrity === null) return false;
+  assert.equal(integrity, artifact.integrity, `${artifact.name}@${artifact.version}: registry bytes differ; refuse overwrite, deprecate and release a repaired version`);
+  return true;
 }
 
 async function main() {
@@ -114,13 +134,7 @@ async function main() {
   if (prepare || registry) {
     const published = new Set();
     for (const artifact of artifacts) {
-      const integrity = await registryIntegrity(artifact);
-      if (integrity === null) {
-        assert(!registry, `${artifact.name}@${artifact.version} was not published`);
-      } else {
-        assert.equal(integrity, artifact.integrity, `${artifact.name}@${artifact.version}: registry bytes differ; refuse overwrite, deprecate and release a repaired version`);
-        published.add(artifact.name);
-      }
+      if (await verifyRegistryArtifact(artifact, { waitForPublication: registry })) published.add(artifact.name);
     }
     if (prepare) {
       const ready = path.join(location, 'ready');
