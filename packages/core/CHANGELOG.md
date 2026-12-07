@@ -1,5 +1,11 @@
 # @wyreup/core
 
+## 3.0.4
+
+### Patch Changes
+
+- b822017: Load browser FFmpeg assets from models.wyreup.com, share engine initialization across concurrent callers, and retry initialization after a load failure.
+
 ## 3.0.3
 
 ### Patch Changes
