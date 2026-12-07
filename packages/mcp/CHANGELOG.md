@@ -1,5 +1,12 @@
 # @wyreup/mcp
 
+## 3.0.4
+
+### Patch Changes
+
+- Updated dependencies [b822017]
+  - @wyreup/core@3.0.4
+
 ## 3.0.3
 
 ### Patch Changes
