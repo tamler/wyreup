@@ -74,6 +74,10 @@ const ALLOWED_PREFIXES: ReadonlyArray<{ prefix: string; upstreamBase: string }> 
     prefix: 'gdal3.js@2.8.1/dist/package/',
     upstreamBase: 'https://cdn.jsdelivr.net/npm/',
   },
+  {
+    prefix: '@ffmpeg/core-mt@0.12.6/dist/esm/',
+    upstreamBase: 'https://cdn.jsdelivr.net/npm/',
+  },
 ];
 
 /** Max bytes per object. Larger upstream responses are rejected with 413

@@ -1,7 +1,36 @@
 import type { FFmpeg } from '@ffmpeg/ffmpeg';
 import type { ToolRunContext } from '../types.js';
 
-let ffmpegSingleton: FFmpeg | null = null;
+let ffmpegLoad: Promise<FFmpeg> | undefined;
+
+const FFMPEG_BASE_URL = 'https://models.wyreup.com/@ffmpeg/core-mt@0.12.6/dist/esm';
+
+async function loadFFmpeg(): Promise<FFmpeg> {
+  const { FFmpeg } = await import('@ffmpeg/ffmpeg');
+  const instance = new FFmpeg();
+  const urls: string[] = [];
+  async function fetchAsset(name: string, type: string): Promise<string> {
+    const response = await fetch(`${FFMPEG_BASE_URL}/${name}`);
+    if (!response.ok) throw new Error(`${name} returned HTTP ${response.status}`);
+    const url = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type }));
+    urls.push(url);
+    return url;
+  }
+
+  try {
+    await instance.load({
+      coreURL: await fetchAsset('ffmpeg-core.js', 'text/javascript'),
+      // FFmpeg fetches the binary from the worker. Keep that fetch on an origin allowed by connect-src.
+      wasmURL: `${FFMPEG_BASE_URL}/ffmpeg-core.wasm`,
+      workerURL: await fetchAsset('ffmpeg-core.worker.js', 'text/javascript'),
+    });
+    return instance;
+  } catch (error) {
+    instance.terminate();
+    for (const url of urls) URL.revokeObjectURL(url);
+    throw error;
+  }
+}
 
 /**
  * Probe an already-written MEMFS file for its duration in seconds.
@@ -36,25 +65,14 @@ export async function probeDuration(ff: FFmpeg, inputName: string): Promise<numb
 export async function getFFmpeg(ctx: ToolRunContext): Promise<FFmpeg> {
   const cached = ctx.cache.get('ffmpeg:instance') as FFmpeg | undefined;
   if (cached) return cached;
-  if (ffmpegSingleton) {
-    ctx.cache.set('ffmpeg:instance', ffmpegSingleton);
-    return ffmpegSingleton;
-  }
-
-  const { FFmpeg } = await import('@ffmpeg/ffmpeg');
-  const { toBlobURL } = await import('@ffmpeg/util');
-
-  const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core-mt@0.12.6/dist/esm';
-
-  ffmpegSingleton = new FFmpeg();
-  await ffmpegSingleton.load({
-    coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-    wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
-    workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
+  ffmpegLoad ??= loadFFmpeg().catch((cause: unknown) => {
+    ffmpegLoad = undefined;
+    const reason = cause instanceof Error ? cause.message : String(cause);
+    throw new Error(`The FFmpeg engine failed to load: ${reason}`, { cause });
   });
-
-  ctx.cache.set('ffmpeg:instance', ffmpegSingleton);
-  return ffmpegSingleton;
+  const instance = await ffmpegLoad;
+  ctx.cache.set('ffmpeg:instance', instance);
+  return instance;
 }
 
 export async function runFFmpeg(
