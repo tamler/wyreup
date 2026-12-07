@@ -4,7 +4,7 @@
  * Structure:
  *  1. Metadata — always run, no deps.
  *  2. Pure helpers (getAudioCodec, getAudioMime) — always run.
- *  3. run() — requires ffmpeg.wasm which loads from CDN and needs a browser
+ *  3. run() — requires ffmpeg.wasm from models.wyreup.com and needs a browser
  *     environment (SharedArrayBuffer). Skipped in Node vitest with a clear comment.
  */
 
@@ -88,7 +88,7 @@ describe('convert-audio — getAudioMime()', () => {
 
 // ──── 3. run() — skipped in Node ────
 //
-// ffmpeg.wasm requires SharedArrayBuffer (COOP/COEP headers) and loads from CDN.
+// ffmpeg.wasm requires SharedArrayBuffer (COOP/COEP headers).
 // Running run() in vitest/Node is not supported and would fail trying to load
 // the WASM binary. The metadata and helper tests above cover correctness.
 // Full pipeline tests run in a browser with COOP/COEP headers configured.

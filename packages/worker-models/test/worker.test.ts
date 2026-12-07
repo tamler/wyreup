@@ -97,6 +97,23 @@ describe('worker-models security', () => {
     expect(res.status).toBe(403);
   });
 
+  it.each(['ffmpeg-core.js', 'ffmpeg-core.wasm', 'ffmpeg-core.worker.js'])(
+    'proxies the FFmpeg runtime asset %s',
+    async (asset) => {
+      const key = `@ffmpeg/core-mt@0.12.6/dist/esm/${asset}`;
+      const upstream = vi.fn((_url: string) => Promise.resolve(new Response('runtime')));
+      vi.stubGlobal('fetch', upstream);
+      const response = await worker.fetch(
+        new Request(`https://models.wyreup.com/${key}`),
+        { MODELS: makeBucket() },
+        makeCtx(),
+      );
+      expect(response.status).toBe(200);
+      expect(upstream.mock.calls[0]?.[0]).toBe(`https://cdn.jsdelivr.net/npm/${key}`);
+      expect(await response.text()).toBe('runtime');
+    },
+  );
+
   it('rejects path traversal in pinned prefixes', async () => {
     const res = await worker.fetch(
       new Request('https://x/@mediapipe/tasks-vision@0.10.34/wasm/../etc/passwd'),
