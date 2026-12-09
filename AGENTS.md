@@ -1,13 +1,20 @@
 # wyreup.com — project guide
 
-This file overrides the global `~/.codex/AGENTS.md` where the two conflict. Read it.
+Read with global rules. Direct user instructions govern authorized scope; nearest project conventions apply within it. Honesty, process ownership, security and verification remain mandatory.
 
-## Release gate — what "push" actually means
+## Release authority and verification
 
-The operator says "push to github" / "push it" / "ship it" to mean **"make this live for users."** That requires FOUR things, not one:
+Source push, deployment and npm publication are distinct actions. Follow the current direct task and standing authority. A source-only request does not authorize extra merge/deploy/publish effects; cleanup/review authorizes none. Before a future push or dispatch, trace the actual branch/event automation. Do not push a source-only change onto a path that cascades into unapproved deployment/publication; use a non-releasing path within the task's authority. Do not disable workflows or change settings merely to evade that boundary.
+
+Current static trigger trace (recheck before acting):
+- `.github/workflows/ci.yml:3-8` runs on manual dispatch, push to `main`, or PR targeting `main`.
+- `deploy.yml:3-7,16-19` and `release.yml:3-7,15-18` listen to completed CI on `main`; jobs require successful CI, original event `push` or `workflow_dispatch`, and the same head repository. A PR CI result alone does not satisfy this guard.
+- Deploy checks the tested SHA is current `main` (`deploy.yml:29-42,51-58`), then applies remote D1 migrations and deploys the model Worker and Pages (`68-86`). Release checks tested/context/checkout/current-main equality (`release.yml:35-49`), verifies downloaded artifacts (`62-68`), then Changesets can create a version PR or run `pnpm release:publish` (`80-91`). When a PR number exists and `hasChangesets == 'true'`, `106-112` attempts auto squash merge and falls back to immediate squash merge. Therefore a successful main push/manual CI can produce deployment, merge and publication effects even if the operator only names a source push.
+
+When a full release is already authorized, complete its stages without inventing a new per-step approval checkpoint. The full-release result requires FOUR verified outcomes:
 
 1. Code lands on `origin/main` (`git push`)
-2. **Cloudflare Pages deploy succeeded** on the latest commit (auto-runs on `main` push; takes ~2 min)
+2. **Cloudflare Pages deploy succeeded** on the latest commit (auto-runs on `main` push)
 3. **For any file under `packages/web/`**: the live URL at wyreup.com actually serves the new content (a green Deploy workflow is necessary but not sufficient — the edge cache may be stale, or the deploy may have been a no-op because the source file isn't in the build output)
 4. **npm packages match `main`'s source** (`@wyreup/mcp`, `@wyreup/cli`, `@wyreup/core` published with the current code)
 
@@ -17,9 +24,9 @@ Step 3 is its own trap. The Deploy workflow can succeed but produce a build arti
 
 Step 4 is the npm gap: the Changesets workflow gates npm publish behind a "version packages" PR. If that PR is unmerged, **main is ahead of npm** and users on `npm install @wyreup/<pkg>` still get old code.
 
-### Verify on every "push" mention
+### Verify the authorized delivery outcome
 
-Before reporting "we're done" / "pushed" / "shipped":
+For an authorized full release, run these checks before claiming shipped. For narrower work, verify the authorized source outcome and name the unrequested release stages; do not perform them just to satisfy this runbook:
 
 ```bash
 # 1. Source on main vs origin
@@ -52,7 +59,7 @@ diff <(node -e "console.log(require('./packages/mcp/package.json').version)") \
 # repeat for @wyreup/cli, @wyreup/core
 ```
 
-If ANY of (1) shows unpushed commits, (2) isn't green-success, (3) doesn't serve the new content, (4) has files, (5) shows an open PR, or (6) shows a version diff — **the operator's "push" is not done.** Surface the gap explicitly, don't claim success.
+For a full release, unpushed commits, unsuccessful deployment, missing applicable live content, pending changesets/release PR or npm version mismatch mean the release is incomplete. Surface the gap; do not claim success. For narrower authorized work, report its verified outcome and the separate unrequested/incomplete release stages accurately.
 
 ### When a dep bump breaks the deploy
 
@@ -65,7 +72,7 @@ If CI / Deploy / Release start failing across commits unrelated to whatever was 
 
 ### Auto-merge backstop
 
-`.github/workflows/release.yml` enables auto-merge on the Changesets release PR via `gh pr merge --auto --squash`. When code lands on `main` with a changeset, the version PR auto-creates, CI runs, and the PR merges itself, triggering publish. The verification above is the safety net for cases where auto-merge is disabled or paused.
+`.github/workflows/release.yml` enables auto-merge on the Changesets release PR via `gh pr merge --auto --squash`. When code lands on `main` with a changeset, the version PR auto-creates, CI runs, and the PR merges itself, triggering publish. This is existing workflow behavior, not permission to enable auto-merge, merge or publish during an unrelated task. The checks above catch disabled/paused auto-merge during an authorized full release.
 
 ### When committing code that should ship
 

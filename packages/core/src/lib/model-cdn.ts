@@ -11,7 +11,7 @@
  *    rewrites the URL to that base.
  *
  * 2. **transformers.js pipelines** — text-sentiment, text-ner, image-caption,
- *    etc. use `@huggingface/transformers`, which fetches model files from
+ *    etc. use `@wyreup/transformers`, which fetches model files from
  *    `huggingface.co` internally based on a model id (`Xenova/...`). The
  *    library exposes `env.remoteHost` to override that default. Calling
  *    `setModelCdn(base)` also configures `env.remoteHost` so transformers
@@ -23,8 +23,8 @@
  *    structure (e.g. `wyreup-models/Xenova/distilbert-.../onnx/...`).
  *  - In the web app's BaseLayout (or per-surface startup), call
  *    `setModelCdn('https://models.wyreup.com')`.
- *  - For CLI / MCP, expose a `WYREUP_MODEL_CDN_BASE` env var and call
- *    `setModelCdn(process.env.WYREUP_MODEL_CDN_BASE)` at startup.
+ *  - CLI / MCP use `WYREUP_MODEL_CDN`; set it to a mirror URL or to
+ *    `disabled` to restore the verified upstream fallback configuration.
  *  - Update the privacy scan allow-list in `tools/check-privacy.mjs` to
  *    remove `jsdelivr.net`, `googleapis.com`, and `huggingface.co` after
  *    confirming no remaining touches.
@@ -34,12 +34,14 @@
  */
 
 let CONFIGURED_BASE: string | null = null;
+let transformersDefaultRemoteHost: string | undefined;
+let transformersDefaultCaptured = false;
 
 /**
  * Set the base URL all model assets resolve under. Pass `null` (or call
  * with no arguments) to reset to upstream defaults.
  *
- * If a `@huggingface/transformers` runtime is already loaded, its
+ * If a `@wyreup/transformers` runtime is already loaded, its
  * `env.remoteHost` is mirrored to the same value so pipeline-based tools
  * follow the redirect automatically. (We do this best-effort — if
  * transformers isn't loaded yet, the next `getPipeline()` call will pick
@@ -71,17 +73,29 @@ export function modelUrl(path: string, upstreamFallback: string): string {
 }
 
 async function tryUpdateTransformersHost(): Promise<void> {
-  if (CONFIGURED_BASE === null) return;
   try {
-    const mod = (await import('@huggingface/transformers').catch(() => null)) as {
+    const mod = (await import('@wyreup/transformers').catch(() => null)) as {
       env?: { remoteHost?: string; remotePathTemplate?: string };
     } | null;
     if (mod?.env) {
-      mod.env.remoteHost = CONFIGURED_BASE;
+      applyModelCdnToTransformersEnv(mod.env);
     }
   } catch {
     // transformers.js not available or failed to import — fine, the
     // pipeline loader will retry the env.remoteHost write when it imports
     // the library itself.
   }
+}
+
+/**
+ * Mirror the active model-CDN setting into an already imported
+ * Transformers.js environment. Captures the library default before the first
+ * override so resetting the CDN restores the real upstream host.
+ */
+export function applyModelCdnToTransformersEnv(env: { remoteHost?: string }): void {
+  if (!transformersDefaultCaptured) {
+    transformersDefaultRemoteHost = env.remoteHost;
+    transformersDefaultCaptured = true;
+  }
+  env.remoteHost = CONFIGURED_BASE ?? transformersDefaultRemoteHost;
 }

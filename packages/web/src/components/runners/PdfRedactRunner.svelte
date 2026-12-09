@@ -292,6 +292,7 @@
   {#if state === 'idle' || files.length === 0}
     <DropZone
       accept={tool.input.accept}
+      sizeLimit={tool.input.sizeLimit}
       multiple={false}
       bind:files
       bind:error={dropError}

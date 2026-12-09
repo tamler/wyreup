@@ -8,7 +8,7 @@ Privacy-first, browser-native tool library. Tools for images, PDFs, audio, and t
 npm install @wyreup/core
 ```
 
-Requires Node >= 20. Works in browser, Node, and edge runtimes (dual build).
+Requires Node >= 22.13.0. Works in browser, Node, and edge runtimes (dual build).
 
 ## Usage
 

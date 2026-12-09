@@ -125,7 +125,7 @@
 
 <div class="runner">
   {#if files.length === 0}
-    <DropZone accept={tool.input.accept} multiple={true} bind:files bind:error={dropError} on:files={onFiles} label="Drop 2+ images to compare" />
+    <DropZone accept={tool.input.accept} sizeLimit={tool.input.sizeLimit} multiple={true} bind:files bind:error={dropError} on:files={onFiles} label="Drop 2+ images to compare" />
   {:else}
     <div class="file-list">
       <div class="file-list__header">

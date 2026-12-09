@@ -76,6 +76,13 @@ export {
 export { getRuntimeAdapter, type RuntimeAdapter } from './runtime/types.js';
 
 export { detectFormat, getCodec, type ImageFormat, type Codec } from './lib/codecs.js';
+export {
+  inferMimeFromFilename,
+  effectiveFileMime,
+  fileMatchesMime,
+  validateToolInputs,
+  assertToolInputs,
+} from './lib/input-validation.js';
 export { clearPipelineCache } from './lib/transformers.js';
 export { parseRangeSpec } from './lib/pdf-ranges.js';
 export {

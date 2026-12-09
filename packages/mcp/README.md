@@ -16,7 +16,22 @@ Or install globally:
 npm install -g @wyreup/mcp
 ```
 
-Requires Node >= 20.
+Requires Node >= 22.13.0.
+
+Filesystem-backed tools require macOS, Linux, or WSL. Native Windows path
+operations fail closed because Node does not expose the ACL and handle-relative
+primitives needed to make the same local-attacker guarantee.
+
+Input and output directories, including every ancestor, must not be writable
+by another group or user (for example, use modes `0700` or `0755`). Shared
+sticky directories such as `/tmp` are supported only for entries owned by the
+server's uid. Errors identify the offending directory and its octal mode.
+`WYREUP_ALLOW_PATHS=*` does not bypass these permission checks. Group-writable
+projects created with umask `002`, permissive Docker mounts, and FAT/exFAT
+volumes may be refused. Use a protected working directory; on WSL, prefer the
+Linux filesystem rather than `/mnt/c` unless its mount permissions meet these
+requirements. Adjust permissions only on directories you own and intend to
+make private; do not broadly change shared parent directories.
 
 ## Configure in Claude Code
 
@@ -85,7 +100,7 @@ The MCP server is a local stdio process. All file operations run in-process on y
 | --- | --- | --- |
 | `WYREUP_API_KEY` | — | Pro tools' bearer token. Read once at startup. Never inherited by worker env (passed via IPC). |
 | `WYREUP_ORIGIN` | `https://wyreup.com` | Pro endpoint origin. Sole permitted destination for `fetch`. |
-| `WYREUP_ALLOW_PATHS` | `<cwd>:<os.tmpdir()>` | Colon-separated absolute path roots. `*` disables the allowlist (not recommended). |
+| `WYREUP_ALLOW_PATHS` | CWD + `os.tmpdir()` | Platform-delimited absolute path roots (`:` on POSIX, `;` on Windows). `*` disables the allowlist (not recommended). |
 | `WYREUP_MAX_INPUT_BYTES` | `524288000` (500 MB) | Aggregate cap on input file bytes per call. |
 | `WYREUP_AUDIT_LOG` | — | If set, append per-call JSONL audit lines to this path (mode 0600). |
 | `WYREUP_AUDIT_REQUIRED` | — | `1` makes audit-write failure fail the call. |
@@ -109,7 +124,8 @@ See `docs/superpowers/specs/2026-05-24-wyreup-mcp-hardening-design.md § Securit
 - Raw socket egress (`node:http`/`node:https`/`node:net`/native bindings)
 - Tool-spawned subprocesses
 - DNS-channel exfiltration
-- Hostile-tmpdir scenarios
+- Processes running as the same OS user (the local trust boundary)
+- Native Windows filesystem paths; use WSL for filesystem-backed tools
 - MCP clients that ignore capability annotations
 
 ## More

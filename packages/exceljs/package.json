@@ -1,0 +1,39 @@
+{
+  "name": "@wyreup/exceljs",
+  "version": "0.1.0",
+  "description": "ExcelJS 4.4 with native UUID generation and an audited browser build",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/tamler/wyreup.git", "directory": "packages/exceljs" },
+  "publishConfig": { "access": "public" },
+  "engines": { "node": ">=22.13.0" },
+  "main": "vendor/excel.js",
+  "browser": "vendor/dist/exceljs.browser.mjs",
+  "types": "vendor/index.d.ts",
+  "files": ["vendor", "README.md", "UPSTREAM.json", "NOTICE"],
+  "scripts": {
+    "build": "node ../../tools/build-exceljs.mjs",
+    "prepack": "node ../../tools/build-exceljs.mjs --verify",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "archiver": "^5.0.0",
+    "dayjs": "^1.11.23",
+    "fast-csv": "^4.3.1",
+    "jszip": "^3.10.1",
+    "readable-stream": "^3.6.0",
+    "saxes": "^5.0.1",
+    "tmp": "^0.2.6",
+    "unzipper": "^0.10.11"
+  },
+  "devDependencies": {
+    "buffer": "6.0.3",
+    "core-js": "3.50.0",
+    "create-hash": "1.2.0",
+    "events": "3.3.0",
+    "process": "0.11.10",
+    "randombytes": "2.1.0",
+    "regenerator-runtime": "0.14.1",
+    "stream-browserify": "3.0.0",
+    "util": "0.12.5"
+  }
+}

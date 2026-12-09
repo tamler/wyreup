@@ -33,7 +33,7 @@ Key environment variables (production deployments should review):
 | Var | Used by | Purpose |
 | --- | --- | --- |
 | `WYREUP_API_KEY` | MCP, CLI | Bearer token. Read once at startup; never inherited by worker subprocesses (passed via IPC). |
-| `WYREUP_ALLOW_PATHS` | MCP | Colon-separated absolute path roots. Default: CWD + `os.tmpdir()`. `*` disables (not recommended). |
+| `WYREUP_ALLOW_PATHS` | MCP | Platform-delimited absolute path roots (`:` on POSIX, `;` on Windows). Default: CWD + `os.tmpdir()`. `*` disables (not recommended). |
 | `WYREUP_MAX_INPUT_BYTES` | MCP | Aggregate input size cap. Default 500 MB. |
 | `WYREUP_AUDIT_LOG` | MCP | Opt-in JSONL audit log path (file is created mode `0o600`). |
 | `WYREUP_AUDIT_REQUIRED=1` | MCP | Strict mode — audit write failure fails the call. |
@@ -50,12 +50,13 @@ Atomic output publishing: writes go through `<target>.tmp.<pid>-<uuid>` opened w
 
 ## Web HTML sink audit
 
-The web app has 11 places that assign to `innerHTML` or use Astro `set:html`. All have been audited:
+The web app currently has 22 explicit HTML-rendering sites. All have been audited:
 
-- **3 sites** in `pages/tools/[slug].astro` use `set:html={JSON.stringify(...)}` for JSON-LD structured data. Input is server-derived tool metadata, not user input. Safe.
-- **7 sites** in `pages/share-receive.astro` use `innerHTML` with literal string templates (no interpolation of user input). Safe.
+- **6 sites** in the job and tool pages use `set:html={JSON.stringify(...)}` for JSON-LD structured data. Input is build-time tool metadata, not user input. Safe.
+- **6 sites** in `pages/share-receive.astro` use `innerHTML` with literal string templates (no interpolation of user input). Safe.
 - **1 site** in `layouts/BaseLayout.astro` (search dropdown) interpolates tool fields through `escapeHtml()` and URL parameters through `URLSearchParams`. Safe.
 - **3 runner components** (`TextResultRunner`, `TextInputRunner`, `TwoTextInputRunner`) render tool-produced HTML through `DOMPurify.sanitize()`. Safe.
+- **6 Svelte sites** in `ScenarioGrid` and `ToolFilter` render SVG constants defined in the same component. No file, query-string, or network value can enter those strings. Safe.
 
 No raw user input reaches HTML sinks without sanitization. New HTML rendering MUST follow one of these patterns:
 
@@ -73,18 +74,17 @@ No raw user input reaches HTML sinks without sanitization. New HTML rendering MU
 
 `zip-create` is the producer side and is not subject to these defenses (the threat model is the opposite direction).
 
-## Astro CVE non-exploitability
+## Astro security posture
 
-`pnpm audit` reports **GHSA-wrwg-2hg8-v723** (HIGH) — *Astro reflected XSS via the server islands feature* — against `astro@4.16.19` in `packages/web`. The fix is `astro@>=5.15.8`, a major-version upgrade.
+The web app uses Astro 7 and Svelte 5. Both `pnpm audit --prod` and the full `pnpm audit` must return no known vulnerabilities before release, without advisory exclusions.
 
-**This advisory is non-exploitable for wyreup.com.** Evidence:
+The static deployment contract remains defense-in-depth:
 
-- `packages/web` is configured with `output: 'static'` (SSG only — no SSR runtime, no Pages Functions).
-- The vulnerable surface is the `server:defer` directive. `grep -rn 'server:defer\|server-islands\|serverIslands' packages/web/src` returns **zero matches**. Every island in the codebase uses `client:load` (browser-side Svelte hydration), which the advisory does not affect.
+- `packages/web` is configured with `output: 'static'`; Pages Functions live separately under `/functions` and serve `/api/*`.
+- The web source contains no Astro `server:` islands. Interactive components use browser-side Svelte hydration.
+- CI rejects server-island directives and any change away from static output unless that invariant is deliberately reviewed and updated.
 
-**The non-exploitability is enforced by CI.** The `web-security-invariants` job in `.github/workflows/ci.yml` fails any PR that introduces an Astro `server:` directive into `packages/web/src`. Re-introducing the vulnerable surface would require either removing that CI step or completing an Astro 4 → 5 + Svelte 4 → 5 migration first (~15 `client:load` components plus PWA reconfig).
-
-The audit job runs with `continue-on-error: true` only because of this one advisory. New high/critical advisories still surface in PR checks. The audit gate will be flipped to required when either Astro ships a 4.x backport, or when a real driver (feature need / advisory affecting a surface we actually use) justifies the Astro 5 migration.
+The production dependency audit is blocking in CI. It must not be softened with `continue-on-error`; patch or replace vulnerable dependencies instead.
 
 ## What this does NOT defend against
 
@@ -95,60 +95,37 @@ Open work, in priority order:
 3. **DNS-channel exfiltration** — allowed origin still resolves DNS; a compromised dependency could encode data in DNS queries.
 4. **MCP clients that ignore capability annotations** — `openWorldHint` / `idempotentHint` are advisory.
 5. **Image-dimension budgets** — PDF page-count and audio/video duration budgets ship in `@wyreup/core`. Image-dimension budgets are not declared per-tool yet; sharp/jsquash enforce internal limits, and `WYREUP_MAX_INPUT_BYTES` caps total bytes.
-6. **Pre-populated manifest** — `worker-models` ships streaming SHA-256 verification via `crypto.DigestStream`, but the manifest itself starts empty. Until populated (via `pnpm --filter @wyreup/worker-models populate-manifest`) and `STRICT_VERIFICATION = true` is flipped, unverified paths pass through. Streaming SHA covers all model sizes including m2m100 (~1 GB) — the prior 100 MB buffered cap is removed.
+6. **First-fetch model availability** — the model proxy fails closed against an exact generated SHA-256 manifest, but a manifest-listed object that has not reached R2 yet still depends on the pinned upstream being available for its first verified fetch.
 
 ## Dependency hygiene
 
-- `pnpm audit --prod --audit-level=high` runs in CI and is **blocking**. It was
-  previously `continue-on-error`; that soft failure let nine HIGH advisories
-  accumulate unseen, because a soft-failing job reads as a passing run. Don't
-  reach for `continue-on-error` to get past it — patch the dependency, add a
-  `pnpm.overrides` entry, or record a written non-exploitability argument in
-  `pnpm.auditConfig` and a section here.
+- Production and development audits are blocking at every severity. Audit exclusions and soft-failing security jobs are not permitted. An advisory with no safe remediation stops the release.
+- Backend tests and typechecking run explicitly in CI; `functions/` is not a pnpm workspace.
+- Public packages require Node.js 22.13.0 or newer because patched PDF.js requires that floor. CI tests that exact version and Node 24.
 - Dependabot proposes weekly grouped updates; security/parser libs (DOMPurify, JSZip, pdfjs-dist, MCP/Anthropic SDKs) are flagged for prioritized review.
-- Root `package.json` `pnpm.overrides` pins `fast-uri`, `protobufjs`, `serialize-javascript`, `devalue`, `sharp` and `adm-zip` to versions that close known transitive advisories.
+- Root overrides apply only to development/build parents: Miniflare pins an affected sharp release and tsup restricts esbuild to the affected 0.27 line. The web package explicitly supplies a patched Workbox build peer. These build settings are not presented as a fix for npm consumers.
 
-## sharp / libvips, and why overrides don't reach consumers
+## Maintained upstream packages
 
-`@huggingface/transformers` depends on `sharp@^0.34.5`. sharp below 0.35.0
-inherits libvips advisories CVE-2026-33327, -33328, -35590 and -35591.
+Upstream Transformers.js 4.2.0 requires the affected sharp 0.34 line, and its native ONNX dependency includes an unpatched archive extractor. Root overrides never reach downstream npm installations.
 
-The root `pnpm.overrides` entry pins sharp to `^0.35.3`, which protects this
-repo: local builds, CI, and everything deployed to Pages. **It does not protect
-consumers of the published packages.** Overrides — pnpm's, npm's, and yarn's
-`resolutions` — are only honoured in the root project doing the install. They
-are not part of the published manifest.
+`@wyreup/transformers` and `@wyreup/onnxruntime-node` carry narrow maintained changes: a normal patched sharp dependency, a scoped native runtime import, and a bounded streaming installer that replaces the vulnerable ZIP library. Core exposes the scoped transformer as an optional peer; CLI and MCP include it as a normal dependency. Core users enabling AI should install `@wyreup/transformers` alongside core.
 
-Two fixes were tested and rejected on evidence, not assumption:
+The runtime packages retain upstream licenses and modification notices. Their `UPSTREAM.json` files pin exact upstream releases and SHA-512 integrity. Build generation verifies those bytes, applies reviewed transformations, and records every generated file hash. Prepack only verifies; it does not fetch or regenerate files. Generated source and native binaries are excluded from Git.
 
-- Declaring `sharp@^0.35.3` directly in `@wyreup/core`. `^0.34.5` resolves to
-  `>=0.34.5 <0.35.0`, so the ranges are disjoint: npm installs 0.35.3 hoisted
-  *and* 0.34.5 nested under transformers, and transformers loads the nested
-  copy. Confirmed by installing into a scratch project.
-- Waiting on upstream. `4.2.0` is the current latest and still pins `^0.34.5`;
-  the `next` tag is older.
+`@wyreup/exceljs` replaces ExcelJS's UUID dependency with native `crypto.randomUUID()` and rebuilds its browser distribution from the pinned upstream source and audited browser dependencies. Core depends on this scoped package directly. The original browser bundle is excluded, so its embedded vulnerable dependency is also removed. The same provenance, inventory, and packed-consumer release checks apply to this package.
 
-What was done instead: `@huggingface/transformers` became an **optional peer
-dependency** of `@wyreup/core`. Only 12 of ~276 tools need it, so the remaining
-264 no longer drag in a vulnerable transitive dependency. Consumers who want the
-AI tools install the peer themselves, which puts sharp in *their* root where an
-override works:
+CPU inference works from included native binaries with install scripts disabled. pnpm consumers must explicitly allow the native package's install script if they need optional CUDA installation. An explicit CUDA request fails when its pinned archive cannot be downloaded or verified. GPU hardware execution is a separate acceptance check from archive installation and CPU inference.
 
-```json
-{ "overrides": { "sharp": "^0.35.3" } }
-```
+Retire these maintained changes when official releases provide patched dependency ranges and equivalent secure installation, after the same native CPU, image, browser, and consumer checks pass. Dependency update review must inspect the upstream pins as well as npm version alerts.
 
-Verified by packing core and installing it into a clean project: sharp is no
-longer present at all, and `npm audit` reports no HIGH advisories. Previously
-the same test yielded sharp 0.34.5.
+## Release artifact verification
 
-**Residual exposure:** `@wyreup/cli` and `@wyreup/mcp` are applications rather
-than libraries, so they declare transformers directly to keep AI tools working
-out of the box — and therefore still resolve sharp `<0.35.0` transitively.
-Operators running either in production and processing untrusted images should
-pin `sharp` in their own project root. This can only be closed properly upstream
-in transformers; revisit when a release moves off `^0.34.5`, at which point the
-`sharp` override here and the peer-dependency split can both be reconsidered.
+CI packs every public package, records the source commit and tarball hashes, and installs those exact artifacts through an isolated local registry. Consumers have no overrides. Checks cover npm and pnpm, missing dependency graphs, library type entrypoints, CLI startup, MCP initialization and tool discovery, PDF parsing, native CPU inference and image decoding, including installation without lifecycle scripts.
+
+Release consumes artifacts from the successful CI run on the exact current main commit. Changesets owns package versions and publishes the verified tarballs in dependency order. A rerun skips a version only when npm's integrity matches the artifact; mismatched existing bytes stop publication. Repair a mismatch by deprecating the affected version and releasing a corrected version, never by overwriting or bypassing integrity checks.
+
+Manual recovery starts the full gate with `gh workflow run CI --ref main`; it cannot publish directly. Production deployment and npm publication are complete only after the live site and every public package match the approved source.
 
 ## Production deployment checklist
 
@@ -161,3 +138,16 @@ For operators running `@wyreup/mcp` or `@wyreup/cli` in production:
 - [ ] Do NOT set `WYREUP_ALLOW_PATHS=*` in production
 - [ ] Treat `WYREUP_API_KEY` as a secret (file mode `0o600` in `~/.wyreup/config.json` for CLI, env var for MCP)
 - [ ] Audit log files have mode `0o600` on creation — preserve that mode in rotation
+
+Filesystem-backed MCP tools fail closed on native Windows because Node does not
+expose sufficient ACL and handle-relative path primitives for the documented
+local-attacker guarantee. Run the MCP server under WSL on Windows. On POSIX,
+processes running as the same uid are inside the local trust boundary.
+
+Every input/output directory and ancestor must disallow group/world writes,
+normally mode `0700` or `0755`. Sticky shared parents such as `/tmp` are allowed
+only when the relevant child belongs to the server uid. Denials include the
+offending path and octal mode. The path allowlist, including `*`, never disables
+this requirement. Umask `002` project trees, permissive Docker bind mounts,
+FAT/exFAT volumes, and default WSL `/mnt/c` mounts may not qualify; use a protected
+POSIX working directory (the WSL Linux filesystem on Windows).

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import './lib/safety/install-egress.js';
+import { startupError } from './lib/safety/install-egress.js';
 import { Command } from 'commander';
 import { createReadStream } from 'node:fs';
 import { listCommand } from './commands/list.js';
@@ -14,16 +14,16 @@ import { loginCommand } from './commands/login.js';
 import { logoutCommand } from './commands/logout.js';
 import { balanceCommand } from './commands/balance.js';
 import { createDefaultRegistry, setModelCdn, toolRunsOnSurface } from '@wyreup/core';
+import { resolveModelCdn } from './lib/safety/runtime-config.js';
 
 // Route every AI-model fetch through models.wyreup.com (R2-backed,
 // first-party origin). Override with WYREUP_MODEL_CDN=disabled to fall
 // back to upstream CDNs (escape hatch for testing or if R2 is down).
-const cdnOverride = process.env.WYREUP_MODEL_CDN;
-if (cdnOverride === 'disabled') {
-  setModelCdn(null);
-} else {
-  setModelCdn(cdnOverride && cdnOverride.length > 0 ? cdnOverride : 'https://models.wyreup.com');
+if (startupError) {
+  console.error(`wyreup: ${startupError}`);
+  process.exit(1);
 }
+setModelCdn(resolveModelCdn().base);
 
 // Read version from package.json at runtime so it never drifts.
 import { createRequire } from 'node:module';

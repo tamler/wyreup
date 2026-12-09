@@ -262,7 +262,8 @@ export async function executeTool(
   const { ms: timeoutMs } = timeoutResult;
 
   const ac = new AbortController();
-  process.on('SIGINT', () => ac.abort());
+  const onSigint = () => ac.abort();
+  process.on('SIGINT', onSigint);
   let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
   if (timeoutMs > 0) {
     timeoutHandle = setTimeout(
@@ -286,6 +287,7 @@ export async function executeTool(
     process.exit(1);
   } finally {
     if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
+    process.off('SIGINT', onSigint);
   }
 
   const outputs = Array.isArray(result) ? result : [result];

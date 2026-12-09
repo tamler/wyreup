@@ -258,12 +258,13 @@ const why = [
   .hero-jump {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
     width: max-content;
   }
   .hero-jump:hover {
-    color: var(--accent-hover);
+    color: var(--text-primary);
+    text-decoration: underline;
   }
   .hero-signup {
     position: sticky;
@@ -336,7 +337,10 @@ const why = [
   }
   .pack--featured .pack__note,
   .pack--monthly .pack__note {
-    color: var(--accent);
+    color: var(--accent-text);
+  }
+  .pack--monthly .pack__note {
+    color: var(--text-primary);
   }
   .pack__credits {
     font-family: var(--font-mono);
@@ -388,7 +392,7 @@ const why = [
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--accent);
+    color: var(--accent-text);
     margin: 0 0 var(--space-3);
     padding-bottom: var(--space-2);
     border-bottom: 1px solid var(--border-subtle);
@@ -438,7 +442,7 @@ const why = [
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-text);
     letter-spacing: 0.08em;
     margin-bottom: var(--space-3);
   }

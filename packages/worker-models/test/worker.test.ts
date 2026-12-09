@@ -1,350 +1,393 @@
 import { createHash } from 'node:crypto';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import worker from '../src/index.js';
-import { MANIFEST, STRICT_VERIFICATION } from '../src/manifest.js';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createModelWorker, type WorkerConfig } from '../src/index.js';
+import { HF_REVISIONS, MANIFEST } from '../src/manifest.js';
+import { HF_MODEL_SOURCES, PINNED_ASSETS } from '../src/model-sources.js';
 
-// Node's global `crypto` doesn't have DigestStream. Provide a shim that
-// matches Cloudflare's API: a WritableStream with a `digest` Promise that
-// resolves with the ArrayBuffer of the hash at end-of-stream.
 class TestDigestStream extends WritableStream<Uint8Array> {
   readonly digest: Promise<ArrayBuffer>;
+
   constructor(algorithm: string) {
-    let resolve!: (b: ArrayBuffer) => void;
-    let reject!: (e: unknown) => void;
-    const digestPromise = new Promise<ArrayBuffer>((res, rej) => {
+    let resolve!: (value: ArrayBuffer) => void;
+    let reject!: (reason: unknown) => void;
+    const digest = new Promise<ArrayBuffer>((res, rej) => {
       resolve = res;
       reject = rej;
     });
     const hash = createHash(algorithm.toLowerCase().replace('-', ''));
     super({
-      write(chunk: Uint8Array) {
+      write(chunk) {
         hash.update(chunk);
       },
       close() {
-        const buf = hash.digest();
-        resolve(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+        const value = hash.digest();
+        resolve(value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength));
       },
-      abort(reason: unknown) {
+      abort(reason) {
         reject(reason);
       },
     });
-    this.digest = digestPromise;
+    this.digest = digest;
   }
 }
 
-// Minimal R2Bucket mock — every test sets the behavior it needs.
-function makeBucket(
-  opts: {
-    hits?: Map<
-      string,
-      {
-        body: ReadableStream<Uint8Array>;
-        size: number;
-        httpEtag: string;
-        httpMetadata?: { contentType?: string };
-      }
-    >;
-    puts?: string[];
-  } = {},
-): R2Bucket {
-  const hits = opts.hits ?? new Map();
-  const puts = opts.puts ?? [];
-  // R2Bucket methods return Promises; the eslint require-await rule wants
-  // either `async` + `await` OR a non-async function returning Promise.resolve().
-  // These mocks don't actually await anything, so use the latter form.
+interface StoredObject {
+  bytes: Uint8Array;
+  contentType?: string;
+  customMetadata?: Record<string, string>;
+}
+
+interface BucketHarness {
+  bucket: R2Bucket;
+  objects: Map<string, StoredObject>;
+  putKeys: string[];
+  putValues: unknown[];
+  deleteKeys: string[];
+  getKeys: string[];
+}
+
+const encoder = new TextEncoder();
+
+function streamBytes(bytes: Uint8Array): ReadableStream<Uint8Array> {
+  return new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.slice());
+      controller.close();
+    },
+  });
+}
+
+async function readPutValue(value: unknown): Promise<Uint8Array> {
+  if (typeof value === 'string') return encoder.encode(value);
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (value instanceof ReadableStream) {
+    return new Uint8Array(await new Response(value).arrayBuffer());
+  }
+  throw new Error(`Unsupported R2 test value: ${String(value)}`);
+}
+
+function r2Object(key: string, stored: StoredObject): R2ObjectBody {
   return {
-    get: (key: string) => Promise.resolve(hits.get(key) ?? null),
-    put: (key: string, _value: unknown) => {
-      puts.push(key);
-      return Promise.resolve(undefined);
+    key,
+    version: 'test-version',
+    size: stored.bytes.byteLength,
+    etag: 'test-etag',
+    httpEtag: '"test-etag"',
+    uploaded: new Date(0),
+    httpMetadata: stored.contentType ? { contentType: stored.contentType } : undefined,
+    customMetadata: stored.customMetadata,
+    range: undefined,
+    checksums: {} as R2Checksums,
+    storageClass: 'Standard',
+    body: streamBytes(stored.bytes),
+    bodyUsed: false,
+    arrayBuffer: () => Promise.resolve(stored.bytes.slice().buffer),
+    text: () => Promise.resolve(new TextDecoder().decode(stored.bytes)),
+    json: <T>() => Promise.resolve(JSON.parse(new TextDecoder().decode(stored.bytes)) as T),
+    blob: () => Promise.resolve(new Blob([stored.bytes.slice()])),
+  } as R2ObjectBody;
+}
+
+function makeBucket(initial: Iterable<[string, StoredObject]> = []): BucketHarness {
+  const objects = new Map(initial);
+  const putKeys: string[] = [];
+  const putValues: unknown[] = [];
+  const deleteKeys: string[] = [];
+  const getKeys: string[] = [];
+
+  const bucket = {
+    get(key: string) {
+      getKeys.push(key);
+      const stored = objects.get(key);
+      return Promise.resolve(stored ? r2Object(key, stored) : null);
+    },
+    async put(
+      key: string,
+      value: unknown,
+      options?: {
+        httpMetadata?: R2HTTPMetadata;
+        customMetadata?: Record<string, string>;
+      },
+    ) {
+      putKeys.push(key);
+      putValues.push(value);
+      objects.set(key, {
+        bytes: await readPutValue(value),
+        contentType: options?.httpMetadata?.contentType,
+        customMetadata: options?.customMetadata,
+      });
+      return null;
+    },
+    delete(key: string) {
+      deleteKeys.push(key);
+      objects.delete(key);
+      return Promise.resolve();
     },
     head: () => Promise.resolve(null),
     list: () => Promise.resolve({ objects: [], delimitedPrefixes: [], truncated: false }),
-    delete: () => Promise.resolve(undefined),
     createMultipartUpload: () => Promise.reject(new Error('unused')),
     resumeMultipartUpload: () => Promise.reject(new Error('unused')),
   } as unknown as R2Bucket;
+
+  return { bucket, objects, putKeys, putValues, deleteKeys, getKeys };
 }
 
 function makeCtx(): ExecutionContext {
   return {
-    waitUntil: (_p: Promise<unknown>): void => {},
-    passThroughOnException: (): void => {},
-  } as ExecutionContext;
+    waitUntil: () => undefined,
+    passThroughOnException: () => undefined,
+  } as unknown as ExecutionContext;
 }
 
-describe('worker-models security', () => {
+const TEST_KEY = 'Xenova/whisper-tiny/resolve/main/config.json';
+const TEST_REVISION = '0123456789abcdef0123456789abcdef01234567';
+
+function sha256(value: string): string {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function testConfig(expectedBody: string): WorkerConfig {
+  return {
+    manifest: {
+      [TEST_KEY]: { sha256: sha256(expectedBody), bytes: encoder.encode(expectedBody).byteLength },
+    },
+    hfRevisions: { 'Xenova/whisper-tiny': TEST_REVISION },
+    pinnedAssets: [],
+    maxObjectSize: 1024,
+  };
+}
+
+async function run(
+  config: WorkerConfig,
+  bucket: R2Bucket,
+  path = `/${TEST_KEY}`,
+  init?: RequestInit,
+): Promise<Response> {
+  return createModelWorker(config).fetch(
+    new Request(`https://models.example${path}`, init),
+    { MODELS: bucket } satisfies Env,
+    makeCtx(),
+  );
+}
+
+describe('generated manifest', () => {
+  it('is non-empty and contains only complete integrity entries', () => {
+    expect(Object.keys(MANIFEST).length).toBeGreaterThan(50);
+    for (const [key, entry] of Object.entries(MANIFEST)) {
+      expect(entry.sha256, key).toMatch(/^[0-9a-f]{64}$/);
+      expect(Number.isSafeInteger(entry.bytes), key).toBe(true);
+      expect(entry.bytes, key).toBeGreaterThan(0);
+    }
+  });
+
+  it('pins every Hugging Face route to a commit SHA', () => {
+    for (const key of Object.keys(MANIFEST).filter((candidate) =>
+      candidate.includes('/resolve/main/'),
+    )) {
+      const model = key.split('/resolve/main/')[0];
+      expect(HF_REVISIONS[model], model).toMatch(/^[0-9a-f]{40}$/);
+    }
+  });
+
+  it('covers exactly the files declared by the browser tools', () => {
+    const expectedKeys = [
+      ...HF_MODEL_SOURCES.flatMap(({ model, files }) =>
+        files.map((file) => `${model}/resolve/main/${file}`),
+      ),
+      ...PINNED_ASSETS.map(({ key }) => key),
+    ].sort();
+
+    expect(Object.keys(MANIFEST).sort()).toEqual(expectedKeys);
+    expect(Object.keys(HF_REVISIONS).sort()).toEqual(
+      HF_MODEL_SOURCES.map(({ model }) => model).sort(),
+    );
+  });
+});
+
+describe('worker model verification', () => {
   beforeEach(() => {
+    const workerCrypto = {
+      randomUUID: () => '00000000-0000-4000-8000-000000000000',
+      DigestStream: TestDigestStream,
+    };
+    vi.stubGlobal('crypto', workerCrypto);
+  });
+
+  afterEach(() => {
     vi.restoreAllMocks();
-    vi.stubGlobal('crypto', { ...crypto, DigestStream: TestDigestStream });
+    vi.unstubAllGlobals();
   });
 
-  it('rejects non-GET/HEAD/OPTIONS methods with 405', async () => {
-    const res = await worker.fetch(
-      new Request('https://x/y', { method: 'POST' }),
-      { MODELS: makeBucket() },
-      makeCtx(),
+  it('rejects methods other than GET, HEAD, and OPTIONS', async () => {
+    const bucket = makeBucket();
+    const response = await run(testConfig('ok'), bucket.bucket, undefined, { method: 'POST' });
+    expect(response.status).toBe(405);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(response.headers.get('Allow')).toBe('GET, HEAD, OPTIONS');
+  });
+
+  it('rejects paths absent from the exact manifest before reading R2 or fetching', async () => {
+    const bucket = makeBucket();
+    const upstreamFetch = vi.fn(() => Promise.resolve(new Response('unexpected')));
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await run(
+      testConfig('ok'),
+      bucket.bucket,
+      '/Xenova/whisper-tiny/resolve/main/not-listed.json',
     );
-    expect(res.status).toBe(405);
+
+    expect(response.status).toBe(403);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(bucket.getKeys).toEqual([]);
+    expect(upstreamFetch).not.toHaveBeenCalled();
   });
 
-  it('rejects a path not on the allowlist with 403', async () => {
-    const res = await worker.fetch(
-      new Request('https://x/evil/model/resolve/main/file.bin'),
-      { MODELS: makeBucket() },
-      makeCtx(),
-    );
-    expect(res.status).toBe(403);
+  it.each([
+    '/Xenova/whisper-tiny/resolve/main/%252e%252e/config.json',
+    '/Xenova/whisper-tiny/resolve/main/model%2fother.bin',
+    '/Xenova/whisper-tiny/resolve/main/%25%32%65%25%32%65/config.json',
+    '/Xenova/whisper-tiny/resolve/main/model.bin%3fdownload=true',
+  ])('rejects ambiguous encoded path %s', async (path) => {
+    const bucket = makeBucket();
+    const upstreamFetch = vi.fn(() => Promise.resolve(new Response('unexpected')));
+    vi.stubGlobal('fetch', upstreamFetch);
+    expect((await run(testConfig('ok'), bucket.bucket, path)).status).toBe(403);
+    expect(upstreamFetch).not.toHaveBeenCalled();
   });
 
-  it('rejects path traversal in pinned prefixes', async () => {
-    const res = await worker.fetch(
-      new Request('https://x/@mediapipe/tasks-vision@0.10.34/wasm/../etc/passwd'),
-      { MODELS: makeBucket() },
-      makeCtx(),
-    );
-    expect(res.status).toBe(403);
-  });
-
-  it('rejects double-slash injection in pinned prefixes', async () => {
-    const res = await worker.fetch(
-      new Request('https://x/@mediapipe/tasks-vision@0.10.34/wasm//other'),
-      { MODELS: makeBucket() },
-      makeCtx(),
-    );
-    expect(res.status).toBe(403);
-  });
-
-  it('rejects HF requests pinned to non-main revisions', async () => {
-    // Even an allowed model is only proxied on the `main` branch.
-    const res = await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/abc123/model.bin'),
-      { MODELS: makeBucket() },
-      makeCtx(),
-    );
-    expect(res.status).toBe(403);
-  });
-
-  it('serves R2 hits with cache headers and X-Wyreup-Cache: hit', async () => {
-    const body = new Response('cached').body!;
-    const hits = new Map([
+  it('serves only R2 objects carrying the expected digest and byte size', async () => {
+    const body = 'verified';
+    const config = testConfig(body);
+    const entry = config.manifest[TEST_KEY];
+    const bucket = makeBucket([
       [
-        'Xenova/whisper-tiny/resolve/main/model.bin',
+        TEST_KEY,
         {
-          body,
-          size: 6,
-          httpEtag: '"abc"',
-          httpMetadata: { contentType: 'application/octet-stream' },
+          bytes: encoder.encode(body),
+          contentType: 'application/json',
+          customMetadata: { sha256: entry.sha256 },
         },
       ],
     ]);
-    const res = await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/main/model.bin'),
-      { MODELS: makeBucket({ hits }) },
-      makeCtx(),
-    );
-    expect(res.status).toBe(200);
-    expect(res.headers.get('X-Wyreup-Cache')).toBe('hit');
-    expect(res.headers.get('Cache-Control')).toContain('immutable');
+    const upstreamFetch = vi.fn(() => Promise.resolve(new Response('unexpected')));
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await run(config, bucket.bucket);
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe(body);
+    expect(response.headers.get('X-Wyreup-Cache')).toBe('hit');
+    expect(response.headers.get('ETag')).toBe(`"${entry.sha256}"`);
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
+    expect(response.headers.get('Cache-Control')).not.toContain('immutable');
+    expect(upstreamFetch).not.toHaveBeenCalled();
   });
 
-  it('rejects an upstream Content-Length above MAX_OBJECT_SIZE with 413', async () => {
-    // Stub global fetch to return a giant declared content-length.
+  it('deletes an unverified R2 hit and replaces it with verified upstream bytes', async () => {
+    const body = 'trusted';
+    const config = testConfig(body);
+    const bucket = makeBucket([
+      [
+        TEST_KEY,
+        { bytes: encoder.encode('poison!'), customMetadata: { sha256: sha256('poison!') } },
+      ],
+    ]);
+    const upstreamFetch = vi.fn(() =>
+      Promise.resolve(
+        new Response(body, {
+          headers: { 'Content-Type': 'application/json', 'Content-Length': String(body.length) },
+        }),
+      ),
+    );
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    const response = await run(config, bucket.bucket);
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe(body);
+    expect(response.headers.get('X-Wyreup-Cache')).toBe('miss');
+    expect(bucket.deleteKeys).toContain(TEST_KEY);
+    expect(bucket.objects.get(TEST_KEY)?.customMetadata?.['sha256']).toBe(
+      config.manifest[TEST_KEY]?.sha256,
+    );
+  });
+
+  it('fetches Hugging Face at the pinned commit instead of mutable main', async () => {
+    const body = 'pinned';
+    const bucket = makeBucket();
+    const upstreamFetch = vi.fn(() =>
+      Promise.resolve(new Response(body, { headers: { 'Content-Length': String(body.length) } })),
+    );
+    vi.stubGlobal('fetch', upstreamFetch);
+
+    expect((await run(testConfig(body), bucket.bucket)).status).toBe(200);
+    const requestedUrl = String((upstreamFetch.mock.calls as unknown[][])[0]?.[0]);
+    expect(requestedUrl).toContain(`/resolve/${TEST_REVISION}/config.json`);
+    expect(requestedUrl).not.toContain('/resolve/main/');
+  });
+
+  it('never serves or promotes bytes whose digest differs from the manifest', async () => {
+    const config = testConfig('trusted');
+    const bucket = makeBucket();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('altered', { headers: { 'Content-Length': '7' } }))),
+    );
+
+    const response = await run(config, bucket.bucket);
+
+    expect(response.status).toBe(502);
+    expect(await response.text()).not.toContain('altered');
+    expect(bucket.objects.has(TEST_KEY)).toBe(false);
+    expect(bucket.putKeys).toHaveLength(1);
+    expect(bucket.putKeys[0]).toMatch(/^__wyreup_staging\//);
+    expect(bucket.deleteKeys.some((key) => key.startsWith('__wyreup_staging/'))).toBe(true);
+  });
+
+  it('rejects a declared byte size mismatch before writing to R2', async () => {
+    const bucket = makeBucket();
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
-        Promise.resolve(
-          new Response('x', {
-            headers: {
-              'Content-Length': String(10 * 1024 * 1024 * 1024),
-              'Content-Type': 'application/octet-stream',
-            },
-          }),
-        ),
+        Promise.resolve(new Response('trusted', { headers: { 'Content-Length': '99' } })),
       ),
     );
-    const res = await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/main/model.bin'),
-      { MODELS: makeBucket() },
-      makeCtx(),
-    );
-    expect(res.status).toBe(413);
-  });
-});
 
-describe('manifest', () => {
-  it('manifest is an object (may be empty until populated)', () => {
-    expect(typeof MANIFEST).toBe('object');
+    const response = await run(testConfig('trusted'), bucket.bucket);
+
+    expect(response.status).toBe(502);
+    expect(bucket.putKeys).toEqual([]);
   });
 
-  it('STRICT_VERIFICATION default is false (loose mode while manifest is being populated)', () => {
-    expect(STRICT_VERIFICATION).toBe(false);
-  });
-
-  it('every manifest entry has a 64-char lowercase hex sha256', () => {
-    for (const [key, entry] of Object.entries(MANIFEST)) {
-      expect(entry.sha256, key).toMatch(/^[0-9a-f]{64}$/);
-    }
-  });
-});
-
-describe('manifest verification integration', () => {
-  beforeEach(() => {
-    vi.restoreAllMocks();
-    vi.stubGlobal('crypto', { ...crypto, DigestStream: TestDigestStream });
-  });
-
-  it('caches to R2 when hash matches manifest entry', async () => {
-    // Compute the expected SHA-256 of the response body "hello".
-    // SHA-256("hello") = 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
-    const body = 'hello';
-    const puts: string[] = [];
-    let putsValue: unknown;
-    const bucket: R2Bucket = {
-      get: () => Promise.resolve(null),
-      put: (key: string, value: unknown) => {
-        puts.push(key);
-        putsValue = value;
-        return Promise.resolve(undefined);
-      },
-      head: () => Promise.resolve(null),
-      list: () => Promise.resolve({ objects: [], delimitedPrefixes: [], truncated: false }),
-      delete: () => Promise.resolve(undefined),
-      createMultipartUpload: () => Promise.reject(new Error('unused')),
-      resumeMultipartUpload: () => Promise.reject(new Error('unused')),
-    } as unknown as R2Bucket;
-
-    const waitUntilPromises: Promise<unknown>[] = [];
-    const ctx: ExecutionContext = {
-      waitUntil: (p: Promise<unknown>): void => {
-        waitUntilPromises.push(p);
-      },
-      passThroughOnException: (): void => {},
-    } as ExecutionContext;
-
+  it('uses streams for both staging and promotion writes', async () => {
+    const body = 'streamed';
+    const bucket = makeBucket();
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
-        Promise.resolve(new Response(body, { headers: { 'Content-Type': 'text/plain' } })),
+        Promise.resolve(new Response(body, { headers: { 'Content-Length': String(body.length) } })),
       ),
     );
 
-    const res = await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/main/model.bin'),
-      { MODELS: bucket },
-      ctx,
-    );
-    expect(res.status).toBe(200);
-
-    // Drain all waitUntil promises so R2 put (or skip) runs.
-    await Promise.all(waitUntilPromises);
-
-    // No manifest entry for this path — unverified pass-through, should cache.
-    expect(puts).toContain('Xenova/whisper-tiny/resolve/main/model.bin');
-    void putsValue; // assigned but only checked indirectly via puts
+    expect((await run(testConfig(body), bucket.bucket)).status).toBe(200);
+    expect(bucket.putValues).toHaveLength(2);
+    expect(bucket.putValues.every((value) => value instanceof ReadableStream)).toBe(true);
   });
 
-  it('streaming SHA verification works regardless of body size (no buffered cap)', async () => {
-    // End-to-end: a body that would have exceeded the old 100 MB
-    // threshold still caches correctly. We use a small body to keep the test
-    // fast — the assertion is that no size check rejects it.
-    const body = 'streaming-sha-test';
-    const puts: string[] = [];
-    const bucket: R2Bucket = {
-      get: () => Promise.resolve(null),
-      put: (key: string, _value: unknown) => {
-        puts.push(key);
-        return Promise.resolve(undefined);
-      },
-      head: () => Promise.resolve(null),
-      list: () => Promise.resolve({ objects: [], delimitedPrefixes: [], truncated: false }),
-      delete: () => Promise.resolve(undefined),
-      createMultipartUpload: () => Promise.reject(new Error('unused')),
-      resumeMultipartUpload: () => Promise.reject(new Error('unused')),
-    } as unknown as R2Bucket;
+  it('returns headers without a body for HEAD after verification', async () => {
+    const body = 'head';
+    const config = testConfig(body);
+    const entry = config.manifest[TEST_KEY];
+    const bucket = makeBucket([
+      [TEST_KEY, { bytes: encoder.encode(body), customMetadata: { sha256: entry.sha256 } }],
+    ]);
 
-    const waitUntilPromises: Promise<unknown>[] = [];
-    const ctx: ExecutionContext = {
-      waitUntil: (p: Promise<unknown>): void => {
-        waitUntilPromises.push(p);
-      },
-      passThroughOnException: (): void => {},
-    } as ExecutionContext;
+    const response = await run(config, bucket.bucket, undefined, { method: 'HEAD' });
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(() =>
-        Promise.resolve(new Response(body, { headers: { 'Content-Type': 'text/plain' } })),
-      ),
-    );
-
-    const res = await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/main/tokenizer.json'),
-      { MODELS: bucket },
-      ctx,
-    );
-    expect(res.status).toBe(200);
-
-    await Promise.all(waitUntilPromises);
-    // No manifest entry — unverified pass-through, should cache via streaming path.
-    expect(puts).toContain('Xenova/whisper-tiny/resolve/main/tokenizer.json');
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('');
+    expect(response.headers.get('Content-Length')).toBe(String(body.length));
   });
-
-  it('R2.put receives a ReadableStream (not a buffer) so worker RAM stays bounded', async () => {
-    // The R2.put memory bug fix: bytes flow through DigestStream + R2.put
-    // without accumulating in the worker heap. Verify by checking the type
-    // of the second argument passed to R2.put.
-    const body = 'rules of streaming: nothing in arrays';
-    let putValue: unknown;
-    const bucket: R2Bucket = {
-      get: () => Promise.resolve(null),
-      put: (_key: string, value: unknown) => {
-        putValue = value;
-        return Promise.resolve(undefined);
-      },
-      head: () => Promise.resolve(null),
-      list: () => Promise.resolve({ objects: [], delimitedPrefixes: [], truncated: false }),
-      delete: () => Promise.resolve(undefined),
-      createMultipartUpload: () => Promise.reject(new Error('unused')),
-      resumeMultipartUpload: () => Promise.reject(new Error('unused')),
-    } as unknown as R2Bucket;
-
-    const waitUntilPromises: Promise<unknown>[] = [];
-    const ctx: ExecutionContext = {
-      waitUntil: (p: Promise<unknown>): void => {
-        waitUntilPromises.push(p);
-      },
-      passThroughOnException: (): void => {},
-    } as ExecutionContext;
-
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(() =>
-        Promise.resolve(new Response(body, { headers: { 'Content-Type': 'text/plain' } })),
-      ),
-    );
-
-    await worker.fetch(
-      new Request('https://x/Xenova/whisper-tiny/resolve/main/streaming-check.bin'),
-      { MODELS: bucket },
-      ctx,
-    );
-    await Promise.all(waitUntilPromises);
-
-    // The value must be a ReadableStream, not a Buffer / Uint8Array / typed array.
-    expect(putValue).toBeInstanceOf(ReadableStream);
-    expect(putValue).not.toBeInstanceOf(Uint8Array);
-  });
-
-  // Integration test for the mismatch + R2.delete cleanup path is omitted
-  // here: MANIFEST is Object.freeze'd at module scope and mocking the
-  // import cleanly under vitest would require either a vi.mock factory at
-  // the top of the file (which would break the other tests that rely on
-  // the real empty manifest) or refactoring manifest.ts to expose a
-  // lookup function. The logic path is straightforward and covered by
-  // hand-test: the new test above ("R2.put receives a ReadableStream")
-  // proves the streaming side, and the delete-on-mismatch flow is
-  // exercised in src/index.ts's documented "manifest verification
-  // integration" block. Deferred to a follow-up if cache-poisoning
-  // simulation becomes a CI priority.
 });

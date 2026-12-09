@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mimeMatches } from '@wyreup/core';
+  import { fileMatchesMime } from '@wyreup/core';
   import { encodeChainSteps, type ChainStepSpec } from './runners/chainUrl';
   import { stashChainFile } from './runners/chainStorage';
 
@@ -31,15 +31,6 @@
     'video/*': 'video files',
     'application/pdf': 'PDF files',
     'text/csv': 'CSV files',
-  };
-  const MIME_EXTENSIONS: Record<string, string[]> = {
-    'image/*': ['avif', 'bmp', 'gif', 'heic', 'heif', 'jpeg', 'jpg', 'png', 'svg', 'tif', 'tiff', 'webp'],
-    'image/heic': ['heic'],
-    'image/heif': ['heif'],
-    'audio/*': ['aac', 'flac', 'm4a', 'mp3', 'oga', 'ogg', 'opus', 'wav', 'weba'],
-    'video/*': ['m4v', 'mkv', 'mov', 'mp4', 'mpeg', 'mpg', 'ogv', 'webm'],
-    'application/pdf': ['pdf'],
-    'text/csv': ['csv'],
   };
 
   $: targetUrl =
@@ -88,13 +79,7 @@
   }
 
   function acceptsFile(file: File): boolean {
-    if (job.acceptMimes.some((pattern) => mimeMatches(file.type, pattern))) return true;
-    if (file.type) return false;
-
-    const extension = file.name.split('.').pop()?.toLowerCase();
-    return extension
-      ? job.acceptMimes.some((pattern) => MIME_EXTENSIONS[pattern]?.includes(extension))
-      : false;
+    return fileMatchesMime(file, job.acceptMimes);
   }
 
   async function handOff(file: File): Promise<void> {
@@ -125,6 +110,8 @@
     class="file-input"
     bind:this={fileInput}
     type="file"
+    tabindex="-1"
+    aria-hidden="true"
     accept={job.acceptMimes.join(',')}
     on:change={handleInput}
   />
@@ -134,6 +121,7 @@
     bind:this={dropButton}
     type="button"
     disabled={isHandingOff}
+    aria-label={`Choose a file to ${actionLabel}`}
     aria-describedby={error ? 'job-launcher-error' : undefined}
     on:click={openFilePicker}
     on:dragover={handleDragOver}

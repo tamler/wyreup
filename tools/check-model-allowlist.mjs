@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Sync-check: every HuggingFace model ID referenced by a tool in
- * `packages/core/src/tools/` must appear in the Worker's allowlist
- * (`packages/worker-models/src/index.ts`). If a new AI tool is added
- * and the developer forgets to add the model to the Worker's allowlist,
+ * `packages/core/src/tools/` must appear in the Worker's immutable model
+ * source list (`packages/worker-models/src/manifest.ts`). If a new AI tool is
+ * added and the developer forgets to pin the model revision,
  * production fetches would 403 — this check catches that pre-deploy.
  *
  * Run:    node tools/check-model-allowlist.mjs
@@ -14,7 +14,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const TOOLS_DIR = 'packages/core/src/tools';
-const WORKER_FILE = 'packages/worker-models/src/index.ts';
+const MANIFEST_FILE = 'packages/worker-models/src/manifest.ts';
 
 // Three patterns we recognise:
 //  1. A bare `'owner/model'` literal — for `MODEL_ID = '<id>'` constants.
@@ -62,42 +62,42 @@ async function collectReferencedIds() {
   return refs;
 }
 
-async function collectAllowedIds() {
-  const content = await readFile(WORKER_FILE, 'utf8');
-  // Match every string literal inside the ALLOWED_HF_MODELS Set.
-  const section = content.match(/ALLOWED_HF_MODELS[^=]*=[^[]*\[([\s\S]*?)\]/);
+async function collectPinnedIds() {
+  const content = await readFile(MANIFEST_FILE, 'utf8');
+  // Match every model key inside the generated, revision-pinned source map.
+  const section = content.match(/export const HF_REVISIONS[\s\S]*?Object\.freeze\(\{([\s\S]*?)\}\);/);
   if (!section) {
-    console.error('Could not locate ALLOWED_HF_MODELS in worker source.');
+    console.error(`Could not locate HF_REVISIONS in ${MANIFEST_FILE}.`);
     process.exit(1);
   }
   const ids = new Set();
-  for (const m of section[1].matchAll(/['"`]([A-Za-z0-9_-]+\/[A-Za-z0-9._-]+)['"`]/g)) {
+  for (const m of section[1].matchAll(/['"`]([A-Za-z0-9_-]+\/[A-Za-z0-9._-]+)['"`]\s*:/g)) {
     ids.add(m[1]);
   }
   return ids;
 }
 
 const referenced = await collectReferencedIds();
-const allowed = await collectAllowedIds();
+const pinned = await collectPinnedIds();
 
 const missing = [];
 for (const [id, tools] of referenced.entries()) {
-  if (!allowed.has(id)) missing.push({ id, tools: [...tools] });
+  if (!pinned.has(id)) missing.push({ id, tools: [...tools] });
 }
 
 const unused = [];
-for (const id of allowed) {
+for (const id of pinned) {
   if (!referenced.has(id)) unused.push(id);
 }
 
 if (missing.length > 0) {
-  console.error('Missing from Worker allowlist:');
+  console.error('Missing from the Worker model manifest:');
   for (const { id, tools } of missing) {
     console.error(`  ${id}  (used by: ${tools.join(', ')})`);
   }
 }
 if (unused.length > 0) {
-  console.warn('Allowed in Worker but no tool references it (safe to remove):');
+  console.warn('Pinned in the Worker manifest but no tool references it (safe to remove):');
   for (const id of unused) {
     console.warn(`  ${id}`);
   }
@@ -105,11 +105,11 @@ if (unused.length > 0) {
 
 if (missing.length > 0) {
   console.error(
-    `\n${missing.length} model id(s) need to be added to ALLOWED_HF_MODELS in ${WORKER_FILE}.`,
+    `\n${missing.length} model id(s) need a pinned revision in HF_REVISIONS in ${MANIFEST_FILE}.`,
   );
   process.exit(1);
 }
 
 console.log(
-  `Model allowlist sync OK — ${allowed.size} ids allowed, ${referenced.size} referenced.`,
+  `Model manifest sync OK — ${pinned.size} ids pinned, ${referenced.size} referenced.`,
 );

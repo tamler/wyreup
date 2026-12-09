@@ -239,6 +239,7 @@
   {#if clips.length < (tool.input.max ?? 20)}
     <DropZone
       accept={tool.input.accept}
+      sizeLimit={tool.input.sizeLimit}
       multiple={true}
       files={[]}
       bind:error={dropError}

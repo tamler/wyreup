@@ -36,6 +36,7 @@ export default defineConfig([
     platform: 'node',
     target: 'node20',
     define,
+    clean: true,
     sourcemap: true,
     treeshake: true,
   },

@@ -76,6 +76,21 @@ describe('registry', () => {
     expect(compatible).not.toContain(mergePdf);
   });
 
+  it('uses the filename when browsers omit a file MIME type', () => {
+    const file = new File([], 'scan.pdf', { type: '' });
+    expect(registry.toolsForFiles([file])).not.toContain(compress);
+    expect(createRegistry([mergePdf]).toolsForFiles([file, file])).toContain(mergePdf);
+  });
+
+  it('does not suggest tools for files over their declared size limit', () => {
+    const limited = makeTool({
+      id: 'limited',
+      input: { accept: ['image/*'], min: 1, max: 1, sizeLimit: 2 },
+    });
+    const file = new File(['abc'], 'x.png', { type: 'image/png' });
+    expect(createRegistry([limited]).toolsForFiles([file])).toEqual([]);
+  });
+
   it('finds tools compatible with multiple PDFs (respects min count)', () => {
     const pdf1 = new File([], 'a.pdf', { type: 'application/pdf' });
     const pdf2 = new File([], 'b.pdf', { type: 'application/pdf' });

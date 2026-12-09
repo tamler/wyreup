@@ -18,6 +18,14 @@ function toUrl(input: string | Request | URL): URL {
   return new URL(input.url);
 }
 
+function withoutCrossOriginCredentials(init: RequestInit): RequestInit {
+  const headers = new Headers(init.headers);
+  headers.delete('authorization');
+  headers.delete('cookie');
+  headers.delete('proxy-authorization');
+  return { ...init, headers };
+}
+
 export function installEgressLock(allowedOrigins: string[]): void {
   const g = globalThis as unknown as Record<symbol, unknown>;
   if (g[INSTALLED]) return;
@@ -46,7 +54,8 @@ export function installEgressLock(allowedOrigins: string[]): void {
       if (!loc) return response;
       const next = new URL(loc, response.url);
       if (!allowedSet.has(next.origin)) throw new EgressBlockedError(next.origin, allowed);
-      return locked(next, init, hops + 1);
+      const nextInit = next.origin === url.origin ? init : withoutCrossOriginCredentials(init);
+      return locked(next, nextInit, hops + 1);
     }
     return response;
   };

@@ -137,7 +137,7 @@ describe('watch --max-files', () => {
 
     const writeSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
-    void executeWatch(tmp, { steps: 'strip-exif', concurrency: 1 }).catch(() => {});
+    const handlePromise = executeWatch(tmp, { steps: 'strip-exif', concurrency: 1 });
 
     await waitFor(() => currentWatcher.listenerCount('add') > 0);
     for (const p of paths) currentWatcher.emit('add', p);
@@ -146,6 +146,8 @@ describe('watch --max-files', () => {
     expect(exitCode).toBeNull();
     expect(currentWatcher.closed).toBe(false);
 
+    const handle = await handlePromise;
+    await handle.stop();
     writeSpy.mockRestore();
     await rm(tmp, { recursive: true, force: true });
   });
@@ -156,11 +158,11 @@ describe('watch --max-files', () => {
 
     const writeSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
-    void executeWatch(tmp, {
+    const handlePromise = executeWatch(tmp, {
       steps: 'strip-exif',
       maxFiles: 1,
       concurrency: 1,
-    }).catch(() => {});
+    });
 
     await waitFor(() => currentWatcher.listenerCount('add') > 0);
     for (const p of paths) currentWatcher.emit('add', p);
@@ -175,6 +177,8 @@ describe('watch --max-files', () => {
     // permission survives the rename.
     expect(st.mode & 0o777).toBe(0o600);
 
+    const handle = await handlePromise;
+    await handle.stop();
     writeSpy.mockRestore();
     await rm(tmp, { recursive: true, force: true });
   });
@@ -185,11 +189,11 @@ describe('watch --max-files', () => {
 
     const writeSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
-    void executeWatch(tmp, {
+    const handlePromise = executeWatch(tmp, {
       steps: 'strip-exif',
       maxFiles: 0,
       concurrency: 1,
-    }).catch(() => {});
+    });
 
     await waitFor(() => currentWatcher.listenerCount('add') > 0);
     for (const p of paths) currentWatcher.emit('add', p);
@@ -197,6 +201,8 @@ describe('watch --max-files', () => {
 
     expect(exitCode).toBeNull();
 
+    const handle = await handlePromise;
+    await handle.stop();
     writeSpy.mockRestore();
     await rm(tmp, { recursive: true, force: true });
   });

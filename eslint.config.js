@@ -40,7 +40,23 @@ export default tseslint.config(
     },
   },
   {
+    files: ['packages/onnxruntime-node/**/*.cjs', 'packages/transformers/**/*.cjs', 'packages/exceljs/**/*.cjs'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: { __dirname: 'readonly', process: 'readonly', Buffer: 'readonly', Blob: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly' },
+    },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
+    files: ['packages/exceljs/src/**/*.mjs'],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+  {
     ignores: [
+      'packages/*/vendor/**',
+      'packages/*/.runtime-build-*/**',
+      'packages/*/.excel-build-*/**',
       '**/node_modules/**',
       '**/dist/**',
       '**/.astro/**',

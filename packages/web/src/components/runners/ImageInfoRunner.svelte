@@ -92,7 +92,7 @@
 </script>
 
 <div class="runner">
-  <DropZone accept={tool.input.accept} multiple={false} bind:files bind:error={dropError} on:files={onFiles} />
+  <DropZone accept={tool.input.accept} sizeLimit={tool.input.sizeLimit} multiple={false} bind:files bind:error={dropError} on:files={onFiles} />
 
   {#if state !== 'running'}
     <button class="btn-primary" on:click={run} disabled={!canRun} type="button">

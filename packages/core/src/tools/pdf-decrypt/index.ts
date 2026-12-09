@@ -30,15 +30,18 @@ export const pdfDecrypt: ToolModule<PdfDecryptParams> = {
   memoryEstimate: 'low',
   budget: { maxPages: 5_000 },
 
-  chainSuggestions: [
-    'pdf-encrypt',
-    'pdf-compress',
-    'pdf-to-text',
-    'merge-pdf',
-    'pdf-info',
-  ],
+  chainSuggestions: ['pdf-encrypt', 'pdf-compress', 'pdf-to-text', 'merge-pdf', 'pdf-info'],
   defaults: {
     password: '',
+  },
+
+  paramSchema: {
+    password: {
+      type: 'string',
+      label: 'Password',
+      secret: true,
+      help: 'The password currently protecting this PDF.',
+    },
   },
 
   async run(inputs: File[], params: PdfDecryptParams, ctx: ToolRunContext): Promise<Blob> {

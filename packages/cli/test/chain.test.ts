@@ -177,6 +177,7 @@ describe('extractStepsFromUrl', () => {
 
 describe('executeChain — basic run', () => {
   it('runs a two-step chain and writes to -o', async () => {
+    const initialSigintListeners = process.listenerCount('SIGINT');
     const chain = makeChain(['strip-exif', 'compress']);
     mockParseChainString.mockReturnValue(chain);
     mockReadFile.mockResolvedValue(Buffer.from('fake-jpeg'));
@@ -190,6 +191,7 @@ describe('executeChain — basic run', () => {
     expect(mockRunChain).toHaveBeenCalledOnce();
     expect(mockAtomicPublish).toHaveBeenCalledWith('/tmp/clean.jpg', expect.any(Uint8Array), false);
     expect(exitCode).toBeUndefined();
+    expect(process.listenerCount('SIGINT')).toBe(initialSigintListeners);
   });
 
   it('passes step params to runChain', async () => {
@@ -208,6 +210,8 @@ describe('executeChain — basic run', () => {
       chain,
       expect.any(Array),
       expect.any(Object),
+      expect.any(Object),
+      0,
       expect.any(Object),
     );
   });
@@ -299,6 +303,53 @@ describe('executeChain — error cases', () => {
 // ──── executeChain — multi-output ─────────────────────────────────────────────
 
 describe('executeChain — multi-output', () => {
+  it('uses runChain fan-out semantics while saving every intermediate', async () => {
+    const chain = makeChain(['strip-exif', 'compress']);
+    mockParseChainString.mockReturnValue(chain);
+    mockReadFile.mockResolvedValue(Buffer.from('fake'));
+    mockRunChain.mockImplementation(async (...args: unknown[]) => {
+      const hooks = args[5] as {
+        onStepComplete?: (event: {
+          index: number;
+          step: { toolId: string; params: Record<string, unknown> };
+          outputs: File[];
+        }) => Promise<void>;
+      };
+      await hooks.onStepComplete?.({
+        index: 0,
+        step: chain[0]!,
+        outputs: [
+          new File([makeImageBlob()], 'one.jpg', { type: 'image/jpeg' }),
+          new File([makeImageBlob()], 'two.jpg', { type: 'image/jpeg' }),
+        ],
+      });
+      return [makeImageBlob()];
+    });
+
+    await executeChain(['/tmp/photo.jpg'], {
+      steps: 'strip-exif|compress',
+      saveIntermediates: '/tmp/steps',
+      output: '/tmp/final.jpg',
+    });
+
+    expect(mockRunChain).toHaveBeenCalledOnce();
+    expect(mockAtomicPublish).toHaveBeenCalledWith(
+      '/tmp/steps/step-1-strip-exif-0.jpg',
+      expect.any(Uint8Array),
+      false,
+    );
+    expect(mockAtomicPublish).toHaveBeenCalledWith(
+      '/tmp/steps/step-1-strip-exif-1.jpg',
+      expect.any(Uint8Array),
+      false,
+    );
+    expect(mockAtomicPublish).toHaveBeenCalledWith(
+      '/tmp/final.jpg',
+      expect.any(Uint8Array),
+      false,
+    );
+  });
+
   it('writes multiple files to -O directory', async () => {
     const chain = makeChain(['strip-exif']);
     mockParseChainString.mockReturnValue(chain);

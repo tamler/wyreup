@@ -8,7 +8,7 @@ Wyreup CLI — privacy-first file tools from the shell. Same engine as [wyreup.c
 npm install -g @wyreup/cli
 ```
 
-Requires Node >= 20.
+Requires Node >= 22.13.0.
 
 ## Quick start
 

@@ -176,6 +176,7 @@ function makeImageBlob(): Blob {
 
 describe('executeTool — hash (JSON output)', () => {
   it('prints JSON to stdout when no -o given', async () => {
+    const initialSigintListeners = process.listenerCount('SIGINT');
     mockReadFile.mockResolvedValue(Buffer.from('hello'));
     mockHashRun.mockResolvedValue(makeJsonBlob({ sha256: 'abc' }));
 
@@ -184,6 +185,7 @@ describe('executeTool — hash (JSON output)', () => {
     const output = stdoutOutput.map((b) => b.toString()).join('');
     expect(output).toContain('"sha256"');
     expect(exitCode).toBeUndefined();
+    expect(process.listenerCount('SIGINT')).toBe(initialSigintListeners);
   });
 
   it('writes output to -o path when provided', async () => {

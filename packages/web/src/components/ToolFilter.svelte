@@ -493,12 +493,11 @@
     {/if}
   </div>
 {:else}
-  <div class="tool-grid" role="list">
+  <div class="tool-grid">
     {#each filtered as tool, i (`${filterEpoch}-${tool.id}`)}
       <a
         href={`/tools/${tool.id}`}
         class="tool-card brackets"
-        role="listitem"
         aria-label="{tool.name} — {tool.category}"
         style="--stagger-delay: {i * 50}ms"
         on:click={(e) => handleToolCardClick(e, tool.id)}

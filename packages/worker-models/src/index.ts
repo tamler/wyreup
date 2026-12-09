@@ -1,367 +1,341 @@
 /**
- * models.wyreup.com — first-party model asset proxy.
+ * models.wyreup.com — verified first-party model asset proxy.
  *
- * Serves objects from the `wyreup-models` R2 bucket. On cache-miss,
- * fetches from the matching upstream CDN, streams the response back,
- * and lazy-writes the bytes to R2 in the background via
- * `ctx.waitUntil`. Next request: served straight from R2.
- *
- * Why a Worker (not a public R2 bucket): we want a first-party origin
- * for every model fetch. The browser only ever sees models.wyreup.com.
- *
- * **Security hardening.**
- *  - Hard allowlist of paths. Anything not on the list returns 403
- *    immediately — no upstream fetch, no R2 write. Bounds R2 storage
- *    growth and Class A write count to the union of allowed paths,
- *    regardless of how malicious the incoming traffic is.
- *  - Max object size cap (`MAX_OBJECT_SIZE`) — large model files are
- *    fine; arbitrary uploads beyond that are refused.
- *  - Only GET / HEAD are accepted. No PUT / DELETE / etc. ever.
- *  - Optional SHA-256 manifest (see src/manifest.ts). On R2 miss, the
- *    upstream response is hashed and compared against the manifest. A
- *    mismatch blocks the R2 write so cache poisoning cannot persist.
- *    The client still receives the original bytes (streaming trade-off
- *    — see manifest.ts for the full threat-model discussion).
- *
- * **Keep in sync with the model IDs in `packages/core/src/tools/*`**.
- * Whenever a new AI tool is added that pulls a new HuggingFace model
- * (transformers.js or direct fetch), add the model ID to
- * `ALLOWED_HF_MODELS` below. The pinned versions for jsdelivr and
- * googleapis paths must match the strings hard-coded in those tools.
+ * Public URLs retain the `/resolve/main/` shape expected by Transformers.js,
+ * but Hugging Face is always fetched at the immutable commit recorded in the
+ * generated manifest. A cold object is streamed to a private staging key,
+ * hashed, and promoted to its public R2 key only after both its size and
+ * SHA-256 match. Unverified bytes are never returned to a caller.
  */
 
-import { MANIFEST, STRICT_VERIFICATION } from './manifest.js';
+import { HF_REVISIONS, MANIFEST, type ManifestEntry } from './manifest.js';
+import { MAX_OBJECT_SIZE, PINNED_ASSETS } from './model-sources.js';
 
-export interface Env {
-  MODELS: R2Bucket;
+interface PinnedAsset {
+  key: string;
+  upstreamUrl: string;
 }
 
-// ── Allowlist ──────────────────────────────────────────────────────────────
-
-/** HuggingFace `{owner}/{model}` slugs we proxy from. */
-const ALLOWED_HF_MODELS: ReadonlySet<string> = new Set([
-  // Direct ONNX fetch (audio-enhance).
-  'YatharthS/FlashSR',
-  // transformers.js models.
-  'Xenova/distilbart-cnn-6-6', // text-summarize
-  'Xenova/distilbert-base-uncased-finetuned-sst-2-english', // text-sentiment
-  'Xenova/bert-base-NER', // text-ner
-  'Xenova/m2m100_418M', // text-translate
-  'Xenova/all-MiniLM-L6-v2', // text-embed
-  'Xenova/vit-gpt2-image-captioning', // image-caption
-  'Xenova/blip-image-captioning-base', // image-caption-detailed
-  'Xenova/clip-vit-base-patch16', // image-similarity
-  'Xenova/trocr-small-handwritten', // ocr-pro
-  'Xenova/swin2SR-classical-sr-x2-64', // upscale-2x
-  'Xenova/whisper-tiny', // transcribe (tiny)
-  'Xenova/whisper-base', // transcribe (base)
-  'Xenova/whisper-small', // transcribe (small)
-  'onnx-community/BiRefNet_lite-ONNX', // bg-remove
-]);
-
-/** Exact path prefixes for the non-HuggingFace upstreams (version-pinned). */
-const ALLOWED_PREFIXES: ReadonlyArray<{ prefix: string; upstreamBase: string }> = [
-  {
-    prefix: '@mediapipe/tasks-vision@0.10.34/wasm/',
-    upstreamBase: 'https://cdn.jsdelivr.net/npm/',
-  },
-  {
-    prefix: 'mediapipe-models/face_detector/blaze_face_short_range/float16/1/',
-    upstreamBase: 'https://storage.googleapis.com/',
-  },
-  {
-    prefix: 'gdal3.js@2.8.1/dist/package/',
-    upstreamBase: 'https://cdn.jsdelivr.net/npm/',
-  },
-];
-
-/** Max bytes per object. Larger upstream responses are rejected with 413
- *  so an attacker can't push a 50 GB file into our bucket. The biggest
- *  model file we actually use is the m2m100 translation decoder at ~1 GB,
- *  so 1.5 GB is the right ceiling. */
-const MAX_OBJECT_SIZE = 1.5 * 1024 * 1024 * 1024;
-
-// ── Routing ────────────────────────────────────────────────────────────────
+export interface WorkerConfig {
+  manifest: Readonly<Record<string, ManifestEntry>>;
+  hfRevisions: Readonly<Record<string, string>>;
+  pinnedAssets: readonly PinnedAsset[];
+  maxObjectSize: number;
+}
 
 interface RouteMatch {
   upstreamUrl: string;
 }
 
-function routeRequest(key: string): RouteMatch | null {
-  // HuggingFace shape: {owner}/{model}/resolve/main/{file...}
-  // Anchor with `^` and pin revision to `main` so an attacker can't
-  // multiply R2 storage by requesting every historical commit of an
-  // allowed model. transformers.js requests `main` by default.
-  const hf = key.match(/^([^/]+\/[^/]+)\/resolve\/main\/.+$/);
-  if (hf && hf[1] !== undefined && ALLOWED_HF_MODELS.has(hf[1])) {
-    return { upstreamUrl: `https://huggingface.co/${key}` };
-  }
-  for (const entry of ALLOWED_PREFIXES) {
-    if (key.startsWith(entry.prefix) && key.length > entry.prefix.length) {
-      // Reject path traversal attempts (`..`, `//`). Belt-and-suspenders —
-      // CF and the upstreams normalise URLs, but a defense-in-depth check
-      // here means we never even initiate the fetch.
-      if (key.includes('..') || key.includes('//')) return null;
-      return { upstreamUrl: `${entry.upstreamBase}${key}` };
-    }
-  }
-  return null;
+export interface ModelWorker {
+  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response>;
 }
 
-/** Abort upstream fetches that take longer than this. */
-const UPSTREAM_TIMEOUT_MS = 30_000;
+const DEFAULT_CONFIG: WorkerConfig = {
+  manifest: MANIFEST,
+  hfRevisions: HF_REVISIONS,
+  pinnedAssets: PINNED_ASSETS,
+  maxObjectSize: MAX_OBJECT_SIZE,
+};
 
-// ── Streaming size enforcement ─────────────────────────────────────────────
+const UPSTREAM_TIMEOUT_MS = 10 * 60 * 1000;
+const STAGING_PREFIX = '__wyreup_staging/';
 
-/**
- * Wraps a ReadableStream and errors the stream if more than `max` bytes are
- * read. Used as a defense-in-depth check when Content-Length is absent.
- */
-function enforceSize(stream: ReadableStream<Uint8Array>, max: number): ReadableStream<Uint8Array> {
-  let total = 0;
-  return new ReadableStream({
-    async start(controller) {
-      const reader = stream.getReader();
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          total += value.byteLength;
-          if (total > max) {
-            controller.error(new Error(`Upstream object exceeded size cap (>${max} bytes)`));
-            return;
-          }
-          controller.enqueue(value);
-        }
-        controller.close();
-      } catch (err) {
-        controller.error(err);
-      } finally {
-        reader.releaseLock();
-      }
-    },
-  });
-}
-
-// ── SHA-256 streaming hash ─────────────────────────────────────────────────
-
-/**
- * Tees `stream` so one branch is piped into Cloudflare's `crypto.DigestStream`
- * and the other is returned to the caller. The digest resolves at
- * end-of-stream with the lowercase hex SHA-256.
- *
- * `crypto.DigestStream` is a WritableStream that computes the hash without
- * buffering, so there is no memory cap — models of any size (including the
- * m2m100_418M decoder at ~1 GB) are fully verified.
- */
-function hashAndForwardStreaming(stream: ReadableStream<Uint8Array>): {
-  stream: ReadableStream<Uint8Array>;
-  digest: Promise<string>;
-} {
-  // Cast to the Cloudflare Workers Crypto type which exposes DigestStream.
-  // TypeScript's default DOM lib declares a narrower Crypto interface that
-  // lacks this property; the runtime always has it on Workers.
-  const waCrypto = crypto as typeof crypto & { DigestStream: typeof DigestStream };
-  const ds = new waCrypto.DigestStream('SHA-256');
-
-  // Tee: forCaller goes to the response, forDigest feeds DigestStream.
-  const [forCaller, forDigest] = stream.tee();
-  void forDigest.pipeTo(ds).catch(() => {
-    /* digest promise will reject */
-  });
-
-  const digest = ds.digest.then((buf: ArrayBuffer) => {
-    const bytes = new Uint8Array(buf);
-    let hex = '';
-    for (let i = 0; i < bytes.length; i++) {
-      hex += bytes[i].toString(16).padStart(2, '0');
-    }
-    return hex;
-  });
-
-  return { stream: forCaller, digest };
-}
-
-// ── Response helpers ───────────────────────────────────────────────────────
-
-const CACHE_HEADERS: Record<string, string> = {
-  'Cache-Control': 'public, max-age=31536000, immutable',
-  'CDN-Cache-Control': 'public, max-age=31536000, immutable',
+const BASE_HEADERS: Record<string, string> = {
+  'Cache-Control': 'public, max-age=300',
+  'CDN-Cache-Control': 'public, max-age=300',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
   'Access-Control-Max-Age': '86400',
 };
 
+function errorResponse(body: string, status: number, extraHeaders?: HeadersInit): Response {
+  const headers = new Headers(BASE_HEADERS);
+  if (extraHeaders) {
+    new Headers(extraHeaders).forEach((value, name) => headers.set(name, value));
+  }
+  return new Response(body, { status, headers });
+}
+
+function logError(event: string, key: string, error?: unknown): void {
+  const errorMessage =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string' || typeof error === 'number' || typeof error === 'boolean'
+        ? String(error)
+        : error === undefined
+          ? undefined
+          : 'Unknown error';
+  console.error(
+    JSON.stringify({
+      event,
+      key,
+      error: errorMessage,
+    }),
+  );
+}
+
+/** Reject every path with ambiguous or multiple decoding interpretations. */
+function canonicalKey(pathname: string): string | null {
+  if (!pathname.startsWith('/')) return null;
+  if (/%25|%(?:2e|2f|5c)/i.test(pathname)) return null;
+
+  let key: string;
+  try {
+    key = decodeURIComponent(pathname.slice(1));
+  } catch {
+    return null;
+  }
+
+  if (key === '') return '';
+  if (key.includes('\\') || key.includes('?') || key.includes('#')) return null;
+  if ([...key].some((character) => character.charCodeAt(0) <= 31 || character === '\u007f')) {
+    return null;
+  }
+
+  const segments = key.split('/');
+  if (segments.some((segment) => segment === '' || segment === '.' || segment === '..')) {
+    return null;
+  }
+  return key;
+}
+
+function encodePath(path: string): string {
+  return path.split('/').map(encodeURIComponent).join('/');
+}
+
+function routeRequest(key: string, config: WorkerConfig): RouteMatch | null {
+  const hf = key.match(/^([^/]+\/[^/]+)\/resolve\/main\/(.+)$/);
+  if (hf?.[1] && hf[2]) {
+    const revision = config.hfRevisions[hf[1]];
+    if (!revision || !/^[0-9a-f]{40}$/.test(revision)) return null;
+    return {
+      upstreamUrl: `https://huggingface.co/${encodePath(hf[1])}/resolve/${revision}/${encodePath(hf[2])}`,
+    };
+  }
+
+  const asset = config.pinnedAssets.find((candidate) => candidate.key === key);
+  return asset ? { upstreamUrl: asset.upstreamUrl } : null;
+}
+
 function contentTypeFor(path: string): string {
   if (path.endsWith('.wasm')) return 'application/wasm';
   if (path.endsWith('.json')) return 'application/json';
   if (path.endsWith('.js')) return 'application/javascript';
-  if (path.endsWith('.onnx') || path.endsWith('.tflite') || path.endsWith('.bin')) {
-    return 'application/octet-stream';
-  }
   if (path.endsWith('.txt')) return 'text/plain';
   return 'application/octet-stream';
 }
 
-// ── Handler ────────────────────────────────────────────────────────────────
+function verifiedObject(object: R2ObjectBody, entry: ManifestEntry): boolean {
+  return object.size === entry.bytes && object.customMetadata?.['sha256'] === entry.sha256;
+}
 
-export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CACHE_HEADERS });
-    }
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return new Response('Method Not Allowed', { status: 405 });
-    }
+function responseHeaders(
+  key: string,
+  entry: ManifestEntry,
+  cacheStatus: 'hit' | 'miss',
+  contentType?: string,
+): Headers {
+  const headers = new Headers(BASE_HEADERS);
+  headers.set('Content-Type', contentType ?? contentTypeFor(key));
+  headers.set('Content-Length', String(entry.bytes));
+  headers.set('ETag', `"${entry.sha256}"`);
+  headers.set('X-Wyreup-Cache', cacheStatus);
+  return headers;
+}
 
-    const url = new URL(request.url);
-    const key = decodeURIComponent(url.pathname.replace(/^\//, ''));
-    if (!key) {
-      return new Response('Not Found', { status: 404 });
-    }
+function hexDigest(buffer: ArrayBuffer): string {
+  return [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
 
-    // Allowlist gate. Any path that doesn't match a known upstream is
-    // refused before we touch R2 or talk to upstream.
-    const route = routeRequest(key);
-    if (!route) {
-      return new Response('Forbidden — path is not on the allowed model list', {
-        status: 403,
-        headers: { 'Cache-Control': 'public, max-age=300' },
-      });
-    }
+/**
+ * Stream an upstream response through DigestStream and into a staging object.
+ * TransformStream backpressure prevents the model from accumulating in Worker
+ * memory while the R2 upload is in progress.
+ */
+async function stageAndHash(
+  bucket: R2Bucket,
+  stagingKey: string,
+  body: ReadableStream<Uint8Array>,
+  contentType: string,
+  maxBytes: number,
+): Promise<{ bytes: number; sha256: string }> {
+  const workerCrypto = crypto as typeof crypto & { DigestStream: typeof DigestStream };
+  const digestStream = new workerCrypto.DigestStream('SHA-256');
+  const digestWriter = digestStream.getWriter();
+  let bytes = 0;
 
-    // Manifest gate (strict mode only). If STRICT_VERIFICATION is true,
-    // refuse any path that has no manifest entry at all.
-    const manifestEntry = MANIFEST[key];
-    if (STRICT_VERIFICATION && !manifestEntry) {
-      return new Response(`Path ${key} is not in the verification manifest`, { status: 502 });
-    }
+  const verifiedInput = body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      async transform(chunk, controller) {
+        bytes += chunk.byteLength;
+        if (bytes > maxBytes) throw new Error(`object exceeded ${maxBytes} bytes`);
+        await digestWriter.write(chunk);
+        controller.enqueue(chunk);
+      },
+      async flush() {
+        await digestWriter.close();
+      },
+    }),
+  );
 
-    // 1) R2 hit — serve directly.
-    const obj = await env.MODELS.get(key);
-    if (obj) {
-      const headers = new Headers(CACHE_HEADERS);
-      headers.set('Content-Type', obj.httpMetadata?.contentType ?? contentTypeFor(key));
-      headers.set('Content-Length', String(obj.size));
-      headers.set('ETag', obj.httpEtag);
-      headers.set('X-Wyreup-Cache', 'hit');
-      if (request.method === 'HEAD') {
-        return new Response(null, { headers });
-      }
-      return new Response(obj.body, { headers });
-    }
+  try {
+    await bucket.put(stagingKey, verifiedInput, {
+      httpMetadata: { contentType },
+      customMetadata: { state: 'unverified' },
+    });
+  } catch (error) {
+    await digestWriter.abort(error).catch(() => undefined);
+    throw error;
+  }
 
-    // 2) R2 miss — fetch the matching upstream and stream the response.
-    let upstreamRes: Response;
-    try {
-      upstreamRes = await fetch(route.upstreamUrl, {
-        cf: { cacheTtl: 0 },
-        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      });
-    } catch (err) {
-      const isTimeout = err instanceof Error && err.name === 'TimeoutError';
-      if (isTimeout) {
-        return new Response(`Upstream fetch timed out after ${UPSTREAM_TIMEOUT_MS} ms`, {
-          status: 504,
-        });
-      }
-      return new Response(
-        `Upstream fetch failed: ${err instanceof Error ? err.message : String(err)}`,
-        { status: 502 },
+  return { bytes, sha256: hexDigest(await digestStream.digest) };
+}
+
+async function fetchAndPromote(
+  key: string,
+  route: RouteMatch,
+  entry: ManifestEntry,
+  env: Env,
+  maxObjectSize: number,
+): Promise<R2ObjectBody | Response> {
+  let upstreamResponse: Response;
+  try {
+    upstreamResponse = await fetch(route.upstreamUrl, {
+      cf: { cacheTtl: 0 },
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+  } catch (error) {
+    logError('model_upstream_fetch_failed', key, error);
+    const timedOut = error instanceof Error && error.name === 'TimeoutError';
+    return errorResponse(
+      timedOut ? 'Upstream fetch timed out' : 'Upstream fetch failed',
+      timedOut ? 504 : 502,
+    );
+  }
+
+  if (!upstreamResponse.ok) {
+    logError('model_upstream_http_error', key, new Error(`HTTP ${upstreamResponse.status}`));
+    return errorResponse('Upstream model asset unavailable', 502);
+  }
+  if (!upstreamResponse.body) return errorResponse('Upstream returned no body', 502);
+
+  const declaredLength = upstreamResponse.headers.get('Content-Length');
+  if (declaredLength !== null) {
+    const parsedLength = Number(declaredLength);
+    if (!Number.isSafeInteger(parsedLength) || parsedLength < 0) {
+      return errorResponse('Upstream returned an invalid content length', 502);
+    }
+    if (parsedLength > maxObjectSize) {
+      return errorResponse('Upstream object exceeds the size limit', 413);
+    }
+    if (parsedLength !== entry.bytes) {
+      logError(
+        'model_upstream_size_mismatch',
+        key,
+        new Error(`expected ${entry.bytes}, received ${parsedLength}`),
       );
+      return errorResponse('Upstream model asset failed verification', 502);
     }
-    if (!upstreamRes.ok) {
-      return new Response(`Upstream ${upstreamRes.status}: ${upstreamRes.statusText}`, {
-        status: upstreamRes.status,
-      });
+  }
+
+  const contentType = upstreamResponse.headers.get('Content-Type') ?? contentTypeFor(key);
+  const stagingKey = `${STAGING_PREFIX}${entry.sha256}/${crypto.randomUUID()}`;
+
+  try {
+    const stagedDigest = await stageAndHash(
+      env.MODELS,
+      stagingKey,
+      upstreamResponse.body,
+      contentType,
+      Math.min(maxObjectSize, entry.bytes),
+    );
+    if (stagedDigest.bytes !== entry.bytes || stagedDigest.sha256 !== entry.sha256) {
+      logError(
+        'model_upstream_digest_mismatch',
+        key,
+        new Error(`received ${stagedDigest.bytes} bytes with SHA-256 ${stagedDigest.sha256}`),
+      );
+      return errorResponse('Upstream model asset failed verification', 502);
     }
 
-    // Size cap. If Content-Length is missing or above the limit, reject
-    // before we stream and write.
-    const cl = upstreamRes.headers.get('Content-Length');
-    if (cl) {
-      const declared = Number.parseInt(cl, 10);
-      if (Number.isFinite(declared) && declared > MAX_OBJECT_SIZE) {
-        return new Response(`Upstream object exceeds size cap (${declared} bytes)`, {
-          status: 413,
-        });
+    const stagedObject = await env.MODELS.get(stagingKey);
+    if (!stagedObject || stagedObject.size !== entry.bytes) {
+      logError('model_staging_read_failed', key);
+      return errorResponse('Model cache staging failed', 502);
+    }
+
+    await env.MODELS.put(key, stagedObject.body, {
+      httpMetadata: { contentType },
+      customMetadata: { sha256: entry.sha256 },
+    });
+
+    const promoted = await env.MODELS.get(key);
+    if (!promoted || !verifiedObject(promoted, entry)) {
+      await env.MODELS.delete(key).catch(() => undefined);
+      logError('model_cache_promotion_failed', key);
+      return errorResponse('Model cache promotion failed', 502);
+    }
+    return promoted;
+  } catch (error) {
+    logError('model_verification_failed', key, error);
+    return errorResponse('Upstream model asset failed verification', 502);
+  } finally {
+    await env.MODELS.delete(stagingKey).catch((error: unknown) => {
+      logError('model_staging_cleanup_failed', key, error);
+    });
+  }
+}
+
+export function createModelWorker(config: WorkerConfig = DEFAULT_CONFIG): ModelWorker {
+  return {
+    async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: BASE_HEADERS });
       }
-    }
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return errorResponse('Method Not Allowed', 405, { Allow: 'GET, HEAD, OPTIONS' });
+      }
 
-    const contentType = upstreamRes.headers.get('Content-Type') ?? contentTypeFor(key);
+      const key = canonicalKey(new URL(request.url).pathname);
+      if (key === '') return errorResponse('Not Found', 404);
+      if (key === null) {
+        return errorResponse('Forbidden — path is not canonical', 403);
+      }
 
-    if (!upstreamRes.body) {
-      return new Response('Upstream had no body', { status: 502 });
-    }
+      const entry = config.manifest[key];
+      const route = routeRequest(key, config);
+      if (!entry || !route || !/^[0-9a-f]{64}$/.test(entry.sha256)) {
+        return errorResponse('Forbidden — path is not in the verified model manifest', 403);
+      }
+      if (
+        !Number.isSafeInteger(entry.bytes) ||
+        entry.bytes < 0 ||
+        entry.bytes > config.maxObjectSize
+      ) {
+        logError('model_manifest_entry_invalid', key);
+        return errorResponse('Model manifest entry is invalid', 500);
+      }
 
-    // Tee the upstream body: one branch goes to the client (size-enforced),
-    // the other is consumed by hashAndForwardStreaming to compute SHA-256
-    // without buffering — no memory cap, all model sizes are verified.
-    const [returnStream, hashInputBranch] = upstreamRes.body.tee();
-    const returnStreamCapped = enforceSize(returnStream, MAX_OBJECT_SIZE);
+      let object = await env.MODELS.get(key);
+      let cacheStatus: 'hit' | 'miss' = 'hit';
+      if (object && !verifiedObject(object, entry)) {
+        await env.MODELS.delete(key);
+        object = null;
+      }
 
-    const { stream: hashForwardStream, digest: digestPromise } = hashAndForwardStreaming(
-      enforceSize(hashInputBranch, MAX_OBJECT_SIZE),
-    );
+      if (!object) {
+        cacheStatus = 'miss';
+        const fetched = await fetchAndPromote(key, route, entry, env, config.maxObjectSize);
+        if (fetched instanceof Response) return fetched;
+        object = fetched;
+      }
 
-    ctx.waitUntil(
-      (async () => {
-        // Stream the hash branch DIRECTLY to R2 — R2.put accepts a
-        // ReadableStream and uploads chunked, so the bytes never
-        // accumulate in the worker's 128 MB heap. Previously this path
-        // collected every chunk into an array and merged into a single
-        // Uint8Array, which would OOM the worker for any model >~60 MB
-        // (chunks + merged ≈ 2× file size). The streaming put has no
-        // memory ceiling.
-        //
-        // Ordering: R2.put consumes the stream as it flows; the
-        // DigestStream's tee branch is independently consumed. Both
-        // must complete for the digest to resolve and the R2 object
-        // to land. We start the put, then await the digest, then
-        // await the put. If the hash mismatches the manifest, we
-        // delete the just-uploaded R2 object — there's a brief window
-        // where the bad bytes exist in R2, but R2 hits on the SAME
-        // key in that window are NOT possible because the worker has
-        // not returned to handle a second request yet (single-tenant
-        // event loop) and R2 reads after delete return null. Long-term
-        // cache poisoning is what this defends against; transient
-        // window during first-fetch is the documented trade-off.
-        const r2PutPromise = env.MODELS.put(key, hashForwardStream, {
-          httpMetadata: { contentType },
-        });
+      const headers = responseHeaders(key, entry, cacheStatus, object.httpMetadata?.contentType);
+      if (request.method === 'HEAD') return new Response(null, { headers });
+      return new Response(object.body, { headers });
+    },
+  };
+}
 
-        let hex: string;
-        try {
-          hex = await digestPromise;
-        } catch (err) {
-          console.error(`SHA-256 stream errored for ${key}:`, err);
-          // The R2 put may also error; try to delete defensively.
-          await env.MODELS.delete(key).catch(() => {});
-          return;
-        }
-
-        try {
-          await r2PutPromise;
-        } catch (err) {
-          console.error(`Failed to cache ${key} to R2:`, err);
-          return;
-        }
-
-        if (manifestEntry && hex !== manifestEntry.sha256) {
-          console.error(
-            `Manifest mismatch for ${key}: expected ${manifestEntry.sha256}, got ${hex}. Deleting just-cached R2 object.`,
-          );
-          await env.MODELS.delete(key).catch((err) => {
-            console.error(`Failed to delete poisoned ${key} from R2:`, err);
-          });
-        }
-      })(),
-    );
-
-    const headers = new Headers(CACHE_HEADERS);
-    headers.set('Content-Type', contentType);
-    headers.set('X-Wyreup-Cache', 'miss');
-    if (cl) headers.set('Content-Length', cl);
-    return new Response(returnStreamCapped, { headers });
-  },
-};
+export default createModelWorker();

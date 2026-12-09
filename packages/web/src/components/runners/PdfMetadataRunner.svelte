@@ -110,7 +110,7 @@
 </script>
 
 <div class="runner">
-  <DropZone accept={tool.input.accept} multiple={false} bind:files bind:error={dropError} on:files={onFiles} />
+  <DropZone accept={tool.input.accept} sizeLimit={tool.input.sizeLimit} multiple={false} bind:files bind:error={dropError} on:files={onFiles} />
   <ParamsForm defaults={tool.defaults} paramSchema={tool.paramSchema} bind:params on:change={(e) => { params = e.detail; }} />
 
   {#if state !== 'running'}

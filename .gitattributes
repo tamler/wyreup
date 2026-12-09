@@ -4,3 +4,4 @@
 *.tsx text
 *.js text
 *.mjs text
+packages/*/UPSTREAM.json text eol=lf

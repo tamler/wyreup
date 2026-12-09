@@ -130,6 +130,7 @@
   {#if requiresFile}
     <DropZone
       accept={tool.input.accept}
+      sizeLimit={tool.input.sizeLimit}
       multiple={tool.input.max !== 1}
       bind:files
       bind:error={dropError}

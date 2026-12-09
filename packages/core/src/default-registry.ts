@@ -1,4 +1,5 @@
 import { createRegistry, type ToolRegistry } from './registry.js';
+import { assertToolInputs } from './lib/input-validation.js';
 import { CURATED_CHAIN_SUGGESTIONS } from './chain/curated-suggestions.js';
 import { compress } from './tools/compress/index.js';
 import { convert } from './tools/convert/index.js';
@@ -570,7 +571,14 @@ export function createDefaultRegistry(): ToolRegistry {
   // Fill in curated next-step suggestions (phase-1 tool review) for tools
   // that don't declare their own. Copies, not mutations, so the tool
   // module singletons stay pristine for direct importers.
-  const tools = (defaultTools as ToolModule[]).map((t) => {
+  const tools = (defaultTools as ToolModule[]).map((sourceTool) => {
+    const t = {
+      ...sourceTool,
+      async run(inputs, params, ctx) {
+        assertToolInputs(inputs, sourceTool.input);
+        return sourceTool.run(inputs, params, ctx);
+      },
+    } satisfies ToolModule;
     if (t.chainSuggestions?.length) return t;
     const curated = CURATED_CHAIN_SUGGESTIONS[t.id];
     return curated?.length ? { ...t, chainSuggestions: [...curated] } : t;

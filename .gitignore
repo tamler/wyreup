@@ -50,3 +50,8 @@ pnpm-debug.log*
 .wrangler/
 wrangler.toml.local
 .cache/
+artifacts/
+
+# Reproducible upstream runtime artifacts (integrity-pinned generators)
+packages/*/vendor/
+packages/*/.runtime-build-*/

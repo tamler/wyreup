@@ -1,24 +1,28 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "eslint.config.js",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "pnpm-lock.yaml",
+    "tools/build-runtime.mjs",
+    "tools/build-exceljs.mjs"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".astro/**"],
-      "inputs": ["src/**", "package.json", "tsconfig.json"]
+      "outputs": ["dist/**", ".astro/**", "vendor/**"]
     },
     "test": {
       "dependsOn": ["^build"],
-      "outputs": ["coverage/**"],
-      "inputs": ["src/**", "test/**", "package.json"]
+      "outputs": []
     },
     "lint": {
-      "outputs": [],
-      "inputs": ["src/**", "test/**", "package.json"]
+      "outputs": []
     },
     "typecheck": {
       "dependsOn": ["^build"],
-      "outputs": [],
-      "inputs": ["src/**", "test/**", "tsconfig.json"]
+      "outputs": []
     },
     "dev": {
       "cache": false,

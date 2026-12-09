@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { setModelCdn, getModelCdn, modelUrl } from '../../src/lib/model-cdn.js';
 
 describe('model-cdn', () => {
@@ -53,5 +53,16 @@ describe('model-cdn', () => {
     setModelCdn('https://models.example.com');
     setModelCdn();
     expect(getModelCdn()).toBe(null);
+  });
+
+  it('restores the Transformers.js default host after reset', async () => {
+    const { env } = await import('@wyreup/transformers');
+    const originalHost = env.remoteHost;
+
+    setModelCdn('https://models.example.com');
+    await vi.waitFor(() => expect(env.remoteHost).toBe('https://models.example.com'));
+
+    setModelCdn(null);
+    await vi.waitFor(() => expect(env.remoteHost).toBe(originalHost));
   });
 });

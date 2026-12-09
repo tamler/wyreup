@@ -1,6 +1,11 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import type { ParamFieldSchema } from '@wyreup/core';
+  import {
+    buildInitialParams,
+    buildParamEntries,
+    initialValueForSchema,
+  } from './paramsForm';
 
   export let defaults: Record<string, unknown> = {};
   export let params: Record<string, unknown> = {};
@@ -8,10 +13,12 @@
 
   const dispatch = createEventDispatcher<{ change: Record<string, unknown> }>();
 
-  // Initialize params from defaults
+  // Initialize defaults plus schema-only fields (password/passphrase fields
+  // are intentionally omitted from defaults so secrets are never prefilled).
   $: {
-    if (Object.keys(params).length === 0 && Object.keys(defaults).length > 0) {
-      params = { ...defaults };
+    const initial = buildInitialParams(defaults, paramSchema);
+    if (Object.keys(initial).some((key) => !(key in params))) {
+      params = { ...initial, ...params };
     }
   }
 
@@ -34,7 +41,7 @@
 
   function handleNumber(key: string, e: Event) {
     const v = parseFloat((e.target as HTMLInputElement).value);
-    handleChange(key, isNaN(v) ? defaults[key] : v);
+    handleChange(key, isNaN(v) ? fallbackValue(key) : v);
   }
 
   function handleString(key: string, e: Event) {
@@ -54,8 +61,9 @@
 
   function handleSelect(key: string, e: Event) {
     const v = (e.target as HTMLSelectElement).value;
-    const def = defaults[key];
-    const newValue: unknown = typeof def === 'number' ? parseFloat(v) : v;
+    const schema = paramSchema?.[key];
+    const options = schema?.type === 'enum' ? effectiveOptions(schema, params, defaults) : [];
+    const newValue: unknown = options.find((option) => String(option.value) === v)?.value ?? v;
     let next: Record<string, unknown> = { ...params, [key]: newValue };
 
     // Cascading enums: if any other field's options depend on `key`, and
@@ -99,12 +107,13 @@
 
   function handleRange(key: string, e: Event) {
     const v = parseFloat((e.target as HTMLInputElement).value);
-    handleChange(key, isNaN(v) ? defaults[key] : v);
+    handleChange(key, isNaN(v) ? fallbackValue(key) : v);
   }
 
   function handleMultiEnum(key: string, option: string, e: Event) {
     const checked = (e.target as HTMLInputElement).checked;
-    const current = (params[key] ?? defaults[key]) as string[];
+    const value = params[key] ?? defaults[key];
+    const current = Array.isArray(value) ? value : [];
     const next = checked
       ? [...current.filter((v) => v !== option), option]
       : current.filter((v) => v !== option);
@@ -122,7 +131,13 @@
 
   let jsonErrors: Record<string, string> = {};
 
-  $: entries = Object.entries(defaults);
+  $: entries = buildParamEntries(defaults, paramSchema);
+
+  function fallbackValue(key: string): unknown {
+    if (key in defaults) return defaults[key];
+    const schema = paramSchema?.[key];
+    return schema ? initialValueForSchema(schema) : undefined;
+  }
 
   function getFieldId(key: string) {
     return `param-${key}`;
@@ -261,7 +276,8 @@
               <input
                 id={fieldId}
                 class="param-input"
-                type="text"
+                type={schema.secret ? 'password' : 'text'}
+                autocomplete={schema.secret ? 'off' : undefined}
                 value={String(current)}
                 placeholder={schema.placeholder ?? ''}
                 aria-describedby={schema.help ? helpId : undefined}

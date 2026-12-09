@@ -129,6 +129,7 @@
   {#if files.length === 0}
     <DropZone
       accept={tool.input.accept}
+      sizeLimit={tool.input.sizeLimit}
       multiple={true}
       bind:files
       bind:error={dropError}

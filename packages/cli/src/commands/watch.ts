@@ -29,6 +29,11 @@ export interface WatchOptions {
   maxFiles?: number;
 }
 
+export interface WatchHandle {
+  /** Stop accepting events, drain queued work, and release signal listeners. */
+  stop(): Promise<void>;
+}
+
 interface ToolbeltChainStep {
   toolId: string;
   params: Record<string, unknown>;
@@ -161,7 +166,7 @@ class WorkQueue {
 
 // ──── runner ──────────────────────────────────────────────────────────────────
 
-export async function executeWatch(watchPath: string, opts: WatchOptions): Promise<void> {
+export async function executeWatch(watchPath: string, opts: WatchOptions): Promise<WatchHandle> {
   // Resolve chain
   let rawSteps = '';
   if (opts.fromKit) {
@@ -281,21 +286,28 @@ export async function executeWatch(watchPath: string, opts: WatchOptions): Promi
 
   // ──── graceful shutdown (defined early so handleFile can call it) ─────────
 
-  const shutdown = async (): Promise<void> => {
-    if (aborting) return;
+  let shutdownPromise: Promise<void> | null = null;
+
+  const shutdown = (exitProcess: boolean): Promise<void> => {
+    if (shutdownPromise) return shutdownPromise;
     aborting = true;
-    log(`shutting down — draining ${queue.size()} in-flight…`);
-    // Close the watcher first so no new events arrive. Don't abort the
-    // signal here — in-flight work should finish naturally. (SIGINT is a
-    // separate path that does abort.)
-    if (watcherRef.current) await watcherRef.current.close();
-    await queue.drain();
-    log(`done. processed=${processed} failed=${failed} skipped=${skipped}`);
-    process.exit(0);
+    shutdownPromise = (async () => {
+      log(`shutting down — draining ${queue.size()} in-flight…`);
+      // Close the watcher first so no new events arrive. Don't abort the
+      // signal here — in-flight work should finish naturally. (SIGINT is a
+      // separate path that does abort.)
+      if (watcherRef.current) await watcherRef.current.close();
+      await queue.drain();
+      process.off('SIGINT', onSigint);
+      process.off('SIGTERM', onSigterm);
+      log(`done. processed=${processed} failed=${failed} skipped=${skipped}`);
+      if (exitProcess) process.exit(0);
+    })();
+    return shutdownPromise;
   };
 
   const triggerShutdown = (): void => {
-    void shutdown();
+    void shutdown(true);
   };
 
   // ──── handle one file event ────────────────────────────────────────────────
@@ -418,17 +430,25 @@ export async function executeWatch(watchPath: string, opts: WatchOptions): Promi
     log(`watcher error: ${err instanceof Error ? err.message : String(err)}`);
   });
 
-  const sigShutdown = async () => {
+  async function sigShutdown() {
     // Same as shutdown but also aborts in-flight work, so Ctrl-C is snappy.
     if (aborting) return;
     ac.abort();
-    await shutdown();
-  };
+    await shutdown(true);
+  }
 
-  process.on('SIGINT', () => {
+  function onSigint() {
     void sigShutdown();
-  });
-  process.on('SIGTERM', () => {
+  }
+
+  function onSigterm() {
     void sigShutdown();
-  });
+  }
+
+  process.on('SIGINT', onSigint);
+  process.on('SIGTERM', onSigterm);
+
+  return {
+    stop: () => shutdown(false),
+  };
 }

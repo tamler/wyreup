@@ -1,17 +1,13 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
-import AstroPWA from '@vite-pwa/astro';
+import wyreupPwa from './scripts/pwa.mjs';
 
 export default defineConfig({
   site: 'https://wyreup.com',
   output: 'static',
   integrations: [
     svelte(),
-    AstroPWA({
-      registerType: 'autoUpdate',
-      strategies: 'injectManifest',
-      srcDir: 'src',
-      filename: 'sw.ts',
+    wyreupPwa({
       manifest: {
         // Stable identity that survives reinstalls and start_url changes.
         // The PWA spec recommends an `id` so the browser can recognize
@@ -117,7 +113,6 @@ export default defineConfig({
         // Raise the limit above the 25 MB ort-wasm file so the build doesn't error
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
       },
-      devOptions: { enabled: false },
     }),
   ],
   build: {
