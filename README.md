@@ -115,6 +115,8 @@ Wyreup offers free browser and local tools. Hosted inference, account signup and
 
 Browser model downloads from `models.wyreup.com` support inference on your device. The domain-registration lookup remains a disclosed public network request. Neither performs hosted AI inference. The site has no email signup or cross-product promotion.
 
+The model proxy serves assets under approved Hugging Face model revisions and pinned runtime paths. It rejects ambiguous file paths before reading its cache and checks that the upstream URL preserves the authorized path.
+
 The matching CLI patch updates the installer's integrity pins for the current skill documents. Upgrade the CLI before installing that guidance; older clients reject changed documents rather than install unverified instructions. Existing local tool commands remain available.
 
 Existing database records and historical migration files are preserved. A new migration sets the old service switch to disabled as defense in depth; database state cannot re-enable retired routes. The release procedure and relevant checks are documented in [free-only service retirement](./docs/free-only-service.md).

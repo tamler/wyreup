@@ -88,29 +88,55 @@ const MAX_OBJECT_SIZE = 1.5 * 1024 * 1024 * 1024;
 
 // ── Routing ────────────────────────────────────────────────────────────────
 
-interface RouteMatch {
-  upstreamUrl: string;
+/** Inspect the spelling exposed by Request before another URL parse can collapse segments. */
+function assetKey(requestUrl: string): string | null {
+  const path = /^https?:\/\/[^/\\?#]+(?:\/([^?#]*))?(?:[?#]|$)/i.exec(requestUrl);
+  if (!path) return null;
+  if (!path[1]) return '';
+
+  try {
+    const segments = path[1].split('/').map((part) => decodeURIComponent(part));
+    for (const part of segments) {
+      // Model filenames may include spaces and Unicode. Reject delimiters,
+      // residual escapes, empty segments and dot segments after one decode.
+      const folded = part.normalize('NFKC');
+      if (!part || folded === '.' || folded === '..' || /[/\\%?#;\p{Cc}]/u.test(folded)) {
+        return null;
+      }
+    }
+    return segments.join('/');
+  } catch {
+    return null; // Malformed percent encoding.
+  }
 }
 
-function routeRequest(key: string): RouteMatch | null {
+function allowedBase(key: string): string | null {
   // HuggingFace shape: {owner}/{model}/resolve/main/{file...}
   // Anchor with `^` and pin revision to `main` so an attacker can't
   // multiply R2 storage by requesting every historical commit of an
   // allowed model. transformers.js requests `main` by default.
   const hf = key.match(/^([^/]+\/[^/]+)\/resolve\/main\/.+$/);
   if (hf && hf[1] !== undefined && ALLOWED_HF_MODELS.has(hf[1])) {
-    return { upstreamUrl: `https://huggingface.co/${key}` };
+    return 'https://huggingface.co/';
   }
   for (const entry of ALLOWED_PREFIXES) {
     if (key.startsWith(entry.prefix) && key.length > entry.prefix.length) {
-      // Reject path traversal attempts (`..`, `//`). Belt-and-suspenders —
-      // CF and the upstreams normalise URLs, but a defense-in-depth check
-      // here means we never even initiate the fetch.
-      if (key.includes('..') || key.includes('//')) return null;
-      return { upstreamUrl: `${entry.upstreamBase}${key}` };
+      // Preserve the pinned CDNs' existing restriction on consecutive dots.
+      return key.includes('..') ? null : entry.upstreamBase;
     }
   }
   return null;
+}
+
+function upstreamUrl(key: string): string | null {
+  const base = allowedBase(key);
+  if (!base) return null;
+  const url = new URL(base);
+  const expectedPath = url.pathname + key;
+  url.pathname = expectedPath;
+  // Fetch the exact serialization checked here. Normalization must preserve
+  // the whole authorized key, including the model/revision or package/version.
+  return decodeURIComponent(url.pathname) === expectedPath ? url.href : null;
 }
 
 /** Abort upstream fetches that take longer than this. */
@@ -219,19 +245,18 @@ export default {
       return new Response('Method Not Allowed', { status: 405 });
     }
 
-    const url = new URL(request.url);
-    const key = decodeURIComponent(url.pathname.replace(/^\//, ''));
-    if (!key) {
+    const key = assetKey(request.url);
+    if (key === '') {
       return new Response('Not Found', { status: 404 });
     }
 
     // This namespace never enters the legacy stream-before-verify handler.
-    if (key.startsWith('onnxruntime-web@')) return pinnedRuntime(request, key, env.MODELS);
+    if (key?.startsWith('onnxruntime-web@')) return pinnedRuntime(request, key, env.MODELS);
 
     // Allowlist gate. Any path that doesn't match a known upstream is
     // refused before we touch R2 or talk to upstream.
-    const route = routeRequest(key);
-    if (!route) {
+    const upstream = key && upstreamUrl(key);
+    if (!key || !upstream) {
       return new Response('Forbidden — path is not on the allowed model list', {
         status: 403,
         headers: { 'Cache-Control': 'public, max-age=300' },
@@ -262,7 +287,7 @@ export default {
     // 2) R2 miss — fetch the matching upstream and stream the response.
     let upstreamRes: Response;
     try {
-      upstreamRes = await fetch(route.upstreamUrl, {
+      upstreamRes = await fetch(upstream, {
         cf: { cacheTtl: 0 },
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       });
