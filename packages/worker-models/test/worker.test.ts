@@ -142,6 +142,61 @@ describe('worker-models security', () => {
     expect(res.status).toBe(403);
   });
 
+  const assetRoots = ['Xenova/whisper-tiny/resolve/main/', '@ffmpeg/core-mt@0.12.6/dist/esm/'];
+
+  it.each(assetRoots)('rejects ambiguous file names before any I/O under %s', async (root) => {
+    const bucket = makeBucket();
+    const get = vi.spyOn(bucket, 'get');
+    const put = vi.spyOn(bucket, 'put');
+    const upstream = vi.fn(() => Promise.resolve(new Response(null, { status: 404 })));
+    vi.stubGlobal('fetch', upstream);
+    for (const name of [
+      'sub%2Ffile.bin',
+      'sub%252Ffile.bin',
+      'sub%5Cfile.bin',
+      'sub//file.bin',
+      'sub/%2e%2e/file.bin',
+      'sub/%252e/file.bin',
+      'sub/../file.bin',
+      'sub/./file.bin',
+      'sub\\file.bin',
+      'file%3Fv.bin',
+      'file%23v.bin',
+      'file%00.bin',
+      'file%09.bin',
+      'file%ZZ.bin',
+      'sub%EF%BC%8Ffile.bin',
+    ]) {
+      const url = `https://worker.test/${root}${name}`;
+      const request = new Request(url);
+      // Also cover runtimes that expose the original spelling to the handler.
+      if (request.url !== url) Object.defineProperty(request, 'url', { value: url });
+      expect((await worker.fetch(request, { MODELS: bucket }, makeCtx())).status, name).toBe(403);
+    }
+    expect(get).not.toHaveBeenCalled();
+    expect(put).not.toHaveBeenCalled();
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
+  it('uses the authorized nested filename in both R2 and the upstream URL', async () => {
+    const root = 'Xenova/whisper-tiny/resolve/main/';
+    const bucket = makeBucket();
+    const get = vi.spyOn(bucket, 'get');
+    const upstream = vi.fn(() => Promise.resolve(new Response('model')));
+    vi.stubGlobal('fetch', upstream);
+    const response = await worker.fetch(
+      new Request(`https://worker.test/${root}onnx/tiny%20mod%C3%A8le[1].bin?v=1`),
+      { MODELS: bucket },
+      makeCtx(),
+    );
+    expect(response.status).toBe(200);
+    expect(get).toHaveBeenCalledWith(root + 'onnx/tiny modèle[1].bin');
+    expect(upstream).toHaveBeenCalledWith(
+      `https://huggingface.co/${root}onnx/tiny%20mod%C3%A8le[1].bin`,
+      expect.anything(),
+    );
+  });
+
   it('serves R2 hits with cache headers and X-Wyreup-Cache: hit', async () => {
     const body = new Response('cached').body!;
     const hits = new Map([
