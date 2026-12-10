@@ -15,6 +15,13 @@ const { version } = JSON.parse(
 };
 
 const define = { __WYREUP_CORE_VERSION__: JSON.stringify(version) };
+const noExternal = [
+  /^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/,
+  /^svgo(?:\/|$)/,
+  'entities',
+];
+// Use SVGO's platform-neutral optimizer so both builds bundle the workspace-resolved parser.
+const alias = { svgo: 'svgo/lib/svgo.js' };
 
 export default defineConfig([
   // Browser build — uses browser runtime adapter.
@@ -31,7 +38,10 @@ export default defineConfig([
       'file-worker': 'src/utilities/file-worker-browser.ts',
       'bank-pdf-worker': 'src/utilities/bank-pdf-worker.ts',
     },
-    noExternal: [/^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/],
+    noExternal,
+    esbuildOptions(options) {
+      options.alias = { ...options.alias, ...alias };
+    },
     format: ['esm'],
     dts: true,
     outDir: 'dist/browser',
@@ -49,7 +59,10 @@ export default defineConfig([
       execution: 'src/execution.ts',
       'file-worker': 'src/utilities/file-worker-node.ts',
     },
-    noExternal: [/^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/],
+    noExternal,
+    esbuildOptions(options) {
+      options.alias = { ...options.alias, ...alias };
+    },
     format: ['esm', 'cjs'],
     dts: true,
     outDir: 'dist/node',

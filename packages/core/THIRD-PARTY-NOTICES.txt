@@ -21,3 +21,11 @@ Apache License, Version 2.0
 The complete upstream license and copyright notice, and the attribution for
 Wyreup's local legacy/build/pdf.mjs error-handling modification, are included
 in licenses/pdfjs-dist@6.4.299/.
+
+SVGO 3.3.5
+https://github.com/svg/svgo/tree/v3.3.5
+MIT
+
+The upstream license texts for SVGO and its bundled dependencies, including
+css-select 5.2.2 and css-what 8.1.0, are in licenses/svgo@3.3.5/LICENSES.txt.
+The license for entities 4.5.0 is included above.

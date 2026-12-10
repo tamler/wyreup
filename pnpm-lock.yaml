@@ -343,9 +343,6 @@ importers:
       sql-formatter:
         specifier: ^15.9.0
         version: 15.9.0
-      svgo:
-        specifier: ^3.3.5
-        version: 3.3.5
       terser:
         specifier: 5.51.4
         version: 5.51.4
@@ -374,6 +371,9 @@ importers:
       '@types/turndown':
         specifier: ^5.0.6
         version: 5.0.6
+      svgo:
+        specifier: ^3.3.5
+        version: 3.3.5
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(postcss@8.5.33)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
