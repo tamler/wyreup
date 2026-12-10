@@ -75,6 +75,7 @@
     "@huggingface/transformers": "^4.3.1",
     "@types/js-yaml": "^4.0.9",
     "@types/turndown": "^5.0.6",
+    "svgo": "^3.3.5",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
@@ -136,7 +137,6 @@
     "shpjs": "^6.2.0",
     "smol-toml": "^1.9.0",
     "sql-formatter": "^15.9.0",
-    "svgo": "^3.3.5",
     "tesseract.js": "^7.0.0",
     "terser": "5.51.4",
     "tr46": "6.0.0",

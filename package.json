@@ -58,6 +58,7 @@
   },
   "pnpm": {
     "overrides": {
+      "css-what": "8.1.0",
       "astro@7.4.7>http-cache-semantics": "-",
       "jspdf>dompurify": "^3.5.0",
       "express-rate-limit>ip-address": "^10.7.4",
