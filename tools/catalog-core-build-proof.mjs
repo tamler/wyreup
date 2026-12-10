@@ -8,8 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXCLUDED = new Set(['node_modules', 'dist', '.turbo', '.tsup', '.cache', '.vite', '.vite-temp', '.astro']);
-// Coordinator adjudicated the Node PDF.js worker bundling change in PR 124.
-const CONFIG_SHA = '3419bc761d565b77791e7843d8141700d22f1443274917c9349b1c0d550d5219';
+// PR 139 retains PDF.js worker bundling and adds SVGO and entities bundling
+// with an esbuild alias to SVGO's platform-neutral optimizer in both builds.
+const CONFIG_SHA = 'aadea6e6f3c3692b30589bd18ea3665e5d3c09f7354c5723b48e21ffdc8c7e42';
+const BUNDLED_SPECIFIERS = [/^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/, /^svgo(?:\/|$)/, /^entities$/];
+const COMPILER_ALIASES = new Map([['svgo', 'svgo/lib/svgo.js']]);
 const inside = (root, file) => file === root || file.startsWith(root + path.sep);
 const order = (a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -17,6 +20,15 @@ const missing = (error) => ['ENOENT', 'ENOTDIR'].includes(error?.code);
 const builtin = new Set(builtinModules.flatMap((name) => [name, 'node:' + name]));
 const executedLifecycles = new WeakMap();
 const GENERATED_REQUIRE_HELPER = "var __require = /* @__PURE__ */ ((x) => typeof require !== \"undefined\" ? require : typeof Proxy !== \"undefined\" ? new Proxy(x, {\n  get: (a, b) => (typeof require !== \"undefined\" ? require : a)[b]\n}) : x)(function(x) {\n  if (typeof require !== \"undefined\") return require.apply(this, arguments);\n  throw Error('Dynamic require of \"' + x + '\" is not supported');\n});\n\nexport { __require };";
+// Exact emitted esbuild 0.28.2 CommonJS interop helper for the SVGO recipe.
+const GENERATED_SVGO_HELPER_SHA = '675f1462d3658cc83358f5671ebffdbdfb0f5c9d6f3dcc3c2366f4f1cecd200c';
+const BUNDLED_MAP_ROOTS = new Map([
+  ['css-what@8.1.0', ['']],
+  ['entities@4.5.0', ['61afd4701eaa736978b13c7351cd3de9a96b04bc']],
+  ['css-select@5.2.2', ['93caad96c807da1d48f08166ef14cf26916b9364', 'b3f14ecdb644827d0a7ea8f441abe2063c7ce2e7']],
+  ['domutils@3.2.2', ['0ab8bcf1ecfc70dfc93291a4cb2496578ac25e9c']],
+  ['nth-check@2.1.1', ['639fd2a4000b69f82350aad8c34cb43f77e483ba']],
+]);
 const GENERATED_WRAPPER_BINDINGS = new Map([
   ['packages/core/src/lib/excel.ts', ['addAOAToSheet', 'addObjectsToSheet', 'addWorksheet', 'getSheet', 'newWorkbook', 'readWorkbook', 'sheetNames', 'sheetToAOA', 'sheetToCsv', 'sheetToObjects', 'writeWorkbookBuffer']],
   ['packages/core/src/lib/pdf-ranges.ts', ['parseRangeSpec']],
@@ -395,7 +407,7 @@ async function dependencyContext(root, ownedRoot, deadlineAt) {
   return { owners, links, resolutions, nativeBranches, tsupBin, ts, addTool, deadlineAt, logicalDirectories };
 }
 
-function recipe(ts, bytes, packageBytes) {
+export function recipe(ts, bytes, packageBytes) {
   assert.equal(hash(bytes), CONFIG_SHA, 'Unknown compiler recipe requires adjudication.');
   const packageMetadata = JSON.parse(packageBytes.toString('utf8'));
   assert.equal(packageMetadata.scripts?.build, 'tsup');
@@ -519,12 +531,29 @@ async function resolveBare(specifier, importer, platform, kind) {
   return file;
 }
 
-async function deriveGraphs(root, ownedRoot, specification, dependencies, sourceInputs) {
+async function resolveRelative(specifier, importer, platform) {
+  const file = await resolveLocal(path.resolve(path.dirname(importer), specifier));
+  const match = platform === 'browser' && file.match(/^(.+[/\\]node_modules[/\\](?:css-tree|csso))[/\\](cjs[/\\](?:data|version)\.cjs)$/);
+  if (!match) return file;
+  const [, owner, relative] = match;
+  const { name, version, browser } = JSON.parse(await readFile(path.join(owner, 'package.json'), 'utf8'));
+  const replacement = './dist/' + path.basename(file);
+  const approved = name === 'css-tree' && ['2.2.1', '2.3.1'].includes(version)
+    || name === 'csso' && version === '5.0.5' && path.basename(file) === 'version.cjs';
+  assert(approved && browser?.['./' + relative.split(path.sep).join('/')] === replacement, 'Unreviewed bundled browser remapping: ' + file);
+  const selected = await resolveLocal(path.join(owner, replacement));
+  assert(inside(owner, selected), 'Escaping bundled browser remapping.');
+  return selected;
+}
+
+export async function deriveGraphs(root, ownedRoot, specification, dependencies, sourceInputs) {
   const sourceFiles = new Map(sourceInputs.map((item) => [path.join(root, item.path), item]));
   const copiedCore = path.join(ownedRoot, 'packages/core');
   const external = new Set([...Object.keys(specification.packageMetadata.dependencies ?? {}), ...Object.keys(specification.packageMetadata.peerDependencies ?? {})]);
   const graphs = [];
   const inputMaps = new Map();
+  const bundledMapOrigins = new Map();
+  const examinedMaps = new Set();
   const resolutionEdges = [];
   for (const config of specification.configurations) {
     for (const entry of config.entries) {
@@ -559,22 +588,55 @@ async function deriveGraphs(root, ownedRoot, specification, dependencies, source
             assert(text.includes('if (intentState.opListReadCapability) {\n          intentState.opListReadCapability.reject(reason);\n        }\n        if (intentState.operatorList)'));
             assert(text.includes('} else if (!intentState.opListReadCapability) {\n          throw reason;'));
           }
+        } else if (!examinedMaps.has(filename) && /[/\\]node_modules[/\\](?:css-what|entities|css-select|domutils|nth-check)[/\\]/.test(filename)) {
+          examinedMaps.add(filename);
+          const owner = await packageOwner(filename);
+          const { name, version } = JSON.parse(await readFile(path.join(owner, 'package.json'), 'utf8'));
+          const roots = BUNDLED_MAP_ROOTS.get(name + '@' + version);
+          assert(roots, 'Unreviewed bundled dependency map owner: ' + name + '@' + version);
+          const sourceMappingURL = '//# sourceMappingURL=' + path.basename(filename) + '.map';
+          assert.equal(text.trimEnd().split(/\r?\n/).at(-1), sourceMappingURL, 'Unsupported bundled dependency mappingURL: ' + filename);
+          const mapPath = await dependencies.addTool(filename + '.map');
+          const map = JSON.parse(await readFile(mapPath, 'utf8'));
+          assert(map.version === 3 && map.file === path.basename(filename) && map.sources?.length === 1
+            && Array.isArray(map.sources) && !Object.hasOwn(map, 'sourcesContent'), 'Unsupported bundled dependency map: ' + mapPath);
+          const rawSource = map.sources[0];
+          const record = { module: await pin(filename), inputMap: await pin(mapPath), sourceMappingURL, sourceIndex: 0, rawSource };
+          let origin;
+          if (name === 'css-what') {
+            assert.equal(map.sourceRoot, '');
+            assert(/^\.\.\/src\/[\w-]+\.ts$/.test(rawSource), 'Unsupported bundled physical source: ' + rawSource);
+            origin = await realpath(path.resolve(path.dirname(mapPath), rawSource));
+            assert(inside(path.join(owner, 'src'), origin), 'Escaping bundled physical source: ' + origin);
+            await dependencies.addTool(origin);
+            record.source = await pin(origin);
+          } else {
+            assert(roots.some(revision => map.sourceRoot === 'https://raw.githubusercontent.com/fb55/' + name + '/' + revision + '/src/'), 'Unsupported bundled remote source root: ' + map.sourceRoot);
+            assert(/^(?:[\w-]+\/)*[\w-]+\.ts$/.test(rawSource), 'Unsupported bundled remote source: ' + rawSource);
+            origin = map.sourceRoot + rawSource;
+          }
+          const candidates = bundledMapOrigins.get(origin) ?? [];
+          candidates.push(record);
+          bundledMapOrigins.set(origin, candidates);
         }
         for (const edge of imports(dependencies.ts, filename, text)) {
           if (edge.kind === 'runtime-only-expression') { runtime.push({ input: filename, ...edge }); continue; }
           const specifier = edge.specifier;
           if (builtin.has(specifier)) { resolutionEdges.push({ input: filename, ...edge, platform: config.platform, disposition: 'runtime-builtin' }); continue; }
           const packageName = specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
-          // Both approved recipes inline the main module and worker. Visit each
-          // reached module so its actual byte-pinned input map stays root-local.
-          const noExternal = /^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/;
-          if (!specifier.startsWith('.') && external.has(packageName) && !noExternal.test(specifier)) {
+          if (!specifier.startsWith('.') && external.has(packageName) && !BUNDLED_SPECIFIERS.some(pattern => pattern.test(specifier))) {
             resolutionEdges.push({ input: filename, ...edge, platform: config.platform, disposition: 'declared-external-not-inlined' });
             continue;
           }
           let resolved;
           if (config.platform === 'node' && ['./file-job-platform.js', './bank-pdf-platform.js'].includes(specifier)) resolved = path.join(copiedCore, 'src/utilities', specifier === './file-job-platform.js' ? 'file-job-node.ts' : 'bank-pdf-node.ts');
-          else resolved = specifier.startsWith('.') ? await resolveLocal(path.resolve(path.dirname(filename), specifier)) : await resolveBare(specifier, filename, config.platform, edge.kind);
+          else if (specifier.startsWith('.')) resolved = await resolveRelative(specifier, filename, config.platform);
+          else {
+            const alias = COMPILER_ALIASES.get(packageName);
+            // esbuild resolves alias replacements from its working directory.
+            resolved = await resolveBare(alias ? alias + specifier.slice(packageName.length) : specifier,
+              alias ? path.join(copiedCore, 'package.json') : filename, config.platform, edge.kind);
+          }
           resolutionEdges.push({ input: filename, ...edge, platform: config.platform, resolved, disposition: 'accounted-literal-input' });
           await visit(resolved);
         }
@@ -583,7 +645,7 @@ async function deriveGraphs(root, ownedRoot, specification, dependencies, source
       graphs.push({ platform: config.platform, entry: entry.name, files: [...files].sort(), runtime });
     }
   }
-  return { graphs, inputMaps, resolutionEdges };
+  return { graphs, inputMaps, bundledMapOrigins, resolutionEdges };
 }
 function opaqueKey(raw, input) {
   assert(typeof raw === 'string' && raw.startsWith(input ? 'webpack://pdf.js/' : 'webpack:/pdf.js/'), 'Unsupported opaque origin.');
@@ -592,7 +654,7 @@ function opaqueKey(raw, input) {
   else assert(!raw.includes(' ') && !/%(?!20)/.test(raw), 'Output opaque encoding refused.');
   return path.posix.normalize(input ? raw.replaceAll(' ', '%20') : raw);
 }
-async function mapRelationships(ownedRoot, outputs, specification, dependencies, derived, sourceInputs) {
+export async function mapRelationships(ownedRoot, outputs, specification, dependencies, derived, sourceInputs) {
   const outputRoot = path.join(ownedRoot, 'packages/core/dist');
   const js = outputs.filter((item) => /\.(?:js|cjs)$/.test(item.path));
   const names = new Set(js.map((item) => item.path));
@@ -974,15 +1036,23 @@ async function mapRelationships(ownedRoot, outputs, specification, dependencies,
       continue;
     }
     assert.equal(map.version, 3);
-    assert(Array.isArray(map.sources) && Array.isArray(map.sourcesContent) && map.sources.length === map.sourcesContent.length && map.sources.length <= 10000, 'Incomplete output map.');
+    const bundledCandidates = (origin) => (derived.bundledMapOrigins.get(origin) ?? []).filter(candidate => eligibleFiles.has(candidate.module.path));
+    const remoteOnly = map.sourcesContent === undefined && Array.isArray(map.sources)
+      && map.sources.every(raw => typeof raw === 'string' && raw.startsWith('https://') && bundledCandidates(raw).length > 0);
+    assert(Array.isArray(map.sources) && map.sources.length <= 10000 && (remoteOnly
+      || Array.isArray(map.sourcesContent) && map.sources.length === map.sourcesContent.length), 'Incomplete output map: ' + item.path);
     assert(typeof map.sourceRoot === 'string' || map.sourceRoot === undefined);
     const sourceStart = ledger.length;
     for (let index = 0; index < map.sources.length; index++) {
       const rawSource = map.sources[index];
-      const content = map.sourcesContent[index];
+      const content = remoteOnly ? null : map.sourcesContent[index];
       assert(typeof rawSource === 'string' && (typeof content === 'string' || content === null));
       const common = { output: item.path, map: outputMapPin, sourceIndex: index, rawSource, sourceRoot: map.sourceRoot ?? null, eligibleEntries: [...roots].sort(), ...GENERATED_RELATION_LIMITS };
-      if (rawSource.startsWith('webpack:')) {
+      if (rawSource.startsWith('https://')) {
+        const candidates = bundledCandidates(rawSource);
+        assert(!map.sourceRoot && content === null && candidates.length > 0, 'Unmapped bundled remote source: ' + rawSource);
+        ledger.push({ ...common, descriptor: 'bundled-dependency-remote-map-v1', classification: 'remote identifier carried by eligible byte-pinned installed maps; upstream bytes and execution UNPROVEN', candidates });
+      } else if (rawSource.startsWith('webpack:')) {
         assert(!map.sourceRoot && typeof content === 'string', 'Unsupported opaque output root/content.');
         const key = opaqueKey(rawSource, false);
         const matches = [];
@@ -1001,6 +1071,16 @@ async function mapRelationships(ownedRoot, outputs, specification, dependencies,
         assert(!/^[A-Za-z][A-Za-z0-9+.-]*:/.test(rawSource) && !/[\0\\]/.test(rawSource), 'Unsupported virtual map source.');
         assert(!map.sourceRoot || !/^[A-Za-z][A-Za-z0-9+.-]*:/.test(map.sourceRoot), 'Unsupported physical sourceRoot.');
         const file = await realpath(path.resolve(path.dirname(mapPath), map.sourceRoot ?? '', rawSource));
+        const candidates = bundledCandidates(file);
+        if (candidates.length > 0) {
+          const actual = await pin(file);
+          assert.deepEqual(actual, toolFiles.get(file), 'Unpinned bundled physical map source.');
+          assert(candidates.every(candidate => candidate.source?.sha256 === actual.sha256 && candidate.source.bytes === actual.bytes), 'Bundled physical map input drift.');
+          assert(typeof content === 'string', 'Missing bundled physical map source content.');
+          assert.deepEqual(Buffer.from(content, 'utf8'), await readFile(file), 'Bundled physical map source content mismatch.');
+          ledger.push({ ...common, descriptor: 'bundled-dependency-physical-map-v1', classification: 'physical byte-pinned source of eligible installed maps; execution UNPROVEN', candidates });
+          continue;
+        }
         assert(eligibleFiles.has(file), 'Map source not in eligible input graph: ' + file);
         const actual = await pin(file);
         if (inside(path.join(ownedRoot, 'packages/core'), file)) {
@@ -1021,12 +1101,13 @@ async function mapRelationships(ownedRoot, outputs, specification, dependencies,
     const { item, roots, body } = candidate;
     if (GENERATED_ENTRY_SOURCES.has(item.path)) { wrappers.push(candidate); continue; }
     const source = parsed(item.path, body, 'Generated wrapper serialization refused: ' + item.path);
-    const first = source.statements[0];
-    const looksLikeHelper = first && dependencies.ts.isVariableStatement(first) && first.declarationList.declarations.some((declaration) => dependencies.ts.isIdentifier(declaration.name) && declaration.name.text === '__require');
-    if (body !== GENERATED_REQUIRE_HELPER && !looksLikeHelper) { wrappers.push(candidate); continue; }
-    assert.equal(body, GENERATED_REQUIRE_HELPER, 'Generated helper executable refused: ' + item.path);
+    const looksLikeHelper = source.statements.some(statement => dependencies.ts.isVariableStatement(statement)
+      && statement.declarationList.declarations.some(declaration => dependencies.ts.isIdentifier(declaration.name) && declaration.name.text === '__require'));
+    const svgoHelper = hash(body) === GENERATED_SVGO_HELPER_SHA;
+    if (body !== GENERATED_REQUIRE_HELPER && !looksLikeHelper && !svgoHelper) { wrappers.push(candidate); continue; }
+    assert(body === GENERATED_REQUIRE_HELPER || svgoHelper, 'Generated helper executable refused: ' + item.path);
     const context = await generatedSdk(item.path);
-    const record = { output: item.path, outputPin: await pin(path.join(outputRoot, item.path), undefined, dependencies.deadlineAt), map: candidate.map, descriptor: 'esbuild0282-require-runtime-compatible-v1', eligibleEntries: [...roots].sort(), classification: 'compiler-template-compatible helper; application physical origin NONE; actual compiler/runtime/Vite consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', ...GENERATED_RELATION_LIMITS, sdkContext: context };
+    const record = { output: item.path, outputPin: await pin(path.join(outputRoot, item.path), undefined, dependencies.deadlineAt), map: candidate.map, descriptor: svgoHelper ? 'esbuild0282-svgo-interop-runtime-compatible-v1' : 'esbuild0282-require-runtime-compatible-v1', eligibleEntries: [...roots].sort(), classification: 'compiler-template-compatible helper; application physical origin NONE; actual compiler/runtime/Vite consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', ...GENERATED_RELATION_LIMITS, sdkContext: context };
     helpers.set(item.path, record);
     generatedOutputs.push(record);
   }
@@ -1174,7 +1255,7 @@ async function mapRelationships(ownedRoot, outputs, specification, dependencies,
     generatedOutputs.push({ output: item.path, outputPin: await pin(path.join(outputRoot, item.path), undefined, dependencies.deadlineAt), map: candidate.map, descriptor: 'rollup4642-two-source-reexport-v1', eligibleEntries: [...roots].sort(), classification: 'linker-only output edge associated with an eligible byte-pinned map source; emitted-code/source relation and mapping coverage UNVALIDATED; runtime consumption UNPROVEN', ...GENERATED_RELATION_LIMITS, bindings: sorted, target: { output: targetName, outputPin: await pin(path.join(outputRoot, targetName), undefined, dependencies.deadlineAt), map: target.map, sourceRelationship: relationship }, helper: { output: helperName, outputPin: helper.outputPin, descriptor: helper.descriptor }, input, copiedInput });
   }
   generatedOutputs.sort((a, b) => a.output < b.output ? -1 : a.output > b.output ? 1 : 0);
-  return { classification: 'Actual compiler-static output/input/map relationships only; runtime/Vite/global descendant consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', outputEdges: [...edges].map(([output, imports]) => ({ output, imports })), sourceRelationships: ledger, generatedOutputs, pinnedButUnreferenced: [...toolFiles.values()].filter((item) => !ledger.some((record) => record.input?.path === item.path || record.candidates?.some((candidate) => candidate.module.path === item.path || candidate.inputMap.path === item.path))) };
+  return { classification: 'Actual compiler-static output/input/map relationships only; runtime/Vite/global descendant consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', outputEdges: [...edges].map(([output, imports]) => ({ output, imports })), sourceRelationships: ledger, generatedOutputs, pinnedButUnreferenced: [...toolFiles.values()].filter((item) => !ledger.some((record) => record.input?.path === item.path || record.candidates?.some((candidate) => candidate.module.path === item.path || candidate.inputMap.path === item.path || candidate.source?.path === item.path))) };
 }
 
 async function currentDependencies(context) {
