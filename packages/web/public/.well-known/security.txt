@@ -1,0 +1,6 @@
+Contact: mailto:security@wyreup.com
+Expires: 2027-12-10T00:00:00.000Z
+Policy: https://wyreup.com/security
+Acknowledgments: https://wyreup.com/security
+Preferred-Languages: en
+Canonical: https://wyreup.com/.well-known/security.txt

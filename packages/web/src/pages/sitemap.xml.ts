@@ -13,6 +13,7 @@ const STATIC_PAGES = [
   '/triggers',
   '/legal/privacy',
   '/legal/terms',
+  '/security',
 ];
 
 export const GET: APIRoute = () => {
