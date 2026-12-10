@@ -13,6 +13,8 @@ const EXCLUDED = new Set(['node_modules', 'dist', '.turbo', '.tsup', '.cache', '
 const CONFIG_SHA = 'aadea6e6f3c3692b30589bd18ea3665e5d3c09f7354c5723b48e21ffdc8c7e42';
 const BUNDLED_SPECIFIERS = [/^pdfjs-dist\/legacy\/build\/pdf(?:\.worker)?\.mjs$/, /^svgo(?:\/|$)/, /^entities$/];
 const COMPILER_ALIASES = new Map([['svgo', 'svgo/lib/svgo.js']]);
+// Exact physical dependency sources across the browser ESM, Node ESM and Node CJS maps.
+const INSTALLED_MAP_PINS_SHA = '7f6681d6e8188f9da7ef1c2f3c029bd678e165144d720b2e316789356000f55b';
 const inside = (root, file) => file === root || file.startsWith(root + path.sep);
 const order = (a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -690,7 +692,19 @@ export async function mapRelationships(ownedRoot, outputs, specification, depend
     }
     visit(root);
   }
-  const toolFiles = new Map([...dependencies.owners.values()].flatMap((entry) => entry.toolPins.map((item) => [item.path, item])));
+  const pinBytes = await readFile(new URL('./catalog-svgo-map-pins.json', import.meta.url));
+  assert.equal(hash(pinBytes), INSTALLED_MAP_PINS_SHA, 'Installed map pin catalog requires adjudication.');
+  const approvedPins = JSON.parse(pinBytes);
+  const toolFiles = new Map([...dependencies.owners.values()].flatMap(owner =>
+    [owner.packageJson, ...owner.toolPins].map(item => [item.path, { item, owner }])));
+  function checkInstalledMapPin(actual, message) {
+    const captured = toolFiles.get(actual.path);
+    assert.deepEqual(actual, captured?.item, message);
+    const { packageRoot, name, version } = captured.owner;
+    const relative = path.relative(packageRoot, actual.path).split(path.sep).join('/');
+    const key = name + '@' + version + '/' + logical(relative);
+    assert.deepEqual([actual.bytes, actual.sha256], approvedPins[key], 'Unreviewed installed map source identity: ' + key);
+  }
   const ledger = [];
   const generated = [];
   const validated = new Map();
@@ -1074,7 +1088,7 @@ export async function mapRelationships(ownedRoot, outputs, specification, depend
         const candidates = bundledCandidates(file);
         if (candidates.length > 0) {
           const actual = await pin(file);
-          assert.deepEqual(actual, toolFiles.get(file), 'Unpinned bundled physical map source.');
+          checkInstalledMapPin(actual, 'Unpinned bundled physical map source.');
           assert(candidates.every(candidate => candidate.source?.sha256 === actual.sha256 && candidate.source.bytes === actual.bytes), 'Bundled physical map input drift.');
           assert(typeof content === 'string', 'Missing bundled physical map source content.');
           // Compare bytes directly so a corrupt map cannot trigger a large assertion diff.
@@ -1085,10 +1099,10 @@ export async function mapRelationships(ownedRoot, outputs, specification, depend
         assert(eligibleFiles.has(file), 'Map source not in eligible input graph: ' + file);
         const actual = await pin(file);
         if (inside(path.join(ownedRoot, 'packages/core'), file)) {
-          if (content !== null) assert.deepEqual(Buffer.from(content, 'utf8'), await readFile(file), 'Copied map source content mismatch.');
+          if (content !== null) assert(Buffer.from(content, 'utf8').equals(await readFile(file)), 'Copied map source content mismatch.');
         } else {
-          assert.deepEqual(actual, toolFiles.get(file), 'Unpinned installed map source.');
-          if (content !== null) assert.deepEqual(Buffer.from(content, 'utf8'), await readFile(file), 'Installed map source content mismatch.');
+          checkInstalledMapPin(actual, 'Unpinned installed map source.');
+          if (content !== null) assert(Buffer.from(content, 'utf8').equals(await readFile(file)), 'Installed map source content mismatch.');
         }
         ledger.push({ ...common, classification: 'physical byte-pinned eligible input, not runtime execution; code/source relation and mapping coverage UNVALIDATED; runtime consumption UNPROVEN', input: actual });
       }
@@ -1256,7 +1270,7 @@ export async function mapRelationships(ownedRoot, outputs, specification, depend
     generatedOutputs.push({ output: item.path, outputPin: await pin(path.join(outputRoot, item.path), undefined, dependencies.deadlineAt), map: candidate.map, descriptor: 'rollup4642-two-source-reexport-v1', eligibleEntries: [...roots].sort(), classification: 'linker-only output edge associated with an eligible byte-pinned map source; emitted-code/source relation and mapping coverage UNVALIDATED; runtime consumption UNPROVEN', ...GENERATED_RELATION_LIMITS, bindings: sorted, target: { output: targetName, outputPin: await pin(path.join(outputRoot, targetName), undefined, dependencies.deadlineAt), map: target.map, sourceRelationship: relationship }, helper: { output: helperName, outputPin: helper.outputPin, descriptor: helper.descriptor }, input, copiedInput });
   }
   generatedOutputs.sort((a, b) => a.output < b.output ? -1 : a.output > b.output ? 1 : 0);
-  return { classification: 'Actual compiler-static output/input/map relationships only; runtime/Vite/global descendant consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', outputEdges: [...edges].map(([output, imports]) => ({ output, imports })), sourceRelationships: ledger, generatedOutputs, pinnedButUnreferenced: [...toolFiles.values()].filter((item) => !ledger.some((record) => record.input?.path === item.path || record.candidates?.some((candidate) => candidate.module.path === item.path || candidate.inputMap.path === item.path || candidate.source?.path === item.path))) };
+  return { classification: 'Actual compiler-static output/input/map relationships only; runtime/Vite/global descendant consumption UNPROVEN; code/source relation and mapping coverage UNVALIDATED', outputEdges: [...edges].map(([output, imports]) => ({ output, imports })), sourceRelationships: ledger, generatedOutputs, pinnedButUnreferenced: [...toolFiles.values()].map(({ item }) => item).filter((item) => !ledger.some((record) => record.input?.path === item.path || record.candidates?.some((candidate) => candidate.module.path === item.path || candidate.inputMap.path === item.path || candidate.source?.path === item.path))) };
 }
 
 async function currentDependencies(context) {
