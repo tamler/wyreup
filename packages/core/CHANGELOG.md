@@ -1,5 +1,11 @@
 # @wyreup/core
 
+## 3.0.5
+
+### Patch Changes
+
+- 6fdc462: Bundle SVGO with the patched CSS selector parser so consumers no longer install the vulnerable transitive dependency for the SVG Optimizer.
+
 ## 3.0.4
 
 ### Patch Changes
