@@ -4,6 +4,8 @@
 
 [wyreup.com](https://wyreup.com) · MIT License
 
+See the [security page](https://wyreup.com/security) for private vulnerability reporting.
+
 ![Wyreup — privacy-first file tools](./assets/readme/infographic.png)
 
 ---
