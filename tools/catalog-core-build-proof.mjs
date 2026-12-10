@@ -1077,7 +1077,8 @@ export async function mapRelationships(ownedRoot, outputs, specification, depend
           assert.deepEqual(actual, toolFiles.get(file), 'Unpinned bundled physical map source.');
           assert(candidates.every(candidate => candidate.source?.sha256 === actual.sha256 && candidate.source.bytes === actual.bytes), 'Bundled physical map input drift.');
           assert(typeof content === 'string', 'Missing bundled physical map source content.');
-          assert.deepEqual(Buffer.from(content, 'utf8'), await readFile(file), 'Bundled physical map source content mismatch.');
+          // Compare bytes directly so a corrupt map cannot trigger a large assertion diff.
+          assert(Buffer.from(content, 'utf8').equals(await readFile(file)), 'Bundled physical map source content mismatch.');
           ledger.push({ ...common, descriptor: 'bundled-dependency-physical-map-v1', classification: 'physical byte-pinned source of eligible installed maps; execution UNPROVEN', candidates });
           continue;
         }
