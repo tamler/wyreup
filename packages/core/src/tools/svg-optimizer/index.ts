@@ -47,7 +47,7 @@ export const svgOptimizer: ToolModule<SvgOptimizerParams> = {
 
     if (ctx.signal.aborted) throw new Error('Aborted');
 
-    const { optimize } = await import('svgo');
+    const { optimize } = await import('./svgo-optimizer.js');
 
     ctx.onProgress({ stage: 'processing', percent: 30, message: 'Optimizing SVG' });
 

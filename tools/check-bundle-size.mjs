@@ -38,8 +38,8 @@ const VENDOR_BUDGETS_KB = [
   { prefix: 'bank-pdf-worker-', budgetKb: 600, why: 'pdfjs-dist 6.4.299 dedicated bank PDF worker; execution is tool-scoped; current PWA precache also stores this chunk' },
   // pdfjs main chunk; loaded by PDF render tools.
   { prefix: 'pdf.', budgetKb: 500, why: 'pdfjs core; PDF tools only' },
-  // SVGO; loaded by svg-optimizer.
-  { prefix: 'svgo-node.', budgetKb: 250, why: 'svgo; svg-optimizer tool only' },
+  // Bundled SVGO; loaded by svg-optimizer.
+  { prefix: 'svgo-optimizer-', budgetKb: 250, why: 'svgo; svg-optimizer tool only' },
   // OpenPGP.js; loaded by PGP tools.
   { prefix: 'openpgp.', budgetKb: 250, why: 'openpgp; pgp-* tools only' },
   // transformers.js base; loaded by AI text/image tools.
