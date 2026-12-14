@@ -251,7 +251,7 @@ jobs:
             npm install -g "npm@${target_major}" --engine-strict
           fi
           echo "expected-major=${target_major}" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: release-artifacts
           path: artifacts/
