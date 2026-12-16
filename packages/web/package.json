@@ -38,7 +38,7 @@
     "@types/node": "^22.20.5",
     "svelte": "^5.57.2",
     "typescript": "^5.9.3",
-    "vite": "^8.3.4",
+    "vite": "^8.3.7",
     "vitest": "^4.1.12",
     "workbox-build": "^7.4.1",
     "workbox-expiration": "^7.4.1",
